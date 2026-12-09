@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-10"
-code_ref: "a5fa162"
+code_ref: "574f105"
 ---
 
 # vpc-connectivity - Roadmap
@@ -22,8 +22,8 @@ code_ref: "a5fa162"
 
 ## Next action
 
-- Show the presenter the rebuilt deck (`npm run present`, http://localhost:3104) and collect round 3 feedback; the peering slides 8, 13, 14 get one polish pass first (soft scene edges, 40 px labels, slide 13 scale), then the orchestrator assembles, checks, audits and commits.
-- Items the presenter must rule on: the shortened titles (outline round 3) and the slide 27 claim (round 2) in `content/outline.md`; the cover name and event line; keeping slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon.
+- Show the presenter the rebuilt deck (`npm run present`, http://localhost:3104) and collect round 3 feedback; every slide of round 2 is built and committed.
+- Items the presenter must rule on: the shortened titles (outline round 3 in `content/outline.md`); the slide 18 footer bleed (VPC-Q5); the slide 27 claim (round 2); the cover name and event line; keeping slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon.
 - After feedback: the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md`; then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
@@ -62,8 +62,9 @@ code_ref: "a5fa162"
 
 - Deliver: live playthrough and ambient loops; shorter fragment steps (VPC-D18); header, title and spacing rules (VPC-D17); alignment fixes and the layout audit (VPC-D19); isometric scenes (VPC-D15); keynote recap boards (VPC-D16).
 - Runs as: VPC-D14 - agents iso1 (kit and slides 3-5, the style sample, reviewed by the orchestrator before the others started), recap (6, 12, 17, 20, 26), fix (1, 2, 7, 9, 10, 11, 16, 18, 19, 21, 25, 27, 28, 29), iso2 (8, 13, 14), iso3 (15, 22, 23, 24).
-- Status: in progress; every slide except the iso2 polish committed 2026-12-10.
+- Status: in progress; every slide built and committed 2026-12-10 (iso2 after one polish pass: soft scene edges, 44 px labels, slide 13 scaled up); waiting for the presenter's review.
 - Evidence, 2026-12-10: `scripts/live-probe.mjs` against `present` showed entrances ramping and fragment steps moving at 0.12 s and at rest by 1.6 s, and the three ambient loops changing value; full-deck `check --json` ok with only the deck-exempt warnings; `scripts/layout-audit.mjs` clean of title, head-gap and foot findings on every agent preview except the Nitro scene's real bleed on slide 18; each agent's fragment snapshots viewed by the agent, contact sheets of slides 3-5, 8, 13, 15, 22, 23 and the slide 6 board viewed by the orchestrator.
+- Full deck after the last commit, 2026-12-10: 29 slides, 254.4 s; `check --json` ok, deck-exempt warnings only; layout audit with no title or head-gap finding and one footer finding (VPC-Q5); live probe with steps moving at 0.12 s and the hub ping rings running.
 - Not verified: the whole deck clicked through live after the rebuild; going backwards; the ping rings on slides 22-24 live.
 - Acceptance: the presenter reviews the rebuilt deck.
 

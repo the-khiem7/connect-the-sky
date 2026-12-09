@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-10"
-code_ref: "a5fa162"
+code_ref: "574f105"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -33,6 +33,7 @@ code_ref: "a5fa162"
 | VPC-D18 | Fragment steps skip idle time and play faster in the presented deck | decided | - |
 | VPC-D19 | Layout and alignment check as its own stage after every build | decided | VPC-D17 |
 | VPC-Q1 | AWS Console walkthrough mocked with Cloudscape inside the deck | open | VPC-D2 |
+| VPC-Q5 | Nitro scene on slide 18 reaching into the footer band | open | VPC-D15, VPC-D17 |
 
 ## Closed decisions
 
@@ -163,3 +164,7 @@ code_ref: "a5fa162"
 - Question: the presenter raised a walkthrough part that mimics the AWS Console with the Cloudscape UI library inside the slides, if time allows. Does the talk get it, and where?
 - Recommendation [agent]: slide 11 of the accepted outline holds the walkthrough as optional; decide it at the storyboard; if kept, one or two slides showing the console screens for creating a peering connection and a Transit Gateway attachment, as static mock screens animated with GSAP, placed after the mechanism slides. The deck must stay a HyperFrames composition, so the mock is HTML and CSS styled after Cloudscape, not a running React app.
 
+### VPC-Q5: Nitro scene on slide 18 reaching into the footer band
+
+- Question: at its last hold the isometric server on slide 18 reaches y 1010, 27 px into the footer band (top 983), the only footer finding of the layout audit on the rebuilt deck. Is the bleed kept as a deliberate edge-to-edge scene, or is the scene shrunk to clear the footer?
+- Recommendation [agent]: shrink or lift the scene so it clears the footer; the logo and the page number sit in that band and the rest of the deck now keeps it clear (VPC-D17).

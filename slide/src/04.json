@@ -1,7 +1,8 @@
 {
   "label": "Route table",
   "layout": "content",
-  "title": "The route table decides where every packet leaves your subnet",
+  "title": "The route table decides where packets leave a subnet",
+  "titleLines": 1,
   "background": {
     "css": "slate"
   },

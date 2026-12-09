@@ -1,7 +1,8 @@
 {
   "label": "Isolated",
   "layout": "content",
-  "title": "Two VPCs cannot talk by default, even in the same account",
+  "title": "Two VPCs cannot talk by default, even in one account",
+  "titleLines": 1,
   "background": {
     "css": "slate"
   },

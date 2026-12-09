@@ -1,11 +1,12 @@
 {
   "label": "VPC",
   "layout": "content",
-  "title": "Your app already lives inside a private network called a VPC",
+  "title": "Your app already lives in a private network: a VPC",
+  "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "duration": 13.5,
+  "duration": 12,
   "fragments": [
     1.5,
     3.5,

@@ -1,24 +1,8 @@
-#s04 .fig { position: absolute; width: 1000px; height: 620px; transform-origin: 0 0; }
-#s04 .fig .sm-group { box-sizing: border-box; }
-#s04 .sm-group > .sm-group-label { font-size: 40px; height: 48px; line-height: 48px; }
-#s04 .az { border: 3px dashed #cbd5f5; border-radius: 6px; }
-#s04 .az-label { position: absolute; left: 16px; top: 0; font-size: 40px; line-height: 52px; color: #cbd5f5; }
-#s04 .sub-pub { border-color: #7aa116; background: rgba(122, 161, 22, 0.10); }
-#s04 .sub-priv { border-color: #00a4a6; background: rgba(0, 164, 166, 0.10); }
-#s04 .sm-icon { font-size: 40px; gap: 8px; }
-#s04 .cidr { position: absolute; height: 48px; line-height: 48px; font-size: 40px; font-weight: 700; color: #fff; font-family: "Consolas", "Courier New", monospace; white-space: nowrap; }
+#s04 #s04-svg text { font-family: "Arimo", Arial, sans-serif; }
 #s04 .sm-rt { padding: 20px 32px 24px; box-sizing: border-box; }
-#s04 .sm-rt th { font-size: 40px; padding-bottom: 8px; }
+#s04 .sm-rt th { font-size: 40px; padding: 0 40px 8px 12px; }
 #s04 .sm-rt td { padding: 8px 40px 8px 12px; }
-#s04 .sm-rt th { padding-left: 12px; }
 #s04 .rt-head { display: flex; align-items: center; gap: 12px; font-size: 40px; font-weight: 700; margin-bottom: 8px; }
-#s04 .rt-head img { width: 48px; height: 48px; }
 #s04 .rt-note { margin: 8px 0 0 12px; font-size: 40px; color: #cbd5f5; }
-#s04 .net { position: absolute; height: 56px; line-height: 50px; box-sizing: border-box; text-align: center; font-size: 40px; color: #ff9900; border: 3px dashed #ff9900; border-radius: 28px; }
-#s04 .igw-cap { position: absolute; font-size: 40px; font-weight: 700; line-height: 48px; color: #fff; }
 #s04 .pill { position: absolute; left: 1048px; top: 560px; width: 680px; box-sizing: border-box; padding: 14px 28px; border: 2px solid rgba(255,255,255,0.18); border-radius: 16px; background: rgba(255,255,255,0.06); font-size: 40px; line-height: 1.2; display: flex; align-items: center; gap: 16px; }
-#s04 .pill img { width: 48px; height: 48px; }
-#s04 .badge { position: absolute; width: 48px; height: 48px; }
 #s04 .ico { display: block; flex: none; width: 48px; height: 48px; background-size: contain; background-repeat: no-repeat; background-position: center; }
-#s04 .sm-icon .ico { width: 96px; height: 96px; }
-#s04-fig { left: 0; top: 98px; }

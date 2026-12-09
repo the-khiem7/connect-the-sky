@@ -176,3 +176,7 @@
   padding: 2px 12px;
   border-radius: 10px;
 }
+
+/* Ambient layers exist only for motion in the presented deck; stills and contrast checks see the plain slide. */
+.amb { display: none; }
+.live .amb { display: revert; }

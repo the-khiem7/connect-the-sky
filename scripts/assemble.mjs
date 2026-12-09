@@ -109,6 +109,10 @@ for (const n of order) {
   island.push(entry);
 
   const js = read(n, "js") ?? "";
+  // NN.live.js: ambient loops that run only in the presented deck. It runs in a setTimeout after the scene
+  // script (tweens made while the script runs are adopted into the paused composition timeline and never move),
+  // with S, forever (finite repeat count) and the .amb layers shown by the .live class.
+  const live = read(n, "live.js");
   const headerTweens = hasHeader
     ? `tl.fromTo(S + "-kicker", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);\n  tl.fromTo(S + "-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);`
     : "";
@@ -119,7 +123,8 @@ for (const n of order) {
   ${headerTweens}
   ${js.trim()}
   tl.to({}, { duration: ${dur} }, 0);
-  window.__timelines["${id}"] = tl;
+  register("${id}", tl);
+  ${live ? `if (LIVE) setTimeout(function () {\n    const forever = 9999;\n    ${live.trim()}\n  }, 0);` : ""}
 })();`);
 }
 
@@ -158,6 +163,37 @@ ${JSON.stringify({ slides: island }, null, 2)}
 ${scenes.join("\n")}
 <script>
 window.__timelines = window.__timelines || {};
+// Live playthrough. The slideshow only seeks, so in the presented deck each slide registers a stand-in clock
+// and the real timeline is tweened to the sought time at real speed. Stills, check and render load the deck on
+// its own, so LIVE is false there and the timeline is registered directly.
+const LIVE = (function () {
+  try { return window.top !== window && !!window.top.document.querySelector("hyperframes-slideshow"); } catch (e) { return false; }
+})();
+if (LIVE) document.documentElement.classList.add("live");
+let currentSlide = null;
+function follow(id, tl, t) {
+  const entering = currentSlide !== id;
+  const back = entering && currentSlide !== null &&
+    +document.getElementById(id).dataset.start < +document.getElementById(currentSlide).dataset.start;
+  currentSlide = id;
+  gsap.killTweensOf(tl);
+  const from = entering ? 0 : tl.time();
+  if (back || t <= from) { tl.time(t); return; }
+  tl.time(from);
+  gsap.to(tl, { time: t, duration: t - from, ease: "none" });
+}
+function register(id, tl) {
+  if (!LIVE) { window.__timelines[id] = tl; return; }
+  const clock = gsap.timeline({ paused: true });
+  clock.to({}, { duration: +document.getElementById(id).dataset.duration });
+  const seek = clock.totalTime;
+  clock.totalTime = function (t) {
+    const r = seek.apply(clock, arguments);
+    if (arguments.length) follow(id, tl, clock.time());
+    return r;
+  };
+  window.__timelines[id] = clock;
+}
 (function () {
   const tl = gsap.timeline({ paused: true });
   tl.to({}, { duration: ${total} });

@@ -1,0 +1,17 @@
+{
+  "label": "Bridge",
+  "layout": "opener",
+  "title": "A private bridge between two buildings beats going out through the street",
+  "background": {
+    "css": "bloom"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "VPC Peering",
+  "freeLayout": true
+}

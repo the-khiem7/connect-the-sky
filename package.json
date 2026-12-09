@@ -1,0 +1,14 @@
+{
+  "name": "cloudmastery-connecting-the-sky",
+  "private": true,
+  "description": "VPC Peering & Transit Gateway: Connecting the Sky - HyperFrames deck",
+  "scripts": {
+    "assemble": "node scripts/assemble.mjs",
+    "check": "hyperframes check slide --json",
+    "present": "hyperframes present slide"
+  },
+  "devDependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.17"
+  }
+}

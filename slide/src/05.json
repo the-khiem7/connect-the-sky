@@ -1,0 +1,16 @@
+{
+  "label": "Isolated",
+  "layout": "content",
+  "title": "Two VPCs cannot talk by default, even in the same account",
+  "background": {
+    "css": "slate"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "Basics"
+}

@@ -1,0 +1,17 @@
+{
+  "label": "Route table",
+  "layout": "content",
+  "title": "The route table decides where every packet leaves your subnet",
+  "background": {
+    "css": "slate"
+  },
+  "duration": 11.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5,
+    7.5
+  ],
+  "notes": "",
+  "kicker": "Basics"
+}

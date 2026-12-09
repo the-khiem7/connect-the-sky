@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+ <defs>
+ <linearGradient id="ag-base" gradientUnits="userSpaceOnUse" x1="-63" y1="359" x2="1983" y2="721"><stop offset="0" stop-color="#060221"/><stop offset=".35" stop-color="#080325"/><stop offset=".62" stop-color="#1d0a4a"/><stop offset=".8" stop-color="#3a1380"/><stop offset="1" stop-color="#47168f"/></linearGradient>
+ <linearGradient id="ag-slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3159e6"/><stop offset=".25" stop-color="#1c6cf0"/><stop offset=".6" stop-color="#2e72f4"/><stop offset="1" stop-color="#2a63e8"/></linearGradient>
+ <linearGradient id="ag-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c63fe6"/><stop offset=".3" stop-color="#8a3cd8"/><stop offset=".65" stop-color="#2c57e8"/><stop offset="1" stop-color="#4b39d6"/></linearGradient>
+ <linearGradient id="ag-hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0c5e"/><stop offset="1" stop-color="#0c0530"/></linearGradient>
+ <clipPath id="ag-clip"><path d="M1655,0 L1920,0 L1920,1080 L1405,1080 Z"/></clipPath>
+ <filter id="ag-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="ag-b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+ <rect width="1920" height="1080" fill="url(#ag-base)"/>
+ <path d="M1655,0 L1920,0 L1920,1080 L1405,1080 Z" fill="url(#ag-slab)"/>
+ <g clip-path="url(#ag-clip)">
+  <path d="M1920,95 C1700,330 1560,560 1570,760 C1580,920 1700,1020 1790,1080 L1920,1080 Z" fill="url(#ag-band)"/>
+  <path d="M1920,95 C1700,330 1560,560 1570,760" fill="none" stroke="#d24cf0" stroke-width="6" filter="url(#ag-b2)"/>
+  <path d="M1920,230 C1800,380 1730,520 1733,650 C1736,800 1830,880 1920,940 Z" fill="url(#ag-hole)"/>
+  <path d="M1655,0 L1405,1080" stroke="#f7d4f0" stroke-width="60" filter="url(#ag-b1)" opacity=".95"/>
+  <path d="M1650,0 L1400,1080" stroke="#fff0fa" stroke-width="10" filter="url(#ag-b2)"/>
+ </g>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "label": "Recap 2",
+  "layout": "recap",
+  "title": "Part 2 in three tiles",
+  "background": {
+    "file": "aurora-green.svg"
+  },
+  "duration": 8,
+  "fragments": [
+    1.5
+  ],
+  "notes": "",
+  "kicker": "Recap - peering"
+}

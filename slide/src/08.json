@@ -1,0 +1,16 @@
+{
+  "label": "Peering",
+  "layout": "content",
+  "title": "A VPC peering connection joins two VPCs as if they were one network",
+  "background": {
+    "css": "slate"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "VPC Peering"
+}

@@ -1,0 +1,16 @@
+{
+  "label": "Hub cost",
+  "layout": "content",
+  "title": "The hub costs one extra hop and a charge for every hour and every gigabyte",
+  "background": {
+    "css": "sweep"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "Transit Gateway"
+}

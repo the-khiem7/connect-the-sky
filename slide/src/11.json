@@ -1,0 +1,16 @@
+{
+  "label": "Console",
+  "layout": "content",
+  "title": "Creating a peering takes three steps in the console: request, accept, route",
+  "background": {
+    "css": "slate"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "VPC Peering"
+}

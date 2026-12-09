@@ -1,0 +1,16 @@
+{
+  "label": "No edge routing",
+  "layout": "content",
+  "title": "A peered VPC cannot borrow your NAT gateway or internet gateway",
+  "background": {
+    "css": "slate"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "Limits"
+}

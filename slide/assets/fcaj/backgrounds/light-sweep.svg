@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+ <defs>
+ <linearGradient id="ls-base" gradientUnits="userSpaceOnUse" x1="1339" y1="-271" x2="581" y2="1351"><stop offset="0" stop-color="#100630"/><stop offset=".4" stop-color="#1f0b4c"/><stop offset=".7" stop-color="#331266"/><stop offset="1" stop-color="#4a1a98"/></linearGradient>
+ <linearGradient id="ls-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a2ad0"/><stop offset=".5" stop-color="#4a20c4"/><stop offset="1" stop-color="#4422c0"/></linearGradient>
+ <linearGradient id="ls-low" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c22b0"/><stop offset="1" stop-color="#2e1fa0"/></linearGradient>
+ <clipPath id="ls-clip"><path d="M0,773 L1330,1080 L0,1080 Z"/></clipPath>
+ <filter id="ls-b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="ls-b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+ <rect width="1920" height="1080" fill="url(#ls-base)"/>
+ <path d="M0,773 L1330,1080 L0,1080 Z" fill="url(#ls-w)"/>
+ <g clip-path="url(#ls-clip)">
+  <path d="M0,968 C400,950 700,990 900,1080 L0,1080 Z" fill="url(#ls-low)"/>
+  <path d="M0,968 C400,950 700,990 900,1080" fill="none" stroke="#a040d0" stroke-width="20" filter="url(#ls-b1)" opacity=".6"/>
+  <path d="M0,790 L1330,1097" stroke="#e07ac8" stroke-width="70" filter="url(#ls-b1)" opacity=".8"/>
+  <path d="M0,776 L1330,1083" stroke="#ffd2c0" stroke-width="7" filter="url(#ls-b2)"/>
+ </g>
+</svg>

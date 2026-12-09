@@ -1,0 +1,17 @@
+{
+  "label": "Hook",
+  "layout": "opener",
+  "title": "Two offices of one company cannot call each other until someone builds the line",
+  "background": {
+    "css": "bloom"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "Opening",
+  "freeLayout": true
+}

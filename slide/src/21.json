@@ -1,0 +1,17 @@
+{
+  "label": "Hub",
+  "layout": "opener",
+  "title": "A city that outgrows its bridges builds a central station",
+  "background": {
+    "css": "bloom"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "Transit Gateway",
+  "freeLayout": true
+}

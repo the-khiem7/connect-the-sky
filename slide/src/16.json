@@ -1,0 +1,15 @@
+{
+  "label": "Anti-pattern",
+  "layout": "content",
+  "title": "AWS itself calls peering more than two VPCs an anti-pattern",
+  "background": {
+    "css": "navy"
+  },
+  "duration": 8,
+  "fragments": [
+    1.5,
+    3.5
+  ],
+  "notes": "",
+  "kicker": "Limits"
+}

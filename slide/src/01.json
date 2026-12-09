@@ -1,0 +1,12 @@
+{
+  "label": "Cover",
+  "layout": "cover",
+  "title": "VPC Peering & Transit Gateway: Connecting the Sky",
+  "background": {
+    "file": "arc-glow.svg"
+  },
+  "duration": 8,
+  "fragments": [],
+  "notes": "",
+  "freeLayout": true
+}

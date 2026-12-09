@@ -5,3 +5,5 @@ snapshots/
 .agents/
 speaker/
 skills-lock.json
+slide/.hyperframes/
+slide/.work/

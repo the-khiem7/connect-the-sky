@@ -1,0 +1,16 @@
+{
+  "label": "Cost",
+  "layout": "content",
+  "title": "Peering costs less in dollars; the hub pays back in effort as VPCs grow",
+  "background": {
+    "css": "navy"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "Choosing"
+}

@@ -1,0 +1,170 @@
+/* Shared deck styles on top of the FCAJ theme. Slide-specific styles live in slide/src/NN.css, scoped to #sNN. */
+:root {
+  --sm-aws-orange: #ff9900;
+  --sm-vpc-green: #7aa116; /* VPC group border in the AWS diagram style */
+  --sm-subnet-blue: #147eba;
+  --sm-public-green: #7aa116;
+  --sm-private-blue: #00a4a6;
+  --sm-tgw-purple: #8c4fff;
+  --sm-ok: #3ddc84;
+  --sm-bad: #ff5c5c;
+  --sm-ice: #cbd5f5;
+  --sm-panel: rgba(255, 255, 255, 0.06);
+  --sm-panel-line: rgba(255, 255, 255, 0.18);
+}
+
+/* Every slide fills the canvas; hidden slides are handled by the runtime. */
+.sm-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Low-fidelity storyboard box: a grey box labelled with the visual it stands for. */
+.sb-box {
+  position: absolute;
+  inset: 40px 0 40px 0;
+  border: 3px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  font-size: 40px;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.04);
+}
+.sb-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sm-aws-orange);
+  color: #141b4d;
+  font-weight: 700;
+  font-size: 32px;
+  margin-right: 16px;
+}
+
+/* Diagram primitives in the AWS architecture style: group boxes with an icon in the top-left corner. */
+.sm-group {
+  position: absolute;
+  border: 3px solid var(--sm-vpc-green);
+  border-radius: 6px;
+}
+.sm-group > .sm-group-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+.sm-group > .sm-group-label img {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+.sm-icon {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 26px;
+  color: #fff;
+  text-align: center;
+}
+.sm-icon img {
+  width: 96px;
+  height: 96px;
+  display: block;
+}
+.sm-label {
+  font-size: 40px;
+  color: #fff;
+  line-height: 1.2;
+}
+.sm-mono {
+  font-family: "Consolas", "Courier New", monospace;
+}
+
+/* Route table card, used when a diagram zooms into a table. */
+.sm-rt {
+  position: absolute;
+  background: #0d1330;
+  border: 2px solid var(--sm-panel-line);
+  border-radius: 16px;
+  padding: 24px 32px;
+  font-size: 40px;
+  color: #fff;
+}
+.sm-rt table {
+  border-collapse: collapse;
+}
+.sm-rt th {
+  font-size: 28px;
+  color: var(--sm-ice);
+  text-align: left;
+  font-weight: 400;
+  padding: 0 40px 12px 0;
+}
+.sm-rt td {
+  padding: 10px 40px 10px 0;
+  font-family: "Consolas", "Courier New", monospace;
+}
+
+/* Recap tiles, Apple keynote style: rounded tiles, one illustration and one short line each. */
+.sm-tiles {
+  position: absolute;
+  inset: 20px 0 20px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.sm-tile {
+  border-radius: 40px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.sm-tile .sm-tile-art {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sm-tile .sm-tile-head {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+}
+.sm-tile .sm-tile-sub {
+  font-size: 40px;
+  color: var(--sm-ice);
+  line-height: 1.2;
+  margin-top: 12px;
+}
+
+/* Packet dot that travels along a path. */
+.sm-packet {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sm-aws-orange);
+  box-shadow: 0 0 24px 6px rgba(255, 153, 0, 0.6);
+}

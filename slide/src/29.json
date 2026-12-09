@@ -1,0 +1,12 @@
+{
+  "label": "Closing",
+  "layout": "closing",
+  "title": "Start with a bridge, grow into a hub",
+  "background": {
+    "file": "light-sweep.svg"
+  },
+  "duration": 8,
+  "fragments": [],
+  "notes": "",
+  "freeLayout": true
+}

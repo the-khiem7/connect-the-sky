@@ -1,0 +1,16 @@
+{
+  "label": "Encryption",
+  "layout": "content",
+  "title": "The Nitro card encrypts traffic between peered VPCs, but not through a transit gateway",
+  "background": {
+    "css": "violet"
+  },
+  "duration": 9.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5
+  ],
+  "notes": "",
+  "kicker": "Under the hood"
+}

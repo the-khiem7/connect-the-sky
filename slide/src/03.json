@@ -1,0 +1,18 @@
+{
+  "label": "VPC",
+  "layout": "content",
+  "title": "Your app already lives inside a private network called a VPC",
+  "background": {
+    "css": "slate"
+  },
+  "duration": 13.5,
+  "fragments": [
+    1.5,
+    3.5,
+    5.5,
+    7.5,
+    9.5
+  ],
+  "notes": "",
+  "kicker": "Basics"
+}

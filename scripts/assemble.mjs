@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+// Assembles the single-file HyperFrames deck from per-slide fragments.
+//
+// Inputs, all under slide/src/:
+//   deck.json   - deck title, event year and the slide order (list of slide numbers "01".."29")
+//   NN.json     - one slide's metadata: label, layout, background, kicker, title, duration, fragments, notes
+//   NN.html     - the slide's own markup (goes inside .fcaj-body, or fills the slide when "freeLayout" is true)
+//   NN.css      - optional styles; every selector must start with #sNN so slides cannot restyle each other
+//   NN.js       - optional timeline body; runs with `tl` (the slide's paused GSAP timeline, local seconds)
+//                 and `S` (the slide's id selector, e.g. "#s03") in scope
+//
+// Output: slide/index.html (or <out>/index.html with --out, for a partial preview of --only slides).
+//
+// Why one generated file: a single-file deck needs one root clock first, one island listing every slide,
+// absolute fragment times and literal page numbers; computing them by hand across 29 slides drifts as soon
+// as one slide changes length.
+//
+// Usage:
+//   node scripts/assemble.mjs                         -> slide/index.html with every slide
+//   node scripts/assemble.mjs --only 03,04 --out slide/.work/b1
+//                                                     -> preview deck holding only those slides, assets linked
+import fs from "node:fs";
+import path from "node:path";
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
+const srcDir = path.join(root, "slide", "src");
+const args = process.argv.slice(2);
+const argVal = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const only = argVal("--only")?.split(",").map((s) => s.trim().padStart(2, "0"));
+const outDir = path.resolve(root, argVal("--out") ?? "slide");
+
+const W = 1920;
+const H = 1080;
+const deck = JSON.parse(fs.readFileSync(path.join(srcDir, "deck.json"), "utf8"));
+const order = only ? deck.slides.filter((n) => only.includes(n)) : deck.slides;
+if (!order.length) throw new Error("no slides selected");
+
+const read = (n, ext) => {
+  const p = path.join(srcDir, `${n}.${ext}`);
+  return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null;
+};
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const round = (x) => Math.round(x * 1000) / 1000;
+
+let t = 0;
+let page = 0;
+const scenes = [];
+const styles = [];
+const scripts = [];
+const island = [];
+const problems = [];
+
+for (const n of order) {
+  const meta = JSON.parse(read(n, "json") ?? "null");
+  if (!meta) throw new Error(`slide/src/${n}.json missing`);
+  const id = `s${n}`;
+  const layout = meta.layout ?? "content"; // content | cover | opener | recap | closing
+  const dur = Number(meta.duration ?? 8);
+  const start = t;
+  t = round(t + dur);
+  const numbered = layout !== "cover" && layout !== "closing";
+  if (numbered) page += 1;
+  // Page numbers follow the full deck order even in a partial preview.
+  const pageNo = deck.slides.indexOf(n) >= 0 && numbered ? deck.slides.filter((x, i) => i <= deck.slides.indexOf(n)).length - 1 : null;
+
+  const bg = meta.background ?? { css: "navy" };
+  // File backgrounds are CSS background images, not <img>: the same file used on two slides as <img>
+  // makes check warn duplicate_media_discovery_risk.
+  const bgImg = (file) => `background: url('assets/fcaj/backgrounds/${file}') center / cover no-repeat;`;
+  const bgHtml = bg.file
+    ? `<div class="fcaj-bg" id="${id}-bg" style="${bgImg(bg.file)}"></div>`
+    : `<div class="fcaj-bg fcaj-bg--${bg.css}" id="${id}-bg"></div>`;
+  const overlay = bg.overlay ? `<div class="fcaj-overlay" id="${id}-overlay" style="${bgImg(bg.overlay)}"></div>` : "";
+  const hasHeader = layout === "content" || layout === "recap";
+  const stripe = layout === "content" || layout === "recap" ? `<div class="fcaj-stripe"></div>` : "";
+  const longTitle = meta.title && meta.title.length > 34 ? " fcaj-title--long" : "";
+  const header = hasHeader
+    ? `<header class="fcaj-head"><p class="fcaj-kicker" id="${id}-kicker">${esc(meta.kicker ?? "")}</p><h1 class="fcaj-title${longTitle}" id="${id}-title">${esc(meta.title ?? "")}</h1></header>`
+    : "";
+  const body = read(n, "html") ?? `<div class="sb-box" id="${id}-todo">${esc(meta.title ?? id)}</div>`;
+  const bodyWrap = meta.freeLayout ? body : `<div class="fcaj-body" id="${id}-body">${body}</div>`;
+  const foot = `<footer class="fcaj-foot"><div class="fcaj-logo" role="img" aria-label="AWS First Cloud AI Journey"></div><p class="fcaj-copy">&copy; ${deck.year}, Amazon Web Services, Inc. or its affiliates. All rights reserved.</p>${numbered && pageNo ? `<p class="fcaj-page">${pageNo}</p>` : ""}</footer>`;
+
+  scenes.push(
+    `<div id="${id}" class="fcaj sm-slide sm-${layout}" data-composition-id="${id}" data-start="${start}" data-duration="${dur}" data-label="${esc(meta.label ?? id)}" data-width="${W}" data-height="${H}">\n  ${bgHtml}${overlay}${stripe}\n  ${header}\n  ${bodyWrap}\n  ${foot}\n</div>`,
+  );
+
+  const css = read(n, "css");
+  if (css) {
+    const bad = css
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .split("}")
+      .map((r) => r.split("{")[0].trim())
+      .filter((sel) => sel && !sel.startsWith("@") && !/^(from|to|\d+%)$/.test(sel))
+      .flatMap((sel) => sel.split(",").map((s) => s.trim()))
+      .filter((s) => s && !s.startsWith(`#${id}`));
+    if (bad.length) problems.push(`${n}.css: selectors not scoped to #${id}: ${bad.join(" | ")}`);
+    styles.push(`/* slide ${n} */\n${css}`);
+  }
+
+  const frags = (meta.fragments ?? []).map((f) => round(start + Number(f)));
+  for (const f of frags) if (f <= start || f >= t) problems.push(`${n}.json: fragment ${f} outside (${start}, ${t})`);
+  const entry = { sceneId: id };
+  if (frags.length) entry.fragments = frags;
+  if (meta.notes) entry.notes = meta.notes;
+  island.push(entry);
+
+  const js = read(n, "js") ?? "";
+  const headerTweens = hasHeader
+    ? `tl.fromTo(S + "-kicker", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);\n  tl.fromTo(S + "-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);`
+    : "";
+  scripts.push(`(function () {
+  const S = "#${id}";
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(S + "-bg", { scale: 1.06, xPercent: 1.5 }, { scale: 1, xPercent: 0, duration: ${dur}, ease: "sine.out" }, 0);
+  ${headerTweens}
+  ${js.trim()}
+  tl.to({}, { duration: ${dur} }, 0);
+  window.__timelines["${id}"] = tl;
+})();`);
+}
+
+if (problems.length) {
+  console.error("assemble: problems found\n- " + problems.join("\n- "));
+  process.exitCode = 1;
+}
+
+const total = t;
+const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(deck.title)}</title>
+<link rel="stylesheet" href="assets/fcaj/theme.css">
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+${styles.join("\n")}
+</style>
+<script src="assets/vendor/gsap.min.js"></script>
+</head>
+<body>
+<script type="application/hyperframes-slideshow+json">
+${JSON.stringify({ slides: island }, null, 2)}
+</script>
+<!-- Root clock: the runtime takes the first composition as the root and its length as the deck length. -->
+<div id="deck-clock" data-composition-id="deck-clock" data-root="true" data-start="0" data-duration="${total}" data-width="${W}" data-height="${H}"></div>
+${scenes.join("\n")}
+<script>
+window.__timelines = window.__timelines || {};
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  tl.to({}, { duration: ${total} });
+  window.__timelines["deck-clock"] = tl;
+})();
+${scripts.join("\n")}
+</script>
+<script src="assets/vendor/hyperframe.runtime.min.js"></script>
+</body>
+</html>
+`;
+
+fs.mkdirSync(outDir, { recursive: true });
+if (outDir !== path.join(root, "slide")) {
+  // A preview deck gets its own copy of the shared assets so present and snapshot resolve them.
+  fs.cpSync(path.join(root, "slide", "assets"), path.join(outDir, "assets"), { recursive: true });
+}
+fs.writeFileSync(path.join(outDir, "index.html"), html);
+console.log(`assemble: ${order.length} slides, ${total}s -> ${path.relative(root, path.join(outDir, "index.html"))}`);

@@ -1,0 +1,14 @@
+{
+  "label": "Recap 3",
+  "layout": "recap",
+  "title": "Part 3 in three tiles",
+  "background": {
+    "file": "aurora-magenta.svg"
+  },
+  "duration": 8,
+  "fragments": [
+    1.5
+  ],
+  "notes": "",
+  "kicker": "Recap - limits"
+}

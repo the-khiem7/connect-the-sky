@@ -1,0 +1,14 @@
+{
+  "label": "Recap 4",
+  "layout": "recap",
+  "title": "Part 4 in three tiles",
+  "background": {
+    "file": "aurora-gold.svg"
+  },
+  "duration": 8,
+  "fragments": [
+    1.5
+  ],
+  "notes": "",
+  "kicker": "Recap - Nitro"
+}

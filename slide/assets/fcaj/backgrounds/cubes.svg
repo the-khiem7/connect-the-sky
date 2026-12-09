@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <g id="cb-cube" fill="none" stroke="#8a6cff" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round">
+    <path d="M0,-50 L43,-25 L43,25 L0,50 L-43,25 L-43,-25 Z"/>
+    <path d="M-43,-25 L0,0 L43,-25 M0,0 L0,50"/>
+  </g></defs>
+  <use href="#cb-cube" transform="translate(1360,170) scale(1.35)"/>
+  <use href="#cb-cube" transform="translate(1530,165) scale(1.35)"/>
+  <use href="#cb-cube" transform="translate(1660,180) scale(.7)"/>
+  <use href="#cb-cube" transform="translate(1810,60) scale(1.1)"/>
+  <use href="#cb-cube" transform="translate(1720,440) scale(2.1)"/>
+  <use href="#cb-cube" transform="translate(1530,420) scale(1.35)"/>
+  <use href="#cb-cube" transform="translate(1880,560) scale(1.6)"/>
+  <use href="#cb-cube" transform="translate(1550,750) scale(.7)"/>
+  <use href="#cb-cube" transform="translate(1660,850) scale(.7)"/>
+  <use href="#cb-cube" transform="translate(1460,880) scale(1.4)"/>
+  <use href="#cb-cube" transform="translate(1340,1000) scale(.7)"/>
+  <use href="#cb-cube" transform="translate(1550,1030) scale(.7)"/>
+</svg>

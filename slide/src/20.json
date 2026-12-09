@@ -7,9 +7,5 @@
   "background": {
     "css": "slate"
   },
-  "duration": 6,
-  "fragments": [
-    1.5
-  ],
   "notes": "Recap of the Nitro part: networking runs on a dedicated card, the host CPU stays yours, and the card encrypts traffic within a VPC and between peered VPCs but not through a transit gateway."
 }

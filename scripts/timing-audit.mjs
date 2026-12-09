@@ -5,13 +5,15 @@
 // while the presenter talks. This script reads every slide's timeline and its holds and reports, per slide:
 //   midair  - a tween still running at a hold: the motion freezes half-way until the next click
 //   cut     - a tween that starts after the last hold: nobody ever sees it, the next click changes slide
-//   empty   - the first hold shows no content beyond the background and the header: the slide looks blank
+//   empty   - the first hold shows no content beyond the background and the header, or under a quarter of what
+//             the last hold shows: the slide looks blank on arrival and needs a click to start
+//   stale   - the deck was built with other holds than the beats measure now: run derive-holds.mjs
 //   fade    - content visible earlier in a click's window is gone at its hold: an exit played before the stop
 //   bundle  - one click's window holds several beats separated by idle gaps: they play back to back
 //   long    - one click's window moves for longer than the budget: the presenter waits on the motion
 // Usage: node scripts/timing-audit.mjs [--deck slide] [--only 03,04] [--json out.json] [--gap 0.5] [--budget 2.4]
 //   --chrome <path> or CHROME_PATH when no local Chrome or Edge is found at the usual places.
-// Exit code 1 when any midair, cut, empty or fade finding exists.
+// Exit code 1 when any midair, cut, empty, stale or fade finding exists.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -25,8 +27,11 @@ const only = val("--only")?.split(",").map((s) => "s" + s.trim().padStart(2, "0"
 const jsonOut = val("--json");
 const GAP = Number(val("--gap") ?? 0.5);
 const BUDGET = Number(val("--budget") ?? 2.4);
-let speeds = { entrySpeed: 1, stepSpeed: 1 };
-try { speeds = { ...speeds, ...JSON.parse(fs.readFileSync(path.resolve(deckDir, "src", "deck.json"), "utf8")).live }; } catch {}
+let speeds = { entrySpeed: 1, stepSpeed: 1.5 }; // the same defaults as assemble.mjs
+// Speeds live in the source deck.json; a preview deck under slide/.work has no src folder of its own.
+for (const d of [path.resolve(deckDir, "src"), path.resolve("slide", "src")]) {
+  try { speeds = { ...speeds, ...JSON.parse(fs.readFileSync(path.join(d, "deck.json"), "utf8")).live }; break; } catch {}
+}
 
 const chromeCandidates = [
   val("--chrome"), process.env.CHROME_PATH,
@@ -63,7 +68,8 @@ const slides = await page.evaluate(() => {
       tweens.push({ s: +st.toFixed(3), e: +(st + d).toFixed(3), what: [...new Set(tg)].slice(0, 2).join(",") + (tg.length > 2 ? ` +${tg.length - 2}` : "") });
     });
     walk(tl, 0);
-    return { id: s.sceneId, start, dur: +dur.toFixed(3), holds: holds.map((h) => +h.toFixed(3)), tweens };
+    const measured = window.__holds?.[s.sceneId]?.holds ?? null;
+    return { id: s.sceneId, start, dur: +dur.toFixed(3), holds: holds.map((h) => +h.toFixed(3)), measured, tweens };
   });
 });
 
@@ -92,6 +98,7 @@ for (const s of slides) {
   const f = [];
   const H = s.holds;
   const last = H[H.length - 1];
+  if (s.measured && JSON.stringify(s.measured) !== JSON.stringify(H)) f.push({ kind: "stale", at: 0, msg: `deck holds ${H.join(", ")} but the beats measure ${s.measured.join(", ")}` });
   for (const w of s.tweens) for (const h of H) if (w.s < h - 0.05 && w.e > h + 0.05) f.push({ kind: "midair", at: h, msg: `${w.what} runs ${w.s}-${w.e}s across the hold at ${h}s` });
   for (const w of s.tweens) if (w.s >= last + 0.05) f.push({ kind: "cut", at: w.s, msg: `${w.what} starts at ${w.s}s, after the last hold ${last}s` });
 
@@ -117,6 +124,7 @@ for (const s of slides) {
     const atHold = new Set(await visibleAt(s.id, s.start + b));
     if (i === 0) r0 = atHold.size;
     if (i === 0 && atHold.size === 0) f.push({ kind: "empty", at: b, msg: `the entry hold at ${b}s shows only the background and the header` });
+    if (i === H.length - 1 && H.length > 1 && r0 > 0 && r0 < atHold.size / 4) f.push({ kind: "empty", at: H[0], msg: `the entry hold at ${H[0]}s shows ${r0} elements, the last hold ${atHold.size}: arrival looks blank` });
     const lost = [...peak].filter((k) => !atHold.has(k));
     if (lost.length && lost.length >= Math.max(2, peak.size * 0.3)) f.push({ kind: "fade", at: b, msg: `${lost.length} of ${peak.size} elements seen earlier are gone at the hold ${b}s (e.g. ${lost.slice(0, 3).join(", ")})` });
     peak = new Set([...peak, ...atHold].filter((k) => atHold.has(k)));
@@ -129,7 +137,7 @@ let hard = 0;
 for (const r of results) {
   const n = r.findings.length;
   console.log(`${r.id}  ${r.dur}s  holds ${r.holds.join(", ")}  entry shows ${r.entryVisible}  ${n ? n + " finding(s)" : "ok"}`);
-  for (const x of r.findings) { console.log(`  ${x.kind.padEnd(6)} ${x.msg}`); if (["midair", "cut", "empty", "fade"].includes(x.kind)) hard++; }
+  for (const x of r.findings) { console.log(`  ${x.kind.padEnd(6)} ${x.msg}`); if (["midair", "cut", "empty", "stale", "fade"].includes(x.kind)) hard++; }
 }
 const by = {};
 for (const r of results) for (const x of r.findings) by[x.kind] = (by[x.kind] ?? 0) + 1;

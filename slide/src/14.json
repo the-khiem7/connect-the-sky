@@ -6,13 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "duration": 9.5,
-  "fragments": [
-    1.5,
-    3.7,
-    5.9,
-    8
-  ],
   "notes": "A peering carries traffic only between the two VPCs. B cannot borrow the way out of A (its NAT or internet gateway): no edge-to-edge routing, also not through a VPN or Direct Connect.",
   "kicker": "Limits"
 }

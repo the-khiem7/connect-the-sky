@@ -5,8 +5,6 @@
   "background": {
     "file": "arc-glow.svg"
   },
-  "duration": 8,
-  "fragments": [],
   "notes": "Cover: title, presenter and event.",
   "freeLayout": true
 }

@@ -7,9 +7,5 @@
   "background": {
     "css": "slate"
   },
-  "duration": 6,
-  "fragments": [
-    1.5
-  ],
   "notes": "One hub with one attachment per VPC, transitive routing, and route tables that separate environments."
 }

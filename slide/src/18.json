@@ -6,13 +6,6 @@
     "css": "violet",
     "overlay": "cubes.svg"
   },
-  "duration": 9.5,
-  "fragments": [
-    1.5,
-    3.5,
-    5.5,
-    7.5
-  ],
   "titleLines": 2,
   "notes": "Four steps: the server, its parts, the zoom into the Nitro Card for VPC (the VPC data plane runs on the card, not on the host CPU), then ENA as the interface the instance sees.",
   "kicker": "Under the hood"

@@ -5,12 +5,6 @@
   "background": {
     "css": "slate"
   },
-  "duration": 9.5,
-  "fragments": [
-    1.5,
-    3.5,
-    5.5
-  ],
   "titleLines": 2,
   "notes": "Optional console walkthrough on mock screens: create the request, accept it, add the route. Skip when short on time.",
   "kicker": "VPC Peering"

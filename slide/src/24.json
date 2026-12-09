@@ -5,13 +5,6 @@
   "background": {
     "css": "slate"
   },
-  "duration": 9,
-  "fragments": [
-    1.5,
-    3.5,
-    5.5,
-    7.5
-  ],
   "notes": "Association says which table a VPC uses; propagation says which routes a table learns. Dev and prod cannot reach each other but both reach shared services.",
   "kicker": "Transit Gateway",
   "titleLines": 1

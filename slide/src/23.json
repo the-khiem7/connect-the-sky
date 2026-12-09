@@ -5,12 +5,6 @@
   "background": {
     "css": "slate"
   },
-  "duration": 7,
-  "fragments": [
-    1.5,
-    3.5,
-    5.5
-  ],
   "notes": "Transit Gateway routes transitively: A reaches C through the hub. All routes live in the hub route table.",
   "kicker": "Transit Gateway",
   "titleLines": 1

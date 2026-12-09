@@ -5,12 +5,6 @@
   "background": {
     "css": "sweep"
   },
-  "duration": 9,
-  "fragments": [
-    1.5,
-    3.5,
-    5.5
-  ],
   "titleLines": 2,
   "notes": "The hub adds one hop and bills per attachment hour and per GB processed (Singapore). Security groups cannot reference each other across the hub.",
   "kicker": "Transit Gateway"

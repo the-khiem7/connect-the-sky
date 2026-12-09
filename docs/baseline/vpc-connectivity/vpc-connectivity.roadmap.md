@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-09"
-code_ref: "63fa91a"
+code_ref: "4734537"
 ---
 
 # vpc-connectivity - Roadmap
@@ -15,20 +15,17 @@ code_ref: "63fa91a"
 |---|---|---|---|
 | VPC-P1 | Discover and pick the angle | - | complete |
 | VPC-P2 | Word outline | VPC-P1 | complete |
-| VPC-P3 | Visual and motion outline, storyboard | VPC-P2 | in progress |
-| VPC-P4 | Build with the FCAJ theme | VPC-P3 | planned |
+| VPC-P3 | Visual and motion outline, storyboard | VPC-P2 | complete |
+| VPC-P4 | Build with the FCAJ theme | VPC-P3 | in progress |
 | VPC-P5 | Live check | VPC-P4 | planned |
 
 ## Next action
 
-- Run phases 3 and 4 as the multi-agent operation of VPC-D14, in this order:
-  1. Orchestrator, with R1 (prices) and R2 (icons) running in parallel: read `references/storyline/outline-visual.md` and `references/build/live-motion.md` of the `slide-motions` skill and the FCAJ `THEME.md`; check the skill rules against CLI 0.10.17; scaffold the deck; fill the metaphor table, the visual outline and the build guideline in `content/outline.md` following VPC-D7 (architecture diagrams with official AWS icons, drawn then zoomed into; isometric Nitro server; everyday images only in the openers), VPC-D9 (rounded-tile recaps) and the FCAJ theme; write the agent brief `slide/src/BRIEF.md`.
-  2. B1 builds slide 3 as the style sample; then B1 to B6 build the low-fidelity storyboard snapshotted per slide.
-  3. Orchestrator reviews the storyboard and decides VPC-Q1; the same agents continue to the hi-fi build.
-  4. Orchestrator assembles and runs `check --json` and snapshots; the QA agent reviews; fixes go back to the owning agent.
-- The presenter asked to see the final result and give feedback after it, so the agent carries on to the storyboard and the build without stopping, and presents the result for feedback.
+- Show the presenter the built deck (`npm run present` from the repository root, or the snapshots in `snapshots/final/`) and collect feedback; the presenter asked to give feedback after seeing the final result.
+- Items the presenter must rule on: the slide 27 claim change (outline round 2 in `content/outline.md`); the cover name "Duy Khiem Nguyen" and event line; keeping the optional console walkthrough on slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon.
+- Live motion: `references/build/live-motion.md` of the `slide-motions` skill is unreadable here; the deck is seek-only until the presenter grants read access or pastes the file.
+- After feedback: apply it through the owning slide files in `slide/src/` and `node scripts/assemble.mjs`; then the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md`.
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
-- Before the build, read the Transit Gateway and cross-AZ data transfer prices for Asia Pacific (Singapore) (VPC-D3) and fill slides 25 and 27.
 
 ## VPC-P1: Phase 1 - Discover and pick the angle
 
@@ -48,12 +45,17 @@ code_ref: "63fa91a"
 
 - Deliver: metaphor table, visual outline, build guideline; a low-fidelity storyboard snapshotted per slide.
 - Runs as: VPC-D14 (orchestrator plus Sonnet subagents).
+- Status: complete 2026-12-09.
+- Evidence: metaphor table, visual outline (29 rows) and build guideline in `content/outline.md`; storyboard generated from the visual outline and snapshotted per slide; reviewed by the orchestrator; build agents went straight to the final slides and the planned style sample of slide 3 was skipped (VPC-D14).
 - Acceptance: motion explains the peering mesh against the transit hub; the orchestrator reviews the storyboard; the presenter reviews the built result ("let see the final result, i will have feedback after").
 
 ## VPC-P4: Phase 4 - Build with the FCAJ theme
 
 - Deliver: `slide/index.html` with `slide/assets/fcaj/`, the script in `content/outline.md`, closing slide with the presenter's GitHub and LinkedIn QR codes.
 - Runs as: VPC-D14; slides built as fragments in `slide/src/` and assembled into `slide/index.html` by the orchestrator.
+- Status: in progress. Slides built by six Sonnet agents and assembled by the orchestrator 2026-12-09; script and speaker script not written.
+- Evidence, 2026-12-09: `npx hyperframes check slide --json` ok with only the deck-exempt warnings; every slide snapshotted at its last fragment and viewed (`snapshots/final/`), slide 21 station position fixed after it; `present` on port 3104 answered 200 for the page and every theme, vendor, icon, font and logo asset; both QR codes decoded with zxing-cpp to the presenter URLs (by the B6 agent); Singapore prices from `content/research/pricing-singapore.md`.
+- Not verified: clicking through in a browser, live motion, a phone scan of the QR codes.
 - Acceptance: `npx hyperframes check --json` clean; `snapshot --at` per slide matches the FCAJ sample decks; both QR codes decode to their URLs.
 
 ## VPC-P5: Phase 5 - Live check

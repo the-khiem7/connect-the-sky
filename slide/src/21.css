@@ -1,2 +1,2 @@
-#s21 #s21-claim { position:absolute; left:110px; top:250px; width:820px; margin:0; font-size:72px; font-weight:700; line-height:1.12; }
-#s21 #s21-sub { position:absolute; left:110px; top:760px; width:820px; margin:0; font-size:44px; color:#cbd5f5; line-height:1.2; }
+#s21 #s21-claim { position:absolute; left:110px; top:340px; width:820px; margin:0; font-size:72px; font-weight:700; line-height:1.12; text-wrap:balance; }
+#s21 #s21-sub { position:absolute; left:110px; top:640px; width:820px; margin:0; font-size:44px; color:#cbd5f5; line-height:1.2; text-wrap:balance; }

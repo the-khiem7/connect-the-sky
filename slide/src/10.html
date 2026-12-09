@@ -1,23 +1,23 @@
 <div id="s10-fig" style="position:absolute;left:0;top:0;width:1728px;height:700px">
-  <svg width="1728" height="700" viewBox="0 0 1728 700" style="position:absolute;left:0;top:0">
-    <line id="s10-try" x1="600" y1="350" x2="1128" y2="350" pathLength="1" stroke="#ff9900" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
-    <line id="s10-line" x1="600" y1="350" x2="1128" y2="350" pathLength="1" stroke="#fff" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <svg width="528" height="16" viewBox="0 0 528 16" style="position:absolute;left:600px;top:228px">
+    <line id="s10-try" x1="0" y1="8" x2="528" y2="8" pathLength="1" stroke="#ff9900" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line id="s10-line" x1="0" y1="8" x2="528" y2="8" pathLength="1" stroke="#fff" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
   </svg>
-  <div class="sm-group" id="s10-vpcA" style="left:40px;top:140px;width:560px;height:420px">
+  <div class="sm-group" id="s10-vpcA" style="left:40px;top:16px;width:560px;height:440px">
     <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>dev</span></div>
-    <div class="cidr" id="s10-ca" style="top:130px">10.0.0.0/16</div>
-    <div class="itile" style="left:232px;top:230px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+    <div class="cidr" id="s10-ca" style="top:140px">10.0.0.0/16</div>
+    <div class="itile" style="left:232px;top:248px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
   </div>
-  <div class="sm-group" id="s10-vpcB" style="left:1128px;top:140px;width:560px;height:420px">
+  <div class="sm-group" id="s10-vpcB" style="left:1128px;top:16px;width:560px;height:440px">
     <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>prod</span></div>
-    <div class="cidr" id="s10-cb-old" style="top:130px">10.0.0.0/16</div>
-    <div class="cidr" id="s10-cb-new" style="top:130px">10.1.0.0/16</div>
-    <div class="itile" style="left:232px;top:230px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+    <div class="cidr" id="s10-cb-old" style="top:140px">10.0.0.0/16</div>
+    <div class="cidr" id="s10-cb-new" style="top:140px">10.1.0.0/16</div>
+    <div class="itile" style="left:232px;top:248px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
   </div>
-  <div class="itile" id="s10-tile" style="left:808px;top:294px;width:112px;height:112px"><img src="assets/aws-icons/res-vpc-peering.svg" width="84" height="84" alt="VPC peering connection"></div>
   <div class="eq" id="s10-eq">=</div>
-  <svg class="xmark" id="s10-x" width="72" height="72" viewBox="0 0 64 64" style="left:828px;top:314px"><path d="M10 10L54 54M54 10L10 54" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
-  <div class="badge b-bad" id="s10-rej" style="left:654px;top:236px;width:420px">Rejected: overlap</div>
-  <div class="badge b-ok" id="s10-con" style="left:654px;top:236px;width:420px">Connected</div>
+  <div class="itile" id="s10-tile" style="left:808px;top:180px;width:112px;height:112px"><img src="assets/aws-icons/res-vpc-peering.svg" width="84" height="84" alt="VPC peering connection"></div>
+  <svg class="xmark" id="s10-x" width="72" height="72" viewBox="0 0 64 64" style="left:828px;top:200px"><path d="M10 10L54 54M54 10L10 54" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+  <div class="badge b-bad" id="s10-rej" style="left:654px;top:308px">Rejected: overlap</div>
+  <div class="badge b-ok" id="s10-con" style="left:654px;top:308px">Connected</div>
   <div class="rule" id="s10-rule"><b>Plan CIDR blocks first</b><span>An overlap with a secondary block also blocks it</span></div>
 </div>

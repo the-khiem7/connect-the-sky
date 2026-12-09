@@ -1,7 +1,7 @@
 {
   "label": "Hub cost",
   "layout": "content",
-  "title": "The hub costs one extra hop and a charge for every hour and every gigabyte",
+  "title": "The hub costs one extra hop and a charge per hour and per gigabyte",
   "background": {
     "css": "sweep"
   },
@@ -11,6 +11,7 @@
     3.5,
     5.5
   ],
+  "titleLines": 2,
   "notes": "The hub adds one hop and bills per attachment hour and per GB processed (Singapore). Security groups cannot reference each other across the hub.",
   "kicker": "Transit Gateway"
 }

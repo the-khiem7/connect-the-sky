@@ -1,13 +1,13 @@
 #s25 .s25-panel { position:absolute; box-sizing:border-box; border:3px solid var(--sm-panel-line); border-radius:24px; background:rgba(13,19,48,0.6); }
 #s25 .s25-row { position:absolute; left:40px; font-size:40px; }
 #s25 .s25-node { position:absolute; width:96px; display:flex; flex-direction:column; align-items:center; font-size:40px; font-weight:700; color:#fff; }
-#s25 .s25-badge { position:absolute; left:600px; top:292px; width:160px; text-align:center; padding:6px 0; border-radius:40px; background:#ff9900; color:#141b4d; font-size:40px; font-weight:700; }
+#s25 .s25-badge { position:absolute; box-sizing:border-box; left:640px; top:284px; width:160px; height:60px; text-align:center; line-height:48px; padding:6px 0; border-radius:40px; background:#ff9900; color:#141b4d; font-size:40px; font-weight:700; }
 #s25 .s25-cardhead { display:flex; align-items:center; gap:20px; padding:28px 40px; font-size:48px; font-weight:700; }
 #s25 .s25-cardhead .ico { width:80px; height:80px; }
 #s25 .s25-price { padding:12px 40px 28px; display:flex; flex-direction:column; }
 #s25 .s25-big { font-size:84px; font-weight:700; color:#ff9900; line-height:1.1; }
 #s25 .s25-small { font-size:40px; color:#cbd5f5; }
-#s25 #s25-note { position:absolute; left:0; top:610px; width:1728px; box-sizing:border-box; padding:16px 32px; border:3px solid #ff5c5c; border-radius:20px; background:rgba(255,92,92,0.14); font-size:44px; font-weight:700; display:flex; align-items:center; gap:24px; }
+#s25 #s25-note { position:absolute; left:0; top:580px; width:1728px; box-sizing:border-box; padding:16px 32px; border:3px solid #ff5c5c; border-radius:20px; background:rgba(255,92,92,0.14); font-size:44px; font-weight:700; display:flex; align-items:center; gap:24px; }
 #s25 .s25-no { display:inline-flex; width:72px; height:72px; border-radius:50%; background:#ff5c5c; color:#fff; font-size:32px; align-items:center; justify-content:center; }
 #s25 .ico { display:block; flex:none; width:96px; height:96px; background-size:contain; background-repeat:no-repeat; background-position:center; }
 #s25 .sm-group-label .ico { width:48px; height:48px; }

@@ -1,7 +1,7 @@
 {
   "label": "Routes",
   "layout": "content",
-  "title": "Peering works only after both sides add a route to each other",
+  "title": "Peering works only once both sides add a route",
   "background": {
     "css": "slate"
   },
@@ -13,6 +13,7 @@
     7.5,
     9.5
   ],
+  "titleLines": 1,
   "notes": "Request, accept, then a route in both tables. Show the packet failing until the second route exists. Security groups still apply.",
   "kicker": "VPC Peering"
 }

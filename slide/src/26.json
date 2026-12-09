@@ -2,7 +2,7 @@
   "label": "Recap 5",
   "layout": "recap",
   "kicker": "Recap - Transit Gateway",
-  "title": "Transit Gateway: one hub, n attachments",
+  "title": "Transit Gateway: one hub for every VPC",
   "titleLines": 1,
   "background": {
     "css": "slate"

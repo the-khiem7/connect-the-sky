@@ -122,30 +122,30 @@ Round 1. Cover and closing carry the section title and the takeaway; every other
 |---|---|---|---|---|---|
 | 1 | Cover | VPC Peering & Transit Gateway: Connecting the Sky | Speaker, event, FCAJ | - | 0 |
 | 2 | Opening hook | Two offices of one company cannot call each other until someone builds the line | Same company, separate networks; a line has to be built; today: how AWS builds it | Everyday illustration | 1 |
-| 3 | Basics | Your app already lives inside a private network called a VPC | Address range; subnets in Availability Zones; your EC2 or container inside | Architecture diagram: VPC, 2 subnets, instance | 1.5 |
-| 4 | Basics | The route table decides where every packet leaves your subnet | `local` route; `0.0.0.0/0` to the internet gateway; one table per subnet | Diagram, zoom into the route table | 1.5 |
-| 5 | Basics | Two VPCs cannot talk by default, even in the same account | Isolation is the default; no route between them; something must connect them | Diagram: two VPCs, blocked packet | 1 |
-| 6 | Recap 1 | Part 1 in three tiles | VPC = private network; route table = signpost; isolated by default | Rounded tiles | 0.5 |
+| 3 | Basics | Your app already lives in a private network: a VPC | Address range; subnets in Availability Zones; your EC2 or container inside | Architecture diagram: VPC, 2 subnets, instance | 1.5 |
+| 4 | Basics | The route table decides where packets leave a subnet | `local` route; `0.0.0.0/0` to the internet gateway; one table per subnet | Diagram, zoom into the route table | 1.5 |
+| 5 | Basics | Two VPCs cannot talk by default, even in one account | Isolation is the default; no route between them; something must connect them | Diagram: two VPCs, blocked packet | 1 |
+| 6 | Recap 1 | A VPC is private and isolated by default | VPC = private network; route table = signpost; isolated by default | Rounded tiles | 0.5 |
 | 7 | Peering opener | A private bridge between two buildings beats going out through the street | Everyday image of a skybridge | Everyday illustration | 0.5 |
-| 8 | Peering | A VPC peering connection joins two VPCs as if they were one network | Private IPs; same or other account; same or other Region; stays on the AWS backbone | Diagram: dev VPC, prod VPC, peering | 1.5 |
-| 9 | Peering | Peering works only after both sides add a route to each other | Request and accept; route in both tables; security groups still apply | Diagram, zoom into both route tables | 1.5 |
+| 8 | Peering | A VPC peering joins two VPCs like one network | Private IPs; same or other account; same or other Region; stays on the AWS backbone | Diagram: dev VPC, prod VPC, peering | 1.5 |
+| 9 | Peering | Peering works only once both sides add a route | Request and accept; route in both tables; security groups still apply | Diagram, zoom into both route tables | 1.5 |
 | 10 | Peering | Overlapping address ranges make peering impossible, so plan CIDR blocks first | `10.0.0.0/16` against `10.0.0.0/16` is rejected; overlap blocks even with secondary blocks | AWS whitepaper | 1 |
 | 11 | Peering, optional | Creating a peering takes three steps in the console: request, accept, route | Mock AWS Console screens in Cloudscape style | Walkthrough, kept only if time allows | 1.5 |
-| 12 | Recap 2 | Part 2 in three tiles | Bridge between two VPCs; routes on both sides; no overlapping ranges | Rounded tiles | 0.5 |
-| 13 | Limits | Peering is not transitive: A reaches B and B reaches C, yet A cannot reach C | The quiz first; the packet stops at B; A-C needs its own peering | Diagram: 3 VPCs, animated packet | 1.5 |
-| 14 | Limits | A peered VPC cannot borrow your NAT gateway or internet gateway | No edge-to-edge routing; also VPN and Direct Connect | re:Post article | 1 |
-| 15 | Limits | Every new VPC in a full mesh needs a peering to every other VPC | 4 VPCs = 6, 10 = 45, 20 = 190; every route table edited by hand | Mesh drawn line by line | 1.5 |
-| 16 | Limits | AWS itself calls peering more than two VPCs an anti-pattern | Well-Architected REL02-BP04; 50 peerings per VPC, up to 125 | Well-Architected, quotas page | 0.5 |
-| 17 | Recap 3 | Part 3 in three tiles | Not transitive; no shared way out; mesh grows as n(n-1)/2 | Rounded tiles | 0.5 |
+| 12 | Recap 2 | Peering: a bridge with routes on both sides | Bridge between two VPCs; routes on both sides; no overlapping ranges | Rounded tiles | 0.5 |
+| 13 | Limits | Peering is not transitive: A cannot reach C via B | The quiz first; the packet stops at B; A-C needs its own peering | Diagram: 3 VPCs, animated packet | 1.5 |
+| 14 | Limits | A peer cannot borrow your NAT or internet gateway | No edge-to-edge routing; also VPN and Direct Connect | re:Post article | 1 |
+| 15 | Limits | Each new VPC needs a peering to every other VPC | 4 VPCs = 6, 10 = 45, 20 = 190; every route table edited by hand | Mesh drawn line by line | 1.5 |
+| 16 | Limits | AWS calls multi-VPC peering an anti-pattern | Well-Architected REL02-BP04; 50 peerings per VPC, up to 125 | Well-Architected, quotas page | 0.5 |
+| 17 | Recap 3 | Peering: not transitive, no shared way out | Not transitive; no shared way out; mesh grows as n(n-1)/2 | Rounded tiles | 0.5 |
 | 18 | Nitro | VPC networking does not run on your server's CPU: it runs on a dedicated Nitro card | Nitro card, security chip, hypervisor; the VPC data plane offloaded; ENA is what your instance sees | Isometric server, zoom into the Nitro Card for VPC | 1.5 |
 | 19 | Nitro | The Nitro card encrypts traffic between peered VPCs, but not through a transit gateway | AES-256-GCM on supported instances; same or peered VPC; not through a load balancer or transit gateway | Nitro security whitepaper | 1 |
-| 20 | Recap 4 | Part 4 in three tiles | Networking on hardware; host CPU left to you; encryption in VPC and peering | Rounded tiles | 0.5 |
+| 20 | Recap 4 | Nitro moves VPC networking onto a card | Networking on hardware; host CPU left to you; encryption in VPC and peering | Rounded tiles | 0.5 |
 | 21 | Hub opener | A city that outgrows its bridges builds a central station | Everyday image of a transit hub | Everyday illustration | 0.5 |
-| 22 | Transit Gateway | Transit Gateway turns the mesh into a hub: one attachment per VPC | 10 VPCs = 10 attachments instead of 45 peerings; up to 5000 attachments per Region | Diagram: mesh morphs into hub and spoke | 1.5 |
-| 23 | Transit Gateway | Through the hub, A reaches C: Transit Gateway routes transitively | Packet passes through the hub; routing held in one place | Diagram, animated packet through the hub | 1 |
-| 24 | Transit Gateway | Separate Transit Gateway route tables keep dev and prod apart on one hub | Association and propagation; dev cannot reach prod; shared services reach both | Diagram, zoom into two TGW route tables | 1.5 |
-| 25 | Transit Gateway | The hub costs one extra hop and a charge for every hour and every gigabyte | Added latency; per-attachment hourly charge and per-GB processing, Singapore prices; no security group cross-reference | Pricing page, whitepaper comparison | 1 |
-| 26 | Recap 5 | Part 5 in three tiles | One hub, n attachments; transitive routing; route tables for separation | Rounded tiles | 0.5 |
+| 22 | Transit Gateway | Transit Gateway: one hub, one attachment per VPC | 10 VPCs = 10 attachments instead of 45 peerings; up to 5000 attachments per Region | Diagram: mesh morphs into hub and spoke | 1.5 |
+| 23 | Transit Gateway | Transit Gateway routes A to C through the hub | Packet passes through the hub; routing held in one place | Diagram, animated packet through the hub | 1 |
+| 24 | Transit Gateway | Route tables keep dev and prod apart on one hub | Association and propagation; dev cannot reach prod; shared services reach both | Diagram, zoom into two TGW route tables | 1.5 |
+| 25 | Transit Gateway | The hub costs one extra hop and a charge per hour and per gigabyte | Added latency; per-attachment hourly charge and per-GB processing, Singapore prices; no security group cross-reference | Pricing page, whitepaper comparison | 1 |
+| 26 | Recap 5 | Transit Gateway: one hub for every VPC | One hub, n attachments; transitive routing; route tables for separation | Rounded tiles | 0.5 |
 | 27 | Choose | Peering costs less in dollars; the hub pays back in effort as VPCs grow | Monthly bill of 3 and 10 VPCs with each option, Singapore prices; connections to manage: 3 against 3, 45 against 10 | `content/research/pricing-singapore.md` | 1.5 |
 | 28 | Choose | Count your VPCs, check whether traffic must pass through, then pick | Decision table: VPC count, transit need, cost | When-to-pick table | 1.5 |
 | 29 | Closing | Start with a bridge, grow into a hub | Takeaway; GitHub and LinkedIn QR codes | FCAJ closing slide | 1 |
@@ -213,6 +213,7 @@ Shared figures keep their colour, size and place between neighbouring slides: VP
 | Round | Change | Accepted |
 |---|---|---|
 | 1 | First full outline, 29 slides | Yes, 2026-12-09 |
+| 3 | Titles shortened to one line or two even lines after the presenter asked that no title leave a word alone on its last line; each keeps its claim (slides 3, 4, 5, 8, 9, 13, 14, 15, 16, 22, 23, 24, 25) and the five recaps get a claim instead of "Part N in three tiles" (slides 6, 12, 17, 20, 26) | Pending, shown to the presenter with the rebuilt deck |
 | 2 | Slide 27 claim changed: Singapore prices show peering cheaper than Transit Gateway at 3 and at 10 VPCs (1,000 GB a month), so "the hub pays for itself" was false on the bill | Pending, shown to the presenter with the built deck |
 
 ## Verified figures

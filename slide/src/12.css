@@ -1,0 +1,11 @@
+#s12 .sm-tile { padding: 40px 44px; }
+#s12 .sm-tile .sm-tile-art { height: 260px; }
+#s12 .s12-vp { width: 110px; height: 150px; border: 5px solid #7aa116; border-radius: 8px; background: rgba(122,161,22,0.12); flex: none; }
+#s12 .s12-link { width: 36px; height: 6px; background: #fff; flex: none; }
+#s12 .s12-bridge { width: 112px; height: 112px; border-radius: 24px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+#s12 .s12-rows { display: flex; flex-direction: column; gap: 20px; }
+#s12 .s12-row { display: flex; align-items: center; gap: 14px; background: #0d1330; border: 2px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 14px 22px; font-size: 40px; line-height: 1; color: #fff; white-space: nowrap; }
+#s12 .mono { font-family: "Consolas", "Courier New", monospace; }
+#s12 .pcx { color: #ff9900; }
+#s12 .arrow { font-family: "Consolas", "Courier New", monospace; color: #cbd5f5; }
+#s12 .sm-tile .sm-tile-head { min-height: 2.3em; }

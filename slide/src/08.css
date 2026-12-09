@@ -1,0 +1,10 @@
+#s08 .sm-group { background: rgba(122,161,22,0.08); }
+#s08 .sm-group > .sm-group-label { font-size: 40px; }
+#s08 .cidr { position: absolute; left: 0; right: 0; text-align: center; font-family: "Consolas", "Courier New", monospace; font-size: 48px; font-weight: 700; color: #fff; }
+#s08 .itile { position: absolute; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 24px; z-index: 3; }
+#s08 .itile img { display: block; }
+#s08 .pkt { z-index: 2; opacity: 0; }
+#s08 .chip { display: inline-block; font-size: 40px; line-height: 1; padding: 6px 24px; border-radius: 999px; border: 2px solid #cbd5f5; background: rgba(255,255,255,0.08); color: #fff; white-space: nowrap; }
+#s08 .badge { position: absolute; font-size: 40px; line-height: 1; padding: 6px 24px; border-radius: 12px; white-space: nowrap; opacity: 0; text-align: center; }
+#s08 .xmark { position: absolute; z-index: 4; opacity: 0; }
+#s08 .chips { position: absolute; left: 40px; top: 580px; width: 1648px; display: flex; flex-wrap: wrap; gap: 10px 24px; }

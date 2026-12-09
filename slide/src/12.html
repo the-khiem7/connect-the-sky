@@ -1,1 +1,40 @@
-<div class="sb-box" id="s12-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Recap: three tiles - peering icon "Private bridge between two VPCs", two route rows "Routes on both sides", two overlapping circles "No overlapping ranges"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>tiles at rest</p></div>
+<div class="sm-tiles" id="s12-tiles">
+  <div class="sm-tile" id="s12-t1">
+    <div class="sm-tile-art">
+      <div class="s12-vp"></div>
+      <div class="s12-link"></div>
+      <div class="s12-bridge"><img src="assets/aws-icons/res-vpc-peering.svg" width="84" height="84" alt="VPC peering connection"></div>
+      <div class="s12-link"></div>
+      <div class="s12-vp"></div>
+    </div>
+    <div>
+      <div class="sm-tile-head">Private bridge between two VPCs</div>
+      <div class="sm-tile-sub">Private IPs only</div>
+    </div>
+  </div>
+  <div class="sm-tile" id="s12-t2">
+    <div class="sm-tile-art">
+      <div class="s12-rows">
+        <div class="s12-row"><span class="mono">10.1.0.0/16</span><span class="arrow">-&gt;</span><span class="mono pcx">pcx</span></div>
+        <div class="s12-row"><span class="mono">10.0.0.0/16</span><span class="arrow">-&gt;</span><span class="mono pcx">pcx</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sm-tile-head">Routes on both sides</div>
+      <div class="sm-tile-sub">A row in each table</div>
+    </div>
+  </div>
+  <div class="sm-tile" id="s12-t3">
+    <div class="sm-tile-art">
+      <svg width="360" height="220" viewBox="0 0 360 220" fill="none">
+        <circle cx="130" cy="110" r="90" stroke="#7aa116" stroke-width="8" fill="rgba(122,161,22,0.15)"/>
+        <circle cx="230" cy="110" r="90" stroke="#ff5c5c" stroke-width="8" fill="rgba(255,92,92,0.15)"/>
+        <path d="M155 85 L205 135 M205 85 L155 135" stroke="#ff5c5c" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sm-tile-head">No overlapping ranges</div>
+      <div class="sm-tile-sub">Plan CIDR blocks first</div>
+    </div>
+  </div>
+</div>

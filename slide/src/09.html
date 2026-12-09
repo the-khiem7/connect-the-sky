@@ -1,1 +1,38 @@
-<div class="sb-box" id="s09-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Same figure; both route tables zoom in under their VPC; the row 10.1.0.0/16 -&gt; pcx-1a2b appears in A, 10.0.0.0/16 -&gt; pcx-1a2b in B; packet crosses only after both rows exist</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>figure with peering line, packet stuck</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>request then accept badges</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>route added in A, packet still returns blocked</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">4</span>route added in B, packet makes the round trip</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">5</span>note "security groups still apply"</p></div>
+<div id="s09-fig" style="position:absolute;left:0;top:30px;width:1728px;height:700px">
+  <svg width="1728" height="700" viewBox="0 0 1728 700" style="position:absolute;left:0;top:0">
+    <line id="s09-pend" x1="600" y1="170" x2="1128" y2="170" pathLength="1" stroke="#cbd5f5" stroke-width="6" stroke-dasharray="0.025 0.02" opacity="0"/>
+    <line id="s09-line" x1="600" y1="170" x2="1128" y2="170" pathLength="1" stroke="#fff" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <div class="sm-group" id="s09-vpcA" style="left:40px;top:20px;width:560px;height:300px">
+    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>dev</span></div>
+    <div class="cidr" style="top:80px">10.0.0.0/16</div>
+    <div class="itile" style="left:232px;top:164px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+  </div>
+  <div class="sm-group" id="s09-vpcB" style="left:1128px;top:20px;width:560px;height:300px">
+    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>prod</span></div>
+    <div class="cidr" style="top:80px">10.1.0.0/16</div>
+    <div class="itile" style="left:232px;top:164px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+  </div>
+  <div class="itile" id="s09-tile" style="left:808px;top:114px;width:112px;height:112px"><img src="assets/aws-icons/res-vpc-peering.svg" width="84" height="84" alt="VPC peering connection"></div>
+  <div class="sm-rt" id="s09-rtA" style="left:40px;top:350px">
+    <div class="rt-title">Route table</div>
+    <table><tbody>
+      <tr><td>10.0.0.0/16</td><td class="tg">local</td></tr>
+      <tr class="new" id="s09-rowA"><td>10.1.0.0/16</td><td class="tg">pcx-1a2b</td></tr>
+    </tbody></table>
+  </div>
+  <div class="sm-rt" id="s09-rtB" style="left:1128px;top:350px">
+    <div class="rt-title">Route table</div>
+    <table><tbody>
+      <tr><td>10.1.0.0/16</td><td class="tg">local</td></tr>
+      <tr class="new" id="s09-rowB"><td>10.0.0.0/16</td><td class="tg">pcx-1a2b</td></tr>
+    </tbody></table>
+  </div>
+  <div class="badge b-req" id="s09-b1" style="left:660px;top:250px;width:408px">Request sent</div>
+  <div class="badge b-req" id="s09-b2" style="left:660px;top:310px;width:408px">Accepted</div>
+  <div class="badge b-ok" id="s09-b3" style="left:660px;top:380px;width:408px">Round trip works</div>
+  <svg class="xmark" id="s09-x1" width="56" height="56" viewBox="0 0 64 64" style="left:632px;top:142px"><path d="M10 10L54 54M54 10L10 54" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+  <svg class="xmark" id="s09-x2" width="56" height="56" viewBox="0 0 64 64" style="left:1040px;top:142px"><path d="M10 10L54 54M54 10L10 54" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+  <div class="sm-packet pkt" id="s09-pk" style="left:0;top:152px"></div>
+  <div class="note" id="s09-note"><span>Security groups still apply</span></div>
+</div>

@@ -13,6 +13,6 @@
     7.5,
     9.5
   ],
-  "notes": "",
+  "notes": "Request, accept, then a route in both tables. Show the packet failing until the second route exists. Security groups still apply.",
   "kicker": "VPC Peering"
 }

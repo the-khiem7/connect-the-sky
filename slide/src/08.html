@@ -1,1 +1,24 @@
-<div class="sb-box" id="s08-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Slide 5 figure reused: VPC A "dev" and VPC B "prod"; a peering connection icon in the middle, a line draws between the VPCs; labels "private IPs", "same or other account", "same or other Region", "stays on the AWS backbone"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>two VPCs</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>peering line draws with the peering icon</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>the four properties enter one by one as chips</p></div>
+<div id="s08-fig" style="position:absolute;left:0;top:0;width:1728px;height:700px">
+  <svg width="1728" height="700" viewBox="0 0 1728 700" style="position:absolute;left:0;top:0">
+    <line id="s08-line" x1="600" y1="350" x2="1128" y2="350" pathLength="1" stroke="#fff" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <div class="sm-group" id="s08-vpcA" style="left:40px;top:140px;width:560px;height:420px">
+    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>dev</span></div>
+    <div class="cidr" style="top:130px">10.0.0.0/16</div>
+    <div class="itile" style="left:232px;top:230px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+  </div>
+  <div class="sm-group" id="s08-vpcB" style="left:1128px;top:140px;width:560px;height:420px">
+    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>prod</span></div>
+    <div class="cidr" style="top:130px">10.1.0.0/16</div>
+    <div class="itile" style="left:232px;top:230px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+  </div>
+  <div class="itile" id="s08-tile" style="left:808px;top:294px;width:112px;height:112px"><img src="assets/aws-icons/res-vpc-peering.svg" width="84" height="84" alt="VPC peering connection"></div>
+  <div class="sm-packet pkt" id="s08-pab" style="left:0;top:322px"></div>
+  <div class="sm-packet pkt" id="s08-pba" style="left:0;top:346px"></div>
+  <div class="chips" id="s08-chips">
+    <span class="chip">Private IPs</span>
+    <span class="chip">Same or other account</span>
+    <span class="chip">Same or other Region</span>
+    <span class="chip">Stays on the AWS backbone</span>
+  </div>
+</div>

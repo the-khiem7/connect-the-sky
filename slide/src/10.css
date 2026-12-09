@@ -1,0 +1,15 @@
+#s10 .sm-group { background: rgba(122,161,22,0.08); }
+#s10 .sm-group > .sm-group-label { font-size: 40px; }
+#s10 .cidr { position: absolute; left: 0; right: 0; text-align: center; font-family: "Consolas", "Courier New", monospace; font-size: 48px; font-weight: 700; color: #fff; }
+#s10 .itile { position: absolute; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 24px; z-index: 3; }
+#s10 .itile img { display: block; }
+#s10 .pkt { z-index: 2; opacity: 0; }
+#s10 .chip { display: inline-block; font-size: 40px; line-height: 1; padding: 6px 24px; border-radius: 999px; border: 2px solid #cbd5f5; background: rgba(255,255,255,0.08); color: #fff; white-space: nowrap; }
+#s10 .badge { position: absolute; font-size: 40px; line-height: 1; padding: 6px 24px; border-radius: 12px; white-space: nowrap; opacity: 0; text-align: center; }
+#s10 .xmark { position: absolute; z-index: 4; opacity: 0; }
+#s10 .badge.b-bad { border: 2px solid #ff5c5c; background: rgba(255,92,92,0.15); color: #ff5c5c; font-weight: 700; }
+#s10 .badge.b-ok { border: 2px solid #3ddc84; background: rgba(61,220,132,0.15); color: #3ddc84; font-weight: 700; }
+#s10 .eq { position: absolute; left: 814px; top: 128px; width: 100px; text-align: center; font-size: 88px; font-weight: 700; line-height: 1; color: #ff9900; opacity: 0; }
+#s10 .rule { position: absolute; left: 0; width: 1728px; top: 596px; text-align: center; opacity: 0; }
+#s10 .rule b { display: block; font-size: 56px; line-height: 1.1; color: #fff; }
+#s10 .rule span { display: block; font-size: 40px; line-height: 1.2; color: #cbd5f5; margin-top: 8px; }

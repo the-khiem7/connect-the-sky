@@ -1,1 +1,52 @@
-<div class="sb-box" id="s11-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Optional walkthrough: three mock console panels in Cloudscape style (Create peering connection form, Accept request dialog, Edit routes table), one after another; a cursor clicks the primary button</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>panel 1 "Request"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>panel 2 "Accept"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>panel 3 "Route"</p></div>
+<div id="s11-steps" style="position:absolute;left:0;top:30px;width:1728px;height:64px">
+  <span class="pill" id="s11-st1">1 Request</span>
+  <span class="pill" id="s11-st2">2 Accept</span>
+  <span class="pill" id="s11-st3">3 Route</span>
+  <span class="mockflag">Console mock</span>
+</div>
+<div id="s11-stage" style="position:absolute;left:0;top:114px;width:1728px;height:580px">
+  <div class="panel" id="s11-p1">
+    <div class="crumb" style="left:48px;top:20px">VPC &gt; Peering connections &gt; Create</div>
+    <div class="ptitle" style="left:48px;top:58px">Create peering connection</div>
+    <div class="hr" style="top:128px"></div>
+    <div class="lbl" style="left:48px;top:150px">Name tag</div>
+    <div class="inp" style="left:48px;top:190px;width:760px">dev-to-prod</div>
+    <div class="lbl" style="left:48px;top:274px">VPC ID (requester)</div>
+    <div class="inp mono" style="left:48px;top:314px;width:760px">vpc-0a1b</div>
+    <div class="lbl" style="left:48px;top:398px">VPC ID (accepter)</div>
+    <div class="inp mono" style="left:48px;top:438px;width:760px">vpc-0c2d</div>
+    <div class="lbl" style="left:888px;top:150px">Account</div>
+    <div class="inp" style="left:888px;top:190px;width:760px">My account</div>
+    <div class="lbl" style="left:888px;top:274px">Region</div>
+    <div class="inp" style="left:888px;top:314px;width:760px">This Region</div>
+    <div class="btn orange" id="s11-b1" style="left:888px;top:438px;width:760px">Create peering connection</div>
+  </div>
+  <div class="panel" id="s11-p2">
+    <div class="ptitle" style="left:48px;top:40px;color:#5f6b7a">Peering connections</div>
+    <div class="hr" style="top:110px"></div>
+    <div class="row" style="left:48px;top:140px"><span class="mono">pcx-1a2b</span><span class="muted">Pending acceptance</span></div>
+    <div class="scrim"></div>
+    <div class="dlg" style="left:264px;top:60px;width:1200px;height:480px">
+      <div class="ptitle" style="left:48px;top:36px">Accept VPC peering connection</div>
+      <div class="dtext" style="left:48px;top:128px">Accept this request from dev to prod?</div>
+      <div class="dtext mono" style="left:48px;top:196px">pcx-1a2b</div>
+      <div class="btn ghost" style="left:588px;top:356px;width:200px">Cancel</div>
+      <div class="btn blue" id="s11-b2" style="left:812px;top:356px;width:340px">Accept request</div>
+    </div>
+  </div>
+  <div class="panel" id="s11-p3">
+    <div class="crumb" style="left:48px;top:20px">VPC &gt; Route tables &gt; Edit routes</div>
+    <div class="ptitle" style="left:48px;top:58px">Edit routes</div>
+    <div class="hr" style="top:128px"></div>
+    <div class="lbl" style="left:48px;top:150px">Destination</div>
+    <div class="lbl" style="left:700px;top:150px">Target</div>
+    <div class="inp mono" style="left:48px;top:190px;width:560px">10.0.0.0/16</div>
+    <div class="inp" style="left:700px;top:190px;width:560px">local</div>
+    <div class="inp mono hl" id="s11-r2a" style="left:48px;top:282px;width:560px">10.1.0.0/16</div>
+    <div class="inp mono hl" id="s11-r2b" style="left:700px;top:282px;width:560px">pcx-1a2b</div>
+    <div class="btn ghost" style="left:48px;top:432px;width:260px">Add route</div>
+    <div class="btn ghost" style="left:1010px;top:488px;width:220px">Cancel</div>
+    <div class="btn blue" id="s11-b3" style="left:1262px;top:488px;width:380px">Save changes</div>
+  </div>
+  <svg id="s11-cur" width="44" height="52" viewBox="0 0 44 52" style="position:absolute;left:0;top:0;z-index:20;filter:drop-shadow(0 3px 4px rgba(0,0,0,0.5))"><path d="M4 2 L4 40 L14 31 L21 48 L28 45 L21 29 L35 29 Z" fill="#fff" stroke="#16191f" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>

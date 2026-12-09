@@ -5,10 +5,10 @@
   "background": {
     "file": "aurora-teal.svg"
   },
-  "duration": 8,
+  "duration": 5,
   "fragments": [
     1.5
   ],
-  "notes": "",
+  "notes": "One hub with one attachment per VPC, transitive routing, and route tables that separate environments.",
   "kicker": "Recap - Transit Gateway"
 }

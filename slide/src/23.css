@@ -1,0 +1,9 @@
+#s23 .sm-group { background:rgba(13,19,48,0.55); }
+#s23 .sm-group > .sm-group-label { font-size:40px; }
+#s23 #s23-trans { position:absolute; left:664px; top:130px; width:400px; text-align:center; font-size:56px; font-weight:700; color:#ff9900; }
+#s23 #s23-rt { left:444px; top:150px; width:840px; padding:28px 40px; border-color:#8c4fff; }
+#s23 .s23-rt-title { font-size:44px; font-weight:700; margin-bottom:16px; }
+#s23 #s23-rt th { font-size:40px; padding-right:40px; }
+#s23 #s23-rt td { padding:8px 40px 8px 0; }
+#s23 .ico { display:block; flex:none; width:96px; height:96px; background-size:contain; background-repeat:no-repeat; background-position:center; }
+#s23 .sm-group-label .ico { width:48px; height:48px; }

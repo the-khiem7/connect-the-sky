@@ -1,1 +1,19 @@
-<div class="sb-box" id="s25-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Split: left the extra hop (A to hub to B against A to B), right the price card "0.07 USD per attachment per hour, 0.02 USD per GB, Singapore"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>hop comparison</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>price card</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>note "no security group reference across the hub"</p></div>
+<div id="s25-left" class="s25-panel" style="left:0;top:40px;width:840px;height:540px">
+<div class="sm-label s25-row" style="top:20px">Peering: A to B</div>
+<div class="s25-node" style="left:40px;top:90px"><span class="ico" style="background-image:url('assets/aws-icons/res-vpc.svg');"></span><span>A</span></div>
+<div class="s25-node" style="left:704px;top:90px"><span class="ico" style="background-image:url('assets/aws-icons/res-vpc.svg');"></span><span>B</span></div>
+<svg viewBox="0 0 840 540" width="840" height="540" style="position:absolute;left:0;top:0" fill="none" stroke-linecap="round"><path id="s25-l1" pathLength="1" d="M136 140L704 140" stroke="#cbd5f5" stroke-width="8"/><path id="s25-l2a" pathLength="1" d="M136 410L350 410" stroke="#8c4fff" stroke-width="8"/><path id="s25-l2b" pathLength="1" d="M490 410L704 410" stroke="#8c4fff" stroke-width="8"/></svg>
+<div class="sm-label s25-row" style="top:290px">Hub: A to hub to B</div>
+<div class="s25-node" style="left:40px;top:360px"><span class="ico" style="background-image:url('assets/aws-icons/res-vpc.svg');"></span><span>A</span></div>
+<div class="s25-node" style="left:372px;top:360px"><span class="ico" style="background-image:url('assets/aws-icons/service-transit-gateway.svg');"></span><span>Hub</span></div>
+<div class="s25-node" style="left:704px;top:360px"><span class="ico" style="background-image:url('assets/aws-icons/res-vpc.svg');"></span><span>B</span></div>
+<div id="s25-hop" class="s25-badge">+1 hop</div>
+<div id="s25-pk1" class="sm-packet" style="left:0;top:0"></div>
+<div id="s25-pk2" class="sm-packet" style="left:0;top:0"></div>
+</div>
+<div id="s25-card" class="s25-panel" style="left:900px;top:40px;width:828px;height:540px;border-color:#8c4fff">
+<div class="s25-cardhead"><span class="ico" style="background-image:url('assets/aws-icons/service-transit-gateway.svg');"></span>Singapore</div>
+<div class="s25-price"><span class="s25-big">0.07 USD</span><span class="s25-small">per attachment per hour</span></div>
+<div class="s25-price"><span class="s25-big">0.02 USD</span><span class="s25-small">per GB processed</span></div>
+</div>
+<div id="s25-note" class="sm-label"><span class="s25-no">NO</span>No security group references across the hub</div>

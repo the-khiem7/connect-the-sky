@@ -1,1 +1,48 @@
-<div class="sb-box" id="s21-sb" style="left:120px;right:120px;top:140px;bottom:160px;flex-direction:column;align-items:flex-start;justify-content:flex-start"><p class="sm-label" style="font-size:56px;font-weight:700;margin:0 0 24px">A city that outgrows its bridges builds a central station</p><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - City skyline with tangled bridges, then a central station drawn in the middle with straight lines to each building</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>tangled bridges</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>station and straight lines</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>claim line</p></div>
+<div id="s21-wrap" style="position:absolute;inset:0">
+<p id="s21-claim" class="sm-label">A city that outgrows its bridges builds a central station</p>
+<p id="s21-sub" class="sm-label"><span style="color:#b999ff;font-weight:700">Transit Gateway</span> is that station: one hub, a straight line to every VPC</p>
+<svg id="s21-art" viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;left:0;top:0" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><clipPath id="s21-clip"><rect x="0" y="0" width="1920" height="1080"/></clipPath></defs>
+<g id="s21-bridges" stroke="#cbd5f5" stroke-width="6">
+<path class="s21-br" pathLength="1" d="M1390 290 Q1560 470 1676 665"/>
+<path class="s21-br" pathLength="1" d="M1390 290 Q1300 640 1390 790"/>
+<path class="s21-br" pathLength="1" d="M1390 290 Q1200 420 1104 665"/>
+<path class="s21-br" pathLength="1" d="M1676 415 Q1450 480 1390 790"/>
+<path class="s21-br" pathLength="1" d="M1676 415 Q1380 700 1104 665"/>
+<path class="s21-br" pathLength="1" d="M1676 415 Q1400 380 1104 415"/>
+<path class="s21-br" pathLength="1" d="M1676 665 Q1400 520 1104 665"/>
+<path class="s21-br" pathLength="1" d="M1676 665 Q1500 330 1104 415"/>
+<path class="s21-br" pathLength="1" d="M1390 790 Q1250 450 1104 415"/>
+</g>
+<g id="s21-spokes" stroke="#8c4fff" stroke-width="8">
+<path class="s21-sp" pathLength="1" d="M1390 540 L1390 290"/>
+<path class="s21-sp" pathLength="1" d="M1390 540 L1676 415"/>
+<path class="s21-sp" pathLength="1" d="M1390 540 L1676 665"/>
+<path class="s21-sp" pathLength="1" d="M1390 540 L1390 790"/>
+<path class="s21-sp" pathLength="1" d="M1390 540 L1104 665"/>
+<path class="s21-sp" pathLength="1" d="M1390 540 L1104 415"/>
+</g>
+<g id="s21-city" stroke="#fff" stroke-width="5" fill="#0d1330">
+<g transform="translate(1390 290)"><rect x="-55" y="-95" width="110" height="190" rx="6"/><path d="M-30 -60h14M10 -60h14M-30 -20h14M10 -20h14M-30 20h14M10 20h14" stroke="#cbd5f5"/></g>
+<g transform="translate(1676 415)"><rect x="-55" y="-75" width="110" height="150" rx="6"/><path d="M-30 -40h14M10 -40h14M-30 0h14M10 0h14M-30 40h14M10 40h14" stroke="#cbd5f5"/></g>
+<g transform="translate(1676 665)"><rect x="-55" y="-85" width="110" height="170" rx="6"/><path d="M-30 -50h14M10 -50h14M-30 -10h14M10 -10h14M-30 30h14M10 30h14" stroke="#cbd5f5"/></g>
+<g transform="translate(1390 790)"><rect x="-55" y="-95" width="110" height="190" rx="6"/><path d="M-30 -60h14M10 -60h14M-30 -20h14M10 -20h14M-30 20h14M10 20h14" stroke="#cbd5f5"/></g>
+<g transform="translate(1104 665)"><rect x="-55" y="-75" width="110" height="150" rx="6"/><path d="M-30 -40h14M10 -40h14M-30 0h14M10 0h14M-30 40h14M10 40h14" stroke="#cbd5f5"/></g>
+<g transform="translate(1104 415)"><rect x="-55" y="-85" width="110" height="170" rx="6"/><path d="M-30 -50h14M10 -50h14M-30 -10h14M10 -10h14M-30 30h14M10 30h14" stroke="#cbd5f5"/></g>
+</g>
+<g id="s21-station" transform="translate(1390 540)" stroke="#8c4fff" stroke-width="7" fill="#0d1330">
+<rect x="-90" y="-30" width="180" height="90" rx="8"/>
+<path d="M-110 -30L0 -90L110 -30Z"/>
+<circle cx="0" cy="-48" r="14" stroke="#fff" stroke-width="4"/>
+<path d="M-50 60V10h30v50M20 60V10h30v50" stroke="#cbd5f5" stroke-width="5"/>
+</g>
+<g id="s21-trains" fill="#ff9900" stroke="none">
+<g class="s21-tr"><rect x="-22" y="-13" width="44" height="26" rx="8"/></g>
+<g class="s21-tr"><rect x="-22" y="-13" width="44" height="26" rx="8"/></g>
+<g class="s21-tr"><rect x="-22" y="-13" width="44" height="26" rx="8"/></g>
+<g class="s21-tr"><rect x="-22" y="-13" width="44" height="26" rx="8"/></g>
+<g class="s21-tr"><rect x="-22" y="-13" width="44" height="26" rx="8"/></g>
+<g class="s21-tr"><rect x="-22" y="-13" width="44" height="26" rx="8"/></g>
+</g>
+</svg>
+</div>

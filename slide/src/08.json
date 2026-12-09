@@ -1,16 +1,18 @@
 {
   "label": "Peering",
   "layout": "content",
-  "title": "A VPC peering connection joins two VPCs as if they were one network",
+  "title": "A VPC peering joins two VPCs like one network",
+  "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "duration": 9.5,
+  "duration": 9,
   "fragments": [
     1.5,
     3.5,
-    5.5
+    5.5,
+    7.5
   ],
-  "notes": "A peering connection joins two VPCs over private IPs, in one or two accounts and Regions, and the traffic stays on the AWS backbone.",
+  "notes": "A peering connection joins two VPCs over private IPs, in one or two accounts and Regions, and the traffic stays on the AWS backbone. Build the bridge, send packets across, then zoom to it.",
   "kicker": "VPC Peering"
 }

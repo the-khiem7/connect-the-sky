@@ -1,14 +1,6 @@
-#s14 .s14-stage { position: absolute; inset: 0; }
-#s14 .s14-svg { position: absolute; left: 0; top: 0; }
-#s14 .s14-vpc { background: rgba(122, 161, 22, 0.08); }
-#s14 .sm-group > .sm-group-label { font-size: 40px; }
-#s14 .s14-cidr { position: absolute; left: 20px; top: 66px; margin: 0; font-size: 40px; color: #cbd5f5; }
-#s14 .s14-pc { position: absolute; width: 80px; height: 80px; }
-#s14 .sm-icon { font-size: 32px; }
-#s14 .sm-icon span { background: rgba(20, 27, 77, 0.92); padding: 0 8px; border-radius: 6px; white-space: nowrap; }
-#s14 .s14-net { position: absolute; left: 1560px; top: 270px; margin: 0; font-size: 44px; font-weight: 700; color: #3ddc84; }
-#s14 .s14-x { position: absolute; }
-#s14 .s14-blk { position: absolute; left: 1090px; top: 196px; width: 300px; margin: 0; text-align: right; font-size: 44px; font-weight: 700; color: #ff5c5c; }
-#s14 .s14-rule { position: absolute; left: 40px; top: 560px; width: 1648px; height: 130px; box-sizing: border-box; padding: 10px 32px; border-radius: 24px; border: 3px solid #ff5c5c; background: rgba(255, 92, 92, 0.12); }
-#s14 .s14-rule-head { margin: 0; font-size: 48px; font-weight: 700; color: #fff; line-height: 1.2; }
-#s14 .s14-rule-sub { margin: 0; font-size: 40px; color: #cbd5f5; line-height: 1.2; }
+#s14 #s14-svg text { font-family: "Arimo", Arial, sans-serif; }
+#s14 #s14-rule { position: absolute; left: 0; right: 0; top: 10px; z-index: 2; margin: 0 auto; width: max-content; padding: 10px 34px 12px; border-radius: 16px; background: rgba(10,15,58,0.85); text-align: center; opacity: 0; }
+#s14 #s14-rule p { margin: 0; }
+#s14 #s14-rule .head { font-size: 52px; font-weight: 700; line-height: 62px; color: #ff9900; }
+#s14 #s14-rule .sub { font-size: 40px; line-height: 50px; color: #fff; }
+#s14 #s14-svg { -webkit-mask-image: linear-gradient(to right, transparent, #000 90px, #000 calc(100% - 90px), transparent), linear-gradient(to bottom, transparent, #000 60px, #000 calc(100% - 60px), transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 90px, #000 calc(100% - 90px), transparent), linear-gradient(to bottom, transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-composite: intersect; }

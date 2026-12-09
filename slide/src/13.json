@@ -1,16 +1,19 @@
 {
   "label": "Not transitive",
   "layout": "content",
-  "title": "Peering is not transitive: A reaches B and B reaches C, yet A cannot reach C",
+  "title": "Peering is not transitive: A cannot reach C via B",
+  "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "duration": 9.5,
+  "duration": 12.4,
   "fragments": [
     1.5,
-    3.5,
-    5.5
+    4,
+    6,
+    8.2,
+    10.8
   ],
-  "notes": "Peering is not transitive: A reaches B and B reaches C, but A cannot reach C through B. If A needs C, it needs its own peering.",
+  "notes": "Peering is not transitive: A reaches B and B reaches C, but A cannot reach C through B; the packet stops on B. If A needs C, it needs its own peering.",
   "kicker": "Limits"
 }

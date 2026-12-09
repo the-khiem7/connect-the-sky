@@ -5,6 +5,7 @@ tl.fromTo(q("front"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, 
 tl.fromTo(q("board"), { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.7);
 tl.fromTo(q("cards-other"), { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.95);
 tl.fromTo(q("card-vpc"), { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.0);
+beat(2);
 // Beat 2: parts labelled (rest at 3.5)
 [["cpu", 1.8], ["chip", 2.0], ["other", 2.2], ["vpc", 2.4]].forEach(([k, t]) => {
   tl.fromTo(q("ld-" + k), { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" }, t);
@@ -12,6 +13,7 @@ tl.fromTo(q("card-vpc"), { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0
   tl.fromTo(q("t-" + k), { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + 0.3);
 });
 tl.fromTo(q("zone"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.8);
+beat(3);
 // Beat 3: camera zooms into the Nitro Card for VPC (rest at 5.5)
 tl.fromTo(q("labels"), { opacity: 1 }, { opacity: 0, duration: 0.3 }, 3.7);
 tl.fromTo(q("zone"), { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 3.7);
@@ -21,9 +23,8 @@ tl.fromTo(q("cam"), { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: -790.2, y: 
 });
 tl.fromTo(q("ov-title"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.4);
 tl.fromTo(q("ov-claim"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.55);
+beat(4);
 // Beat 4: ENA arrow to the instance (rest at 7.5)
 tl.fromTo(q("ena-arrow"), { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut" }, 5.8);
 tl.fromTo(q("ena-head"), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.45);
 tl.fromTo(q("ena-box"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.5);
-// Ambient: light pulse along the card traces after the last fragment
-tl.fromTo(q("pulse"), { opacity: 0, strokeDashoffset: 1000 }, { opacity: 1, strokeDashoffset: 0, duration: 1.0, ease: "none", repeat: 1 }, 7.5);

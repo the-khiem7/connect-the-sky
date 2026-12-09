@@ -77,6 +77,7 @@ tl.fromTo(S + "-pcx", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4,
 tl.fromTo(S + "-nat", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.9);
 tl.fromTo(S + "-igw", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 1.0);
 fade("natlbl", 1.2, 0.3); fade("igwlbl", 1.3, 0.3); fade("route", 1.1, 0.4); fade("net", 1.2, 0.4);
+beat(2);
 // Beat 2 (F2 3.7): A's packet crosses the peering and is stopped before B's gateways
 tl.fromTo(S + "-pkA", { opacity: 0 }, { opacity: 1, duration: 0.2, ${o} }, 1.8);
 tl.fromTo([S + "-pkA", S + "-pkAr"], { x: 0, y: 0 }, { x: ${dAx}, y: ${dAy}, duration: 1.2, ease: "power1.inOut", ${o} }, 1.9);
@@ -84,11 +85,12 @@ tl.fromTo(S + "-pkAr", { opacity: 0 }, { opacity: 1, duration: 0.15, ${o} }, 3.1
 tl.fromTo(S + "-pkA", { opacity: 1 }, { opacity: 0, duration: 0.15, ${o} }, 3.1);
 tl.fromTo(S + "-block", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", ${o} }, 3.1);
 fade("blk", 3.2, 0.3);
+beat(3);
 // Beat 3 (F3 5.9): B's own packet goes out through its NAT gateway and internet gateway
 tl.fromTo(S + "-pkB", { opacity: 0, x: 0, y: 0 }, { opacity: 1, duration: 0.2, ${o} }, 3.9);
 tl.fromTo(S + "-pkB", { x: 0, y: 0 }, { keyframes: [${kf}], ${o} }, 4.0);
-tl.fromTo(S + "-pkB", { opacity: 1 }, { opacity: 0, duration: 0.2, ${o} }, 5.4);
 tl.fromTo(S + "-ok", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", ${o} }, 5.4);
+beat(4);
 // Beat 4 (F4 8.0): the camera drops onto the gateways, the rule
 tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: ${CAM.x}, y: ${CAM.y}, scale: ${CAM.scale}, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut" }, 6.2);
 ["lblA", "cidrA", "lblB", "cidrB"].forEach((k) => gone(k, 6.2, 0.4));

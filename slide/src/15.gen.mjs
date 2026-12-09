@@ -64,11 +64,13 @@ tl.fromTo(q("t4"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, eas
 tl.fromTo(q("c4"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
 tl.fromTo(q("unit"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
 ring(4, 0.2, 0.7, 0.12);
+beat(2);
 // Beat 2 (F2 3.5): zoom out, 10 VPCs, 45 peerings
 tl.fromTo(cam, ${camSet(cams[0])}, { ...${camSet(cams[1])}, duration: 1.3, ease: "power2.inOut", immediateRender: false }, 1.8);
 out(q("r4"), 2.0, 0.5);
 swap("c4", "c10", 1.9); swap("t4", "t10", 1.9);
 ring(10, 2.1, 2.5, 0.013);
+beat(3);
 // Beat 3 (F3 5.5): zoom out again, 20 VPCs, 190 peerings, formula
 tl.fromTo(cam, ${camSet(cams[1])}, { ...${camSet(cams[2])}, duration: 1.3, ease: "power2.inOut", immediateRender: false }, 3.8);
 out(q("r10"), 4.0, 0.5);

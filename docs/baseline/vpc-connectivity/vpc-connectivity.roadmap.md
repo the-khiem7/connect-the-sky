@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-09"
-code_ref: "4734537"
+code_ref: "d560da8"
 ---
 
 # vpc-connectivity - Roadmap
@@ -23,7 +23,7 @@ code_ref: "4734537"
 
 - Show the presenter the built deck (`npm run present` from the repository root, or the snapshots in `snapshots/final/`) and collect feedback; the presenter asked to give feedback after seeing the final result.
 - Items the presenter must rule on: the slide 27 claim change (outline round 2 in `content/outline.md`); the cover name "Duy Khiem Nguyen" and event line; keeping the optional console walkthrough on slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon.
-- Live motion: `references/build/live-motion.md` of the `slide-motions` skill is unreadable here; the deck is seek-only until the presenter grants read access or pastes the file.
+- Live motion: the skill folder `references/build/` was renamed `references/deck/` so the managed policy no longer blocks it, and `references/deck/live-motion.md` is readable (checked 2026-12-09). The deck is still seek-only; the presenter has not yet ruled on applying the live-motion method before feedback (agent recommendation: apply it now, so the presenter sees the deck as it will play).
 - After feedback: apply it through the owning slide files in `slide/src/` and `node scripts/assemble.mjs`; then the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md`.
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 

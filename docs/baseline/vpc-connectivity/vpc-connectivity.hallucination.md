@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-09"
-code_ref: "63fa91a"
+code_ref: "d560da8"
 ---
 
 # vpc-connectivity - Decisions and Open Questions

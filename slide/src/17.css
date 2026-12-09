@@ -1,0 +1,6 @@
+#s17 .sm-tile { padding: 36px 40px; }
+#s17 .sm-tile .sm-tile-art { height: 300px; }
+#s17 .sm-tile .sm-tile-head { font-size: 46px; }
+#s17 .s17-gw { position: relative; width: 200px; height: 200px; }
+#s17 .s17-gw img { display: block; }
+#s17 .s17-gwx { position: absolute; left: 80px; top: 80px; }

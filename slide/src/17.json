@@ -9,6 +9,6 @@
   "fragments": [
     1.5
   ],
-  "notes": "",
+  "notes": "Recap: peering is not transitive, there is no shared way out, and a mesh grows as n(n-1)/2.",
   "kicker": "Recap - limits"
 }

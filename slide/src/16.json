@@ -10,6 +10,6 @@
     1.5,
     3.5
   ],
-  "notes": "",
+  "notes": "AWS Well-Architected REL02-BP04 treats peering more than two VPCs as an anti-pattern. Quota: 50 peerings per VPC, adjustable up to 125.",
   "kicker": "Limits"
 }

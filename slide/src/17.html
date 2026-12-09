@@ -1,1 +1,34 @@
-<div class="sb-box" id="s17-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Recap: three tiles - three VPCs with a broken middle "Not transitive", blocked gateway "No shared way out", tangle of lines "Mesh grows as n(n-1)/2"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>tiles at rest</p></div>
+<div class="sm-tiles" id="s17-tiles">
+  <div class="sm-tile" id="s17-t1">
+    <div class="sm-tile-art">
+      <svg viewBox="0 0 460 300" width="460" height="300">
+        <g fill="rgba(122,161,22,0.12)" stroke="#7aa116" stroke-width="5">
+          <rect x="10" y="110" width="110" height="90" rx="6"/><rect x="175" y="110" width="110" height="90" rx="6"/><rect x="340" y="110" width="110" height="90" rx="6"/>
+        </g>
+        <g fill="#fff" font-size="40" font-weight="700" text-anchor="middle" font-family="Arimo, sans-serif"><text x="65" y="167">A</text><text x="230" y="167">B</text><text x="395" y="167">C</text></g>
+        <line x1="120" y1="155" x2="175" y2="155" stroke="#cbd5f5" stroke-width="6"/>
+        <line x1="285" y1="155" x2="340" y2="155" stroke="#cbd5f5" stroke-width="6"/>
+        <path d="M65 110 C65 20 395 20 395 110" fill="none" stroke="#3ddc84" stroke-width="6" stroke-dasharray="16 12"/>
+        <g stroke="#ff5c5c" stroke-width="9" stroke-linecap="round"><line x1="204" y1="28" x2="256" y2="80"/><line x1="256" y1="28" x2="204" y2="80"/></g>
+      </svg>
+    </div>
+    <div><p class="sm-tile-head">Not transitive</p><p class="sm-tile-sub">A cannot reach C through B</p></div>
+  </div>
+  <div class="sm-tile" id="s17-t2">
+    <div class="sm-tile-art">
+      <div class="s17-gw"><img src="assets/aws-icons/res-internet-gateway.svg?u=17" alt="" width="200" height="200">
+        <svg viewBox="0 0 120 120" width="120" height="120" class="s17-gwx"><line x1="14" y1="14" x2="106" y2="106" stroke="#ff5c5c" stroke-width="14" stroke-linecap="round"/><line x1="106" y1="14" x2="14" y2="106" stroke="#ff5c5c" stroke-width="14" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+    <div><p class="sm-tile-head">No shared way out</p><p class="sm-tile-sub">No NAT or internet gateway of a peer</p></div>
+  </div>
+  <div class="sm-tile" id="s17-t3">
+    <div class="sm-tile-art">
+      <svg viewBox="0 0 300 300" width="300" height="300">
+        <g stroke="#cbd5f5" stroke-width="4" stroke-opacity="0.85"><line x1="150" y1="20" x2="262" y2="85"/><line x1="150" y1="20" x2="262" y2="215"/><line x1="150" y1="20" x2="150" y2="280"/><line x1="150" y1="20" x2="38" y2="215"/><line x1="150" y1="20" x2="38" y2="85"/><line x1="262" y1="85" x2="262" y2="215"/><line x1="262" y1="85" x2="150" y2="280"/><line x1="262" y1="85" x2="38" y2="215"/><line x1="262" y1="85" x2="38" y2="85"/><line x1="262" y1="215" x2="150" y2="280"/><line x1="262" y1="215" x2="38" y2="215"/><line x1="262" y1="215" x2="38" y2="85"/><line x1="150" y1="280" x2="38" y2="215"/><line x1="150" y1="280" x2="38" y2="85"/><line x1="38" y1="215" x2="38" y2="85"/></g>
+        <g fill="#141b4d" stroke="#7aa116" stroke-width="5"><circle cx="150" cy="20" r="18"/><circle cx="262" cy="85" r="18"/><circle cx="262" cy="215" r="18"/><circle cx="150" cy="280" r="18"/><circle cx="38" cy="215" r="18"/><circle cx="38" cy="85" r="18"/></g>
+      </svg>
+    </div>
+    <div><p class="sm-tile-head">Mesh grows as<br>n(n-1)/2</p><p class="sm-tile-sub">20 VPCs need 190 peerings</p></div>
+  </div>
+</div>

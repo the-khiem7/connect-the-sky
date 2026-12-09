@@ -1,1 +1,22 @@
-<div class="sb-box" id="s14-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - VPC A with a NAT gateway and an internet gateway, peered VPC B; B's packet aims for A's internet gateway and is blocked at A's edge</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>A with NAT and IGW, B peered</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>packet from B blocked</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>"no edge-to-edge routing: no NAT, no IGW, no VPN, no Direct Connect"</p></div>
+<div id="s14-stage" class="s14-stage">
+  <svg class="s14-svg" viewBox="0 0 1728 700" width="1728" height="700">
+    <line id="s14-lpeer" x1="480" y1="300" x2="640" y2="300" stroke="#cbd5f5" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <path id="s14-lout" d="M1216 418 L1336 340" fill="none" stroke="#3ddc84" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line id="s14-lnet" x1="1448" y1="300" x2="1550" y2="300" stroke="#3ddc84" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line id="s14-trail" x1="260" y1="300" x2="1250" y2="300" stroke="#ff9900" stroke-width="5" stroke-dasharray="14 12" opacity="0.7"/>
+  </svg>
+
+  <div class="sm-group s14-vpc" id="s14-b" style="left:40px;top:140px;width:440px;height:340px"><div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg?u=140" alt="">VPC B</div><p class="s14-cidr sm-mono">10.1.0.0/16</p></div>
+  <div class="sm-group s14-vpc" id="s14-a" style="left:640px;top:80px;width:760px;height:440px"><div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg?u=141" alt="">VPC A</div><p class="s14-cidr sm-mono">10.0.0.0/16</p></div>
+
+  <img id="s14-peer" class="s14-pc" src="assets/aws-icons/res-vpc-peering.svg?u=142" alt="" style="left:520px;top:260px">
+  <div id="s14-nat" class="sm-icon" style="left:1068px;top:370px;width:200px"><img src="assets/aws-icons/res-nat-gateway.svg" alt=""><span>NAT gateway</span></div>
+  <div id="s14-igw" class="sm-icon" style="left:1280px;top:252px;width:200px"><img src="assets/aws-icons/res-internet-gateway.svg" alt=""><span>Internet gateway</span></div>
+  <p id="s14-net" class="s14-net">Internet</p>
+
+  <div id="s14-pkt" class="sm-packet" style="left:242px;top:282px"></div>
+  <svg id="s14-x" class="s14-x" viewBox="0 0 56 56" width="56" height="56" style="left:1274px;top:272px"><line x1="8" y1="8" x2="48" y2="48" stroke="#ff5c5c" stroke-width="9" stroke-linecap="round"/><line x1="48" y1="8" x2="8" y2="48" stroke="#ff5c5c" stroke-width="9" stroke-linecap="round"/></svg>
+  <p id="s14-blk" class="s14-blk">Blocked</p>
+
+  <div id="s14-rule" class="s14-rule"><p class="s14-rule-head">No edge-to-edge routing</p><p class="s14-rule-sub">no NAT, no internet gateway, no VPN, no Direct Connect</p></div>
+</div>

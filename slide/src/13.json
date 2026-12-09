@@ -11,6 +11,6 @@
     3.5,
     5.5
   ],
-  "notes": "",
+  "notes": "Peering is not transitive: A reaches B and B reaches C, but A cannot reach C through B. If A needs C, it needs its own peering.",
   "kicker": "Limits"
 }

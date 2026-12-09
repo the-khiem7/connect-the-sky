@@ -1,0 +1,10 @@
+#s13 .s13-stage { position: absolute; inset: 0; }
+#s13 .s13-svg { position: absolute; left: 0; top: 0; }
+#s13 .s13-q { position: absolute; left: 0; width: 1728px; top: 20px; margin: 0; text-align: center; font-size: 64px; font-weight: 700; color: #fff; }
+#s13 .s13-badge { position: absolute; left: 684px; top: 112px; width: 360px; margin: 0; text-align: center; font-size: 40px; font-weight: 700; color: #fff; background: #ff5c5c; border-radius: 40px; padding: 8px 0; box-sizing: border-box; }
+#s13 .s13-vpc { background: rgba(122, 161, 22, 0.08); }
+#s13 .sm-group > .sm-group-label { font-size: 40px; }
+#s13 .s13-cidr { position: absolute; left: 20px; top: 66px; margin: 0; font-size: 40px; color: #cbd5f5; }
+#s13 .s13-pc { position: absolute; width: 80px; height: 80px; }
+#s13 .s13-x { position: absolute; }
+#s13 .s13-own { position: absolute; left: 0; width: 1728px; top: 528px; margin: 0; text-align: center; font-size: 44px; font-weight: 700; color: #3ddc84; }

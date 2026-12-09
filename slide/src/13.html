@@ -1,1 +1,28 @@
-<div class="sb-box" id="s13-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Three VPCs A, B, C in a line, peerings A-B and B-C; question "Can A reach C?"; a packet from A arrives at B and stops; a dashed A-C peering appears as the answer</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>three VPCs and two peerings, question on screen</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>packet A to B, stops at B with "not transitive"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>dashed A-C peering: "needs its own peering"</p></div>
+<div id="s13-stage" class="s13-stage">
+  <p id="s13-q" class="s13-q">Can A reach C?</p>
+  <p id="s13-nt" class="s13-badge">Not transitive</p>
+
+  <svg class="s13-svg" viewBox="0 0 1728 700" width="1728" height="700">
+    <defs>
+      <mask id="s13-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1728" height="700">
+        <path id="s13-maskpath" d="M280 500 C280 700 1448 700 1448 500" fill="none" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </mask>
+    </defs>
+    <line id="s13-lab" x1="520" y1="350" x2="624" y2="350" stroke="#cbd5f5" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line id="s13-lbc" x1="1104" y1="350" x2="1208" y2="350" stroke="#cbd5f5" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <g mask="url(#s13-mask)"><path d="M280 500 C280 700 1448 700 1448 500" fill="none" stroke="#3ddc84" stroke-width="6" stroke-dasharray="20 16"/></g>
+  </svg>
+
+  <div class="sm-group s13-vpc" id="s13-a" style="left:40px;top:200px;width:480px;height:300px"><div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg?u=130" alt="">VPC A</div><p class="s13-cidr sm-mono">10.0.0.0/16</p></div>
+  <div class="sm-group s13-vpc" id="s13-b" style="left:624px;top:200px;width:480px;height:300px"><div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg?u=131" alt="">VPC B</div><p class="s13-cidr sm-mono">10.1.0.0/16</p></div>
+  <div class="sm-group s13-vpc" id="s13-c" style="left:1208px;top:200px;width:480px;height:300px"><div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg?u=132" alt="">VPC C</div><p class="s13-cidr sm-mono">10.2.0.0/16</p></div>
+
+  <img id="s13-p1" class="s13-pc" src="assets/aws-icons/res-vpc-peering.svg?u=133" alt="" style="left:532px;top:310px">
+  <img id="s13-p2" class="s13-pc" src="assets/aws-icons/res-vpc-peering.svg?u=134" alt="" style="left:1116px;top:310px">
+  <img id="s13-p3" class="s13-pc" src="assets/aws-icons/res-vpc-peering.svg?u=135" alt="" style="left:824px;top:593px">
+
+  <div id="s13-pkt" class="sm-packet" style="left:262px;top:332px"></div>
+  <svg id="s13-x" class="s13-x" viewBox="0 0 56 56" width="56" height="56" style="left:742px;top:322px"><line x1="8" y1="8" x2="48" y2="48" stroke="#ff5c5c" stroke-width="9" stroke-linecap="round"/><line x1="48" y1="8" x2="8" y2="48" stroke="#ff5c5c" stroke-width="9" stroke-linecap="round"/></svg>
+
+  <p id="s13-own" class="s13-own">needs its own peering</p>
+</div>

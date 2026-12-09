@@ -2,14 +2,14 @@
 tl.set(S + "-dot", { x: 0, y: 0, opacity: 0 }, 0);
 // The camera starts where slide 03 ended and glides left and out to make room for the card
 tl.fromTo(S + "-cam", { x: -172.8, y: 52, scale: 1.2, svgOrigin: "0 0" }, { x: -344, y: 125, scale: 1, svgOrigin: "0 0", duration: 1.0, ease: "power2.inOut" }, 0.2);
-// Beat 2 (F2 3.5): route table card with the local route; a packet takes the local route to the other subnet
+beat(2); // route table card with the local route; a packet takes the local route to the other subnet
 tl.fromTo(S + "-rt", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 1.7);
 tl.fromTo(S + "-localpath", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.2);
 tl.fromTo(S + "-row1 td", { backgroundColor: "rgba(255,153,0,0)" }, { backgroundColor: "rgba(255,153,0,0.25)", duration: 0.5 }, 2.3);
 tl.fromTo(S + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 2.5);
 tl.fromTo(S + "-dot", { x: 0, y: 0 }, { x: 221, y: 128, duration: 0.7, ease: "none", immediateRender: false }, 2.5);
 tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 3.2);
-// Beat 3 (F3 5.5): 0.0.0.0/0 -> igw, the gateway stands on the VPC edge, the packet goes out
+beat(3); // 0.0.0.0/0 -> igw, the gateway stands on the VPC edge, the packet goes out
 tl.fromTo(S + "-row1 td", { backgroundColor: "rgba(255,153,0,0.25)" }, { backgroundColor: "rgba(255,153,0,0)", duration: 0.4, immediateRender: false }, 3.7);
 tl.fromTo(S + "-row2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 3.7);
 tl.fromTo(S + "-row2 td", { backgroundColor: "rgba(255,153,0,0)" }, { backgroundColor: "rgba(255,153,0,0.35)", duration: 0.5 }, 4.1);
@@ -22,20 +22,7 @@ tl.fromTo(S + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRen
 tl.fromTo(S + "-dot", { x: 0, y: 0 }, { x: 278, y: -160, duration: 0.55, ease: "none", immediateRender: false }, 4.5);
 tl.fromTo(S + "-dot", { x: 278, y: -160 }, { x: 572, y: -330, duration: 0.3, ease: "none", immediateRender: false }, 5.05);
 tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 5.35);
-// Beat 4 (F4 7.5): one route table per subnet
+beat(4); // one route table per subnet
 tl.fromTo(S + "-note", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.7);
 tl.fromTo(S + "-badgeA", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 6.4);
 tl.fromTo(S + "-badgeB", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 6.7);
-// Ambient: the packet keeps leaving through the gateway
-tl.fromTo(S + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 7.7);
-tl.fromTo(S + "-dot", { x: 0, y: 0 }, { x: 278, y: -160, duration: 0.55, ease: "none", immediateRender: false }, 7.7);
-tl.fromTo(S + "-dot", { x: 278, y: -160 }, { x: 572, y: -330, duration: 0.3, ease: "none", immediateRender: false }, 8.25);
-tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 8.55);
-tl.fromTo(S + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 9);
-tl.fromTo(S + "-dot", { x: 0, y: 0 }, { x: 278, y: -160, duration: 0.55, ease: "none", immediateRender: false }, 9);
-tl.fromTo(S + "-dot", { x: 278, y: -160 }, { x: 572, y: -330, duration: 0.3, ease: "none", immediateRender: false }, 9.55);
-tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 9.85);
-tl.fromTo(S + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 10.3);
-tl.fromTo(S + "-dot", { x: 0, y: 0 }, { x: 278, y: -160, duration: 0.55, ease: "none", immediateRender: false }, 10.3);
-tl.fromTo(S + "-dot", { x: 278, y: -160 }, { x: 572, y: -330, duration: 0.3, ease: "none", immediateRender: false }, 10.850000000000001);
-tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.08, immediateRender: false }, 11.15);

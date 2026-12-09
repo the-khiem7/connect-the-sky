@@ -68,20 +68,18 @@ fade("lblA", 0.9, 0.4); fade("cidrA", 0.95, 0.4); fade("lblB", 1.0, 0.4); fade("
 tl.fromTo(S + "-appA", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.8);
 tl.fromTo(S + "-appB", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.95);
 fade("appAlbl", 1.1, 0.4); fade("appBlbl", 1.2, 0.4); fade("guide", 1.1, 0.4);
-// Beat 2 (F2 3.5): the packet leaves A for B, reaches the edge and is stopped
+beat(2); // the packet leaves A for B, reaches the edge and is stopped
 tl.fromTo(S + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.2, ${o} }, 1.7);
 tl.fromTo([S + "-dot", S + "-dotr"], { x: 0, y: 0 }, { x: ${ox}, y: ${oy}, duration: 0.8, ease: "power1.in", ${o} }, 1.8);
 tl.fromTo(S + "-dotr", { opacity: 0 }, { opacity: 1, duration: 0.15, ${o} }, 2.6);
 tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.15, ${o} }, 2.6);
 tl.fromTo(S + "-block", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", ${o} }, 2.6);
-// Beat 3 (F3 5.5): the camera drops to the gap, both route tables hold only local
+beat(3); // the camera drops to the gap, both route tables hold only local
 tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: ${CAM.x}, y: ${CAM.y}, scale: ${CAM.scale}, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut" }, 3.7);
 ["chip", "regionlbl", "lblA", "cidrA", "lblB", "cidrB"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0, duration: 0.5, ${o} }, 3.7));
 tl.fromTo([S + "-dot", S + "-dotr"], { x: ${ox}, y: ${oy} }, { x: 0, y: 0, duration: 0.6, ease: "power2.out", ${o} }, 4.0);
 tl.fromTo(S + "-region", { opacity: 1 }, { opacity: 0.12, duration: 0.8, ${o} }, 3.8);
 rise("rtA", 4.5, 20, 0.5); rise("rtB", 4.7, 20, 0.5); rise("nort", 5.0, 16, 0.5);
-// Ambient: the packet keeps trying and bouncing
-${bounce(5.8, 0.7, 0.45)}${bounce(7.2, 0.7, 0.45)}
 `;
 fs.writeFileSync(path.join(dir, "05.js"), js);
 console.log("05: html + js written");

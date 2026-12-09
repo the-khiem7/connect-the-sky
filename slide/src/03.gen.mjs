@@ -23,16 +23,16 @@ const fade = (id, at, dur = 0.5) => tl.fromTo(S + "-" + id, { opacity: 0 }, { op
 // Beat 1 (rest at F1 1.5): wide shot, AWS Cloud and the Region slab
 rise("cloud", 0.3, 40, 0.7); fade("cloudlbl", 0.8);
 rise("region", 0.7, 40, 0.7); fade("regionlbl", 1.1);
-// Beat 2 (F2 3.5): the VPC slab rises, its label and CIDR appear
+beat(2); // the VPC slab rises, its label and CIDR appear
 rise("vpc", 1.7, 60, 0.8); fade("vpclbl", 2.4);
 tl.fromTo(S + "-cidr", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.6, ${e} }, 2.8);
-// Beat 3 (F3 5.5): two AZ zones, a public and a private subnet tile
+beat(3); // two AZ zones, a public and a private subnet tile
 fade("azA", 3.6, 0.6); fade("azB", 3.9, 0.6); fade("azAlbl", 4.2); fade("azBlbl", 4.4);
 rise("subA", 4.4, 30, 0.6); rise("subB", 4.7, 30, 0.6); fade("subAlbl", 5.0); fade("subBlbl", 5.2); fade("subBld", 5.2);
-// Beat 4 (F4 7.5): the EC2 instance drops in, "your app"
+beat(4); // the EC2 instance drops in, "your app"
 tl.fromTo(S + "-app", { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.6)" }, 5.7);
 fade("applbl", 6.5, 0.6);
-// Beat 5 (F5 9.5): the camera zooms in on the VPC; the Cloud and Region step back
+beat(5); // the camera zooms in on the VPC; the Cloud and Region step back
 tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: ${CAM_FINAL.x}, y: ${CAM_FINAL.y}, scale: ${CAM_FINAL.scale}, svgOrigin: "0 0", duration: 1.4, ease: "power3.inOut" }, 7.7);
 ["cloud", "region"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0.12, duration: 0.9, immediateRender: false }, 7.8));
 ["cloudlbl", "regionlbl", "subAlbl", "subBlbl", "subBld"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, 7.8));

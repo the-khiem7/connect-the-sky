@@ -5,10 +5,10 @@
   "background": {
     "file": "aurora-gold.svg"
   },
-  "duration": 8,
+  "duration": 4,
   "fragments": [
     1.5
   ],
-  "notes": "",
+  "notes": "Recap of the Nitro part: networking runs on a dedicated card, the host CPU stays yours, and the card encrypts traffic within a VPC and between peered VPCs but not through a transit gateway.",
   "kicker": "Recap - Nitro"
 }

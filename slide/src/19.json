@@ -11,6 +11,6 @@
     3.5,
     5.5
   ],
-  "notes": "",
+  "notes": "AES-256-GCM in transit applies within the same VPC and between peered VPCs on supported instance types. Traffic that passes through a transit gateway (or a load balancer) is not encrypted by the card.",
   "kicker": "Under the hood"
 }

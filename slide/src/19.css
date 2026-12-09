@@ -1,0 +1,56 @@
+#s19 .s19-label {
+  position: absolute;
+  left: 290px;
+  font-size: 44px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  opacity: 0;
+}
+#s19 .s19-label.s19-grey {
+  color: #cbd5f5;
+}
+#s19 .s19-vpc {
+  position: absolute;
+  background: url("assets/aws-icons/res-vpc.svg") center / contain no-repeat;
+  left: 1220px;
+  width: 96px;
+  height: 96px;
+  opacity: 0;
+}
+#s19 .s19-verdict {
+  position: absolute;
+  left: 1336px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  opacity: 0;
+}
+#s19 .s19-yes {
+  color: #3ddc84;
+}
+#s19 .s19-no {
+  color: #cbd5f5;
+}
+#s19 #s19-tgw {
+  position: absolute;
+  left: 940px;
+  top: 492px;
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  background: rgba(13, 19, 48, 0.95);
+  opacity: 0;
+}
+#s19 #s19-caption {
+  position: absolute;
+  left: 290px;
+  top: 622px;
+  font-size: 44px;
+  font-weight: 700;
+  color: #ff9900;
+  opacity: 0;
+}
+#s19 #s19-svg text {
+  font-family: "Arimo", Arial, sans-serif;
+}

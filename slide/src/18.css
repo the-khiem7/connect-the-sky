@@ -1,0 +1,32 @@
+#s18 #s18-ena-box {
+  position: absolute;
+  left: 1250px;
+  top: 390px;
+  width: 440px;
+  height: 230px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 3px solid #3ddc84;
+  background: rgba(13, 19, 48, 0.92);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+}
+#s18 .s18-ena-text {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+#s18 .s18-ena {
+  color: #ff9900;
+}
+#s18 #s18-svg text {
+  font-family: "Arimo", Arial, sans-serif;
+}
+#s18 #s18-svg {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+}

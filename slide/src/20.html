@@ -1,1 +1,54 @@
-<div class="sb-box" id="s20-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Recap: three tiles - card icon "Networking on hardware", CPU "Host CPU left for you", lock "Encrypted within VPC and peering"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>tiles at rest</p></div>
+<div class="sm-tiles" id="s20-tiles">
+  <div class="sm-tile" id="s20-tile1">
+    <div class="sm-tile-art">
+      <svg width="360" height="260" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="30" width="280" height="200" rx="22" fill="#2a1763" stroke="#ff9900" stroke-width="6"/>
+        <rect x="70" y="60" width="90" height="90" rx="12" fill="#6b3d00" stroke="#ffc766" stroke-width="4"/>
+        <rect x="190" y="60" width="100" height="36" rx="8" fill="#ff9900"/>
+        <rect x="190" y="114" width="100" height="36" rx="8" fill="#ffc766"/>
+        <path d="M70 190 H290 M70 210 H230" stroke="#cdb6ff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M70 182 V170 H150" stroke="#fff0d0" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sm-tile-head">Networking on hardware</div>
+      <div class="sm-tile-sub">A Nitro card runs the VPC data plane</div>
+    </div>
+  </div>
+  <div class="sm-tile" id="s20-tile2">
+    <div class="sm-tile-art">
+      <svg width="360" height="260" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#cbd5f5" stroke-width="8" stroke-linecap="round">
+          <path d="M120 30 V60 M165 30 V60 M210 30 V60 M255 30 V60"/>
+          <path d="M120 200 V230 M165 200 V230 M210 200 V230 M255 200 V230"/>
+          <path d="M80 80 H110 M80 125 H110 M80 170 H110"/>
+          <path d="M265 80 H295 M265 125 H295 M265 170 H295"/>
+        </g>
+        <rect x="100" y="55" width="160" height="150" rx="18" fill="#e4e8fb" stroke="#8c4fff" stroke-width="6"/>
+        <rect x="132" y="87" width="96" height="86" rx="10" fill="#8c4fff"/>
+        <text x="180" y="143" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Arimo, Arial, sans-serif">CPU</text>
+      </svg>
+    </div>
+    <div>
+      <div class="sm-tile-head">Host CPU left for you</div>
+      <div class="sm-tile-sub">VPC networking stays off it</div>
+    </div>
+  </div>
+  <div class="sm-tile" id="s20-tile3">
+    <div class="sm-tile-art">
+      <svg width="360" height="260" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="150" width="100" height="80" rx="10" fill="none" stroke="#7aa116" stroke-width="6"/>
+        <rect x="246" y="150" width="100" height="80" rx="10" fill="none" stroke="#7aa116" stroke-width="6"/>
+        <path d="M114 190 H246" stroke="#3ddc84" stroke-width="8" stroke-linecap="round"/>
+        <path d="M150 112 V82 a30 30 0 0 1 60 0 V112" fill="none" stroke="#3ddc84" stroke-width="12" stroke-linecap="round"/>
+        <rect x="132" y="108" width="96" height="70" rx="12" fill="#3ddc84"/>
+        <circle cx="180" cy="136" r="9" fill="#0d1330"/>
+        <rect x="175" y="140" width="10" height="22" rx="4" fill="#0d1330"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sm-tile-head">Encrypted within VPC and peering</div>
+      <div class="sm-tile-sub">Not through a transit gateway</div>
+    </div>
+  </div>
+</div>

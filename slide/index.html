@@ -1548,7 +1548,7 @@
 <g class="s22-node"><circle cx="578.7" cy="237.3" r="36"/><image href="assets/aws-icons/res-vpc.svg" x="554.7" y="213.3" width="48" height="48"/></g>
 <g class="s22-node"><circle cx="687.7" cy="87.3" r="36"/><image href="assets/aws-icons/res-vpc.svg" x="663.7" y="63.3" width="48" height="48"/></g>
 </g>
-<g id="s22-hub"><circle cx="864" cy="330" r="62" fill="#0d1330" stroke="#8c4fff" stroke-width="8"/><image href="assets/aws-icons/service-transit-gateway.svg" x="824" y="290" width="80" height="80"/></g>
+<g id="s22-hub"><circle cx="864" cy="330" r="62" fill="#0d1330" stroke="#8c4fff" stroke-width="8"/><circle class="amb" id="s22-ping" cx="864" cy="330" r="62" fill="none" stroke="#8c4fff" stroke-width="5" opacity="0"/><image href="assets/aws-icons/service-transit-gateway.svg" x="824" y="290" width="80" height="80"/></g>
 </svg>
 <div id="s22-c45" class="s22-count"><div class="s22-num">45</div><div class="s22-cap">peering connections</div></div>
 <div id="s22-c10" class="s22-count"><div class="s22-num" style="color:#b999ff">10</div><div class="s22-cap">attachments</div></div>
@@ -1564,7 +1564,7 @@
 <div id="s23-a" class="sm-group s23-vpc" style="left:80px;top:190px;width:300px;height:180px"><div class="sm-group-label"><span class="ico" style="background-image:url('assets/aws-icons/group-vpc.svg');"></span>VPC A</div><span class="ico s23-ec2" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');position:absolute;left:114px;top:84px;width:72px;height:72px"></span></div>
 <div id="s23-b" class="sm-group s23-vpc" style="left:714px;top:500px;width:300px;height:180px"><div class="sm-group-label"><span class="ico" style="background-image:url('assets/aws-icons/group-vpc.svg');"></span>VPC B</div><span class="ico s23-ec2" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');position:absolute;left:114px;top:84px;width:72px;height:72px"></span></div>
 <div id="s23-c" class="sm-group s23-vpc" style="left:1348px;top:190px;width:300px;height:180px"><div class="sm-group-label"><span class="ico" style="background-image:url('assets/aws-icons/group-vpc.svg');"></span>VPC C</div><span class="ico s23-ec2" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');position:absolute;left:114px;top:84px;width:72px;height:72px"></span></div>
-<div id="s23-hub" style="position:absolute;left:792px;top:208px;width:144px;height:144px;border-radius:50%;border:8px solid #8c4fff;background:#0d1330;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span class="ico" style="background-image:url('assets/aws-icons/service-transit-gateway.svg');width:84px;height:84px"></span></div>
+<div id="s23-hub" style="position:absolute;left:792px;top:208px;width:144px;height:144px;border-radius:50%;border:8px solid #8c4fff;background:#0d1330;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span class="ico" style="background-image:url('assets/aws-icons/service-transit-gateway.svg');width:84px;height:84px"></span><div class="amb" id="s23-ping" style="position:absolute;inset:-8px;border-radius:50%;border:5px solid #8c4fff;opacity:0"></div></div>
 <div id="s23-hublabel" class="sm-label" style="position:absolute;left:884px;top:362px;width:400px;text-align:left">Transit Gateway</div>
 <div id="s23-trans" class="sm-label">transitive</div>
 <div id="s23-pk" class="sm-packet" style="left:0;top:0"></div>
@@ -1679,6 +1679,37 @@
 </div>
 <script>
 window.__timelines = window.__timelines || {};
+// Live playthrough. The slideshow only seeks, so in the presented deck each slide registers a stand-in clock
+// and the real timeline is tweened to the sought time at real speed. Stills, check and render load the deck on
+// its own, so LIVE is false there and the timeline is registered directly.
+const LIVE = (function () {
+  try { return window.top !== window && !!window.top.document.querySelector("hyperframes-slideshow"); } catch (e) { return false; }
+})();
+if (LIVE) document.documentElement.classList.add("live");
+let currentSlide = null;
+function follow(id, tl, t) {
+  const entering = currentSlide !== id;
+  const back = entering && currentSlide !== null &&
+    +document.getElementById(id).dataset.start < +document.getElementById(currentSlide).dataset.start;
+  currentSlide = id;
+  gsap.killTweensOf(tl);
+  const from = entering ? 0 : tl.time();
+  if (back || t <= from) { tl.time(t); return; }
+  tl.time(from);
+  gsap.to(tl, { time: t, duration: t - from, ease: "none" });
+}
+function register(id, tl) {
+  if (!LIVE) { window.__timelines[id] = tl; return; }
+  const clock = gsap.timeline({ paused: true });
+  clock.to({}, { duration: +document.getElementById(id).dataset.duration });
+  const seek = clock.totalTime;
+  clock.totalTime = function (t) {
+    const r = seek.apply(clock, arguments);
+    if (arguments.length) follow(id, tl, clock.time());
+    return r;
+  };
+  window.__timelines[id] = clock;
+}
 (function () {
   const tl = gsap.timeline({ paused: true });
   tl.to({}, { duration: 260.5 });
@@ -1692,7 +1723,8 @@ window.__timelines = window.__timelines || {};
   tl.fromTo(S + "-display", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.3);
 tl.fromTo(S + "-who", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 1.0);
   tl.to({}, { duration: 8 }, 0);
-  window.__timelines["s01"] = tl;
+  register("s01", tl);
+  
 })();
 (function () {
   const S = "#s02";
@@ -1709,7 +1741,8 @@ tl.fromTo(S + "-cross", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, durati
 // Beat 3 (F3 5.5): today's promise
 tl.fromTo(S + "-today", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 4.2);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s02"] = tl;
+  register("s02", tl);
+  
 })();
 (function () {
   const S = "#s03";
@@ -1737,7 +1770,8 @@ tl.fromTo(S + "-fig", { x: 0, y: 0, scale: 1 }, { x: -280, y: -143, scale: 2.4, 
 tl.fromTo(S + " .dim", { opacity: 1 }, { opacity: 0.12, duration: 0.9, ease: "power1.inOut", immediateRender: false }, 7.8);
 tl.fromTo(S + "-zoomcap", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 8.8);
   tl.to({}, { duration: 13.5 }, 0);
-  window.__timelines["s03"] = tl;
+  register("s03", tl);
+  
 })();
 (function () {
   const S = "#s04";
@@ -1779,7 +1813,8 @@ run(7.7);
 run(9.0);
 run(10.3);
   tl.to({}, { duration: 11.5 }, 0);
-  window.__timelines["s04"] = tl;
+  register("s04", tl);
+  
 })();
 (function () {
   const S = "#s05";
@@ -1809,7 +1844,8 @@ for (const at of [5.8, 7.1]) {
   tl.fromTo(S + "-dot", { x: 138 }, { x: 0, duration: 0.45, ease: "power2.out", ...o }, at + 0.8);
 }
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s05"] = tl;
+  register("s05", tl);
+  
 })();
 (function () {
   const S = "#s06";
@@ -1821,7 +1857,8 @@ for (const at of [5.8, 7.1]) {
 tl.fromTo(S + "-t2", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.55);
 tl.fromTo(S + "-t3", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.8);
   tl.to({}, { duration: 8 }, 0);
-  window.__timelines["s06"] = tl;
+  register("s06", tl);
+  
 })();
 (function () {
   const S = "#s07";
@@ -1842,7 +1879,8 @@ tl.fromTo(S + "-claim", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9
 tl.fromTo(S + "-walker", { x: 300 }, { x: 540, duration: 3, ease: "none", immediateRender: false }, 5.7);
 tl.fromTo(S + "-walkerbody", { y: 0 }, { y: -4, duration: 0.25, ease: "sine.inOut", repeat: 11, yoyo: true }, 5.7);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s07"] = tl;
+  register("s07", tl);
+  
 })();
 (function () {
   const S = "#s08";
@@ -1862,7 +1900,8 @@ tl.fromTo([S + "-pab", S + "-pba"], { opacity: 0 }, { opacity: 1, duration: 0.15
 tl.fromTo(S + "-pab", { x: 582 }, { x: 1110, duration: 1.4, ease: "none", repeat: 1 }, 5.6);
 tl.fromTo(S + "-pba", { x: 1110 }, { x: 582, duration: 1.4, ease: "none", repeat: 1 }, 5.6);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s08"] = tl;
+  register("s08", tl);
+  
 })();
 (function () {
   const S = "#s09";
@@ -1899,7 +1938,8 @@ tl.fromTo(S + "-note", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5,
 tl.fromTo(S + "-pk", { x: 582 }, { x: 1110, duration: 1.2, ease: "none", immediateRender: false }, 9.6);
 tl.fromTo(S + "-pk", { x: 1110 }, { x: 582, duration: 1.2, ease: "none", immediateRender: false }, 10.8);
   tl.to({}, { duration: 13.5 }, 0);
-  window.__timelines["s09"] = tl;
+  register("s09", tl);
+  
 })();
 (function () {
   const S = "#s10";
@@ -1930,7 +1970,8 @@ tl.fromTo(S + "-tile", { opacity: 0.35 }, { opacity: 1, duration: 0.3, ease: "no
 tl.fromTo(S + "-con", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 4.9);
 tl.fromTo(S + "-rule", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.6);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s10"] = tl;
+  register("s10", tl);
+  
 })();
 (function () {
   const S = "#s11";
@@ -1968,7 +2009,8 @@ tl.fromTo(S + "-cur", { x: C3.x, y: C3.y }, { x: 300, y: 340, duration: 1.2, eas
 tl.fromTo(S + "-cur", { x: 300, y: 340 }, { x: 860, y: 340, duration: 1.0, ease: "power2.inOut", immediateRender: false }, 7.2);
 tl.fromTo(S + "-cur", { x: 860, y: 340 }, { x: C3.x, y: C3.y, duration: 1.0, ease: "power2.inOut", immediateRender: false }, 8.3);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s11"] = tl;
+  register("s11", tl);
+  
 })();
 (function () {
   const S = "#s12";
@@ -1978,7 +2020,8 @@ tl.fromTo(S + "-cur", { x: 860, y: 340 }, { x: C3.x, y: C3.y, duration: 1.0, eas
   tl.fromTo(S + "-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);
   tl.fromTo([S + "-t1", S + "-t2", S + "-t3"], { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.25 }, 0.5);
   tl.to({}, { duration: 8 }, 0);
-  window.__timelines["s12"] = tl;
+  register("s12", tl);
+  
 })();
 (function () {
   const S = "#s13";
@@ -2006,7 +2049,8 @@ tl.fromTo(q("maskpath"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duratio
 tl.fromTo(q("p3"), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.8);
 tl.fromTo(q("own"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.0);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s13"] = tl;
+  register("s13", tl);
+  
 })();
 (function () {
   const S = "#s14";
@@ -2035,7 +2079,12 @@ tl.fromTo(q("blk"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.3);
 // Beat 3: the rule
 tl.fromTo(q("rule"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.8);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s14"] = tl;
+  register("s14", tl);
+  if (LIVE) setTimeout(function () {
+    const forever = 9999;
+    // Orange dashes flow along the packet trail in the direction the packet travels (left to right)
+gsap.to(S + "-trail", { strokeDashoffset: -26, duration: 0.9, ease: "none", repeat: forever });
+  }, 0);
 })();
 (function () {
   const S = "#s15";
@@ -2078,7 +2127,8 @@ nodesIn(20, 4.1);
 draw(20, 4.3, 0.0045, 0.3);
 tl.fromTo(q("f"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.0);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s15"] = tl;
+  register("s15", tl);
+  
 })();
 (function () {
   const S = "#s16";
@@ -2093,7 +2143,8 @@ tl.fromTo(q("card"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, e
 tl.fromTo(q("chip1"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.8);
 tl.fromTo(q("chip2"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.4);
   tl.to({}, { duration: 8 }, 0);
-  window.__timelines["s16"] = tl;
+  register("s16", tl);
+  
 })();
 (function () {
   const S = "#s17";
@@ -2106,7 +2157,8 @@ tl.fromTo(q("chip2"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, 
   tl.fromTo(S + "-" + id, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.5 + i * 0.3);
 });
   tl.to({}, { duration: 8 }, 0);
-  window.__timelines["s17"] = tl;
+  register("s17", tl);
+  
 })();
 (function () {
   const S = "#s18";
@@ -2144,7 +2196,8 @@ tl.fromTo(q("ena-box"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6
 // Ambient: light pulse along the card traces after the last fragment
 tl.fromTo(q("pulse"), { opacity: 0, strokeDashoffset: 1000 }, { opacity: 1, strokeDashoffset: 0, duration: 1.0, ease: "none", repeat: 1 }, 7.5);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s18"] = tl;
+  register("s18", tl);
+  
 })();
 (function () {
   const S = "#s19";
@@ -2178,7 +2231,8 @@ tl.fromTo(q("verdict3"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.9);
   tl.fromTo(q("pk" + k), { opacity: 0, x: 0 }, { opacity: 1, x: 850, duration: 2.0, ease: "none", repeat: 1 }, 5.5);
 });
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s19"] = tl;
+  register("s19", tl);
+  
 })();
 (function () {
   const S = "#s20";
@@ -2191,7 +2245,8 @@ tl.fromTo(q("verdict3"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.9);
   tl.fromTo(S + " #s20-" + id, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.4 + i * 0.3);
 });
   tl.to({}, { duration: 4 }, 0);
-  window.__timelines["s20"] = tl;
+  register("s20", tl);
+  
 })();
 (function () {
   const S = "#s21";
@@ -2216,7 +2271,8 @@ document.querySelectorAll(S + " .s21-tr").forEach(function (el, i) {
   tl.fromTo(el, { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 9.1);
 });
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s21"] = tl;
+  register("s21", tl);
+  
 })();
 (function () {
   const S = "#s22";
@@ -2239,7 +2295,12 @@ tl.fromTo(S + "-c10", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }
 // F3: capacity chip
 tl.fromTo(S + "-chip", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.7);
   tl.to({}, { duration: 7.5 }, 0);
-  window.__timelines["s22"] = tl;
+  register("s22", tl);
+  if (LIVE) setTimeout(function () {
+    const forever = 9999;
+    // A ping ring leaves the Transit Gateway hub: one hub, every spoke
+gsap.fromTo(S + "-ping", { attr: { r: 62 }, opacity: 0.7 }, { attr: { r: 112 }, opacity: 0, duration: 1.8, ease: "power1.out", repeat: forever });
+  }, 0);
 })();
 (function () {
   const S = "#s23";
@@ -2260,7 +2321,12 @@ tl.fromTo(S + "-trans", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5
 tl.fromTo(S + "-dia", { opacity: 1 }, { opacity: 0.18, duration: 0.5 }, 3.7);
 tl.fromTo(S + "-rt", { opacity: 0, scale: 0.2, transformOrigin: "50% 40%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 3.9);
   tl.to({}, { duration: 7.5 }, 0);
-  window.__timelines["s23"] = tl;
+  register("s23", tl);
+  if (LIVE) setTimeout(function () {
+    const forever = 9999;
+    // A ping ring leaves the Transit Gateway hub while the packet route is held
+gsap.fromTo(S + "-ping", { scale: 1, opacity: 0.7 }, { scale: 1.7, opacity: 0, duration: 1.8, ease: "power1.out", repeat: forever });
+  }, 0);
 })();
 (function () {
   const S = "#s24";
@@ -2296,7 +2362,8 @@ tl.fromTo(S + "-pk3", { x: 1520, y: 192 }, { x: 1030, y: 242, duration: 0.45, ea
 tl.fromTo(S + "-pk3", { x: 1030, y: 242 }, { x: 1010, y: 482, duration: 0.5, ease: "power1.out", immediateRender: false }, 6.65);
 tl.fromTo(S + "-shared", { boxShadow: "0 0 0 0 rgba(61,220,132,0)" }, { boxShadow: "0 0 30px 6px rgba(61,220,132,0.8)", duration: 0.4, immediateRender: false }, 7.1);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s24"] = tl;
+  register("s24", tl);
+  
 })();
 (function () {
   const S = "#s25";
@@ -2315,7 +2382,8 @@ tl.fromTo(S + "-card", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6,
 // F3: note
 tl.fromTo(S + "-note", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.8);
   tl.to({}, { duration: 9 }, 0);
-  window.__timelines["s25"] = tl;
+  register("s25", tl);
+  
 })();
 (function () {
   const S = "#s26";
@@ -2325,7 +2393,8 @@ tl.fromTo(S + "-note", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6,
   tl.fromTo(S + "-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);
   tl.fromTo(S + " .sm-tile", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.25, ease: "power3.out" }, 0.4);
   tl.to({}, { duration: 5 }, 0);
-  window.__timelines["s26"] = tl;
+  register("s26", tl);
+  
 })();
 (function () {
   const S = "#s27";
@@ -2339,7 +2408,8 @@ tl.fromTo(S+" #s27-c10", {opacity:0,y:24}, {opacity:1,y:0,duration:0.5}, 2.6);
 tl.fromTo(S+" #s27-c10 .s27-bar", {scaleX:0}, {scaleX:1,duration:0.6,stagger:0.1}, 2.9);
 tl.fromTo(S+" #s27-take", {opacity:0,y:20}, {opacity:1,y:0,duration:0.6}, 4.7);
   tl.to({}, { duration: 8 }, 0);
-  window.__timelines["s27"] = tl;
+  register("s27", tl);
+  
 })();
 (function () {
   const S = "#s28";
@@ -2352,7 +2422,8 @@ tl.fromTo(S+" #s28-r1", {opacity:0,x:-40}, {opacity:1,x:0,duration:0.6}, 2.9);
 tl.fromTo(S+" #s28-r2", {opacity:0,x:-40}, {opacity:1,x:0,duration:0.6}, 4.9);
 tl.fromTo(S+" #s28-r3", {opacity:0,x:-40}, {opacity:1,x:0,duration:0.6}, 6.9);
   tl.to({}, { duration: 9.5 }, 0);
-  window.__timelines["s28"] = tl;
+  register("s28", tl);
+  
 })();
 (function () {
   const S = "#s29";
@@ -2363,7 +2434,8 @@ tl.fromTo(S+" #s28-r3", {opacity:0,x:-40}, {opacity:1,x:0,duration:0.6}, 6.9);
 tl.fromTo(S+" #s29-take", {opacity:0,y:30}, {opacity:1,y:0,duration:0.7}, 0.9);
 tl.fromTo(S+" #s29-qr", {opacity:0,y:30}, {opacity:1,y:0,duration:0.7}, 1.5);
   tl.to({}, { duration: 8 }, 0);
-  window.__timelines["s29"] = tl;
+  register("s29", tl);
+  
 })();
 </script>
 <script src="assets/vendor/hyperframe.runtime.min.js"></script>

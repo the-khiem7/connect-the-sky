@@ -35,9 +35,12 @@ const outDir = path.resolve(root, argVal("--out") ?? "slide");
 const W = 1920;
 const H = 1080;
 const deck = JSON.parse(fs.readFileSync(path.join(srcDir, "deck.json"), "utf8"));
+// deck.json "live": playthrough speeds in the presented deck (1 = authored speed).
+const liveCfg = { entrySpeed: 1, stepSpeed: 1.5, ...(deck.live ?? {}) };
 const order = only ? deck.slides.filter((n) => only.includes(n)) : deck.slides;
 if (!order.length) throw new Error("no slides selected");
 
+const hasHeaderLayout = (layout) => layout === "content" || layout === "recap";
 const read = (n, ext) => {
   const p = path.join(srcDir, `${n}.${ext}`);
   return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null;
@@ -76,7 +79,15 @@ for (const n of order) {
   const overlay = bg.overlay ? `<div class="fcaj-overlay" id="${id}-overlay" style="${bgImg(bg.overlay)}"></div>` : "";
   const hasHeader = layout === "content" || layout === "recap";
   const stripe = layout === "content" || layout === "recap" ? `<div class="fcaj-stripe"></div>` : "";
-  const longTitle = meta.title && meta.title.length > 34 ? " fcaj-title--long" : "";
+  // Header layout follows the content: titleLines (1 or 2, estimated from the length when absent) moves the body
+  // up under a one-line title; "density": "dense" lifts the header; "footLow": true lowers the footer;
+  // "bodyTop" (px) overrides the body top. layout-audit.mjs reports a title whose real line count differs.
+  const titleLines = Number(meta.titleLines ?? (meta.title && meta.title.length <= 46 ? 1 : 2));
+  const longTitle = titleLines > 1 ? " fcaj-title--long" : "";
+  const headCls = hasHeaderLayout(layout)
+    ? ` fcaj--t${titleLines}${meta.density === "dense" ? " fcaj--dense" : ""}${meta.footLow ? " fcaj--foot-low" : ""}`
+    : meta.footLow ? " fcaj--foot-low" : "";
+  const headStyle = meta.bodyTop ? ` style="--fcaj-body-top: ${Number(meta.bodyTop)}px"` : "";
   const header = hasHeader
     ? `<header class="fcaj-head"><p class="fcaj-kicker" id="${id}-kicker">${esc(meta.kicker ?? "")}</p><h1 class="fcaj-title${longTitle}" id="${id}-title">${esc(meta.title ?? "")}</h1></header>`
     : "";
@@ -85,7 +96,7 @@ for (const n of order) {
   const foot = `<footer class="fcaj-foot"><div class="fcaj-logo" role="img" aria-label="AWS First Cloud AI Journey"></div><p class="fcaj-copy">&copy; ${deck.year}, Amazon Web Services, Inc. or its affiliates. All rights reserved.</p>${numbered && pageNo ? `<p class="fcaj-page">${pageNo}</p>` : ""}</footer>`;
 
   scenes.push(
-    `<div id="${id}" class="fcaj sm-slide sm-${layout}" data-composition-id="${id}" data-start="${start}" data-duration="${dur}" data-label="${esc(meta.label ?? id)}" data-width="${W}" data-height="${H}">\n  ${bgHtml}${overlay}${stripe}\n  ${header}\n  ${bodyWrap}\n  ${foot}\n</div>`,
+    `<div id="${id}" class="fcaj sm-slide sm-${layout}${headCls}"${headStyle} data-composition-id="${id}" data-start="${start}" data-duration="${dur}" data-label="${esc(meta.label ?? id)}" data-width="${W}" data-height="${H}">\n  ${bgHtml}${overlay}${stripe}\n  ${header}\n  ${bodyWrap}\n  ${foot}\n</div>`,
   );
 
   const css = read(n, "css");
@@ -171,6 +182,24 @@ const LIVE = (function () {
 })();
 if (LIVE) document.documentElement.classList.add("live");
 let currentSlide = null;
+// Speeds of the playthrough: the entrance plays at authored speed, a fragment step plays faster, because a
+// presenter who presses Next has already announced the beat and waits for it to land.
+const ENTRY_SPEED = ${liveCfg.entrySpeed};
+const STEP_SPEED = ${liveCfg.stepSpeed};
+// The part of (from, t] in which something moves. The background settle and the length spacer span the whole
+// slide and are ignored, so the idle stretch before a beat's first tween and after its last one is skipped
+// instead of being waited out.
+function motionWindow(tl, from, t) {
+  let a = t, b = from;
+  tl.getChildren(false, true, true).forEach(function (c) {
+    const s = c.startTime(), d = c.totalDuration(), e = s + d;
+    if (s <= 0.001 && d >= tl.duration() * 0.9) return;
+    if (e <= from || s >= t) return;
+    a = Math.min(a, Math.max(s, from));
+    b = Math.max(b, Math.min(e, t));
+  });
+  return a < b ? [a, b] : null;
+}
 function follow(id, tl, t) {
   const entering = currentSlide !== id;
   const back = entering && currentSlide !== null &&
@@ -179,8 +208,10 @@ function follow(id, tl, t) {
   gsap.killTweensOf(tl);
   const from = entering ? 0 : tl.time();
   if (back || t <= from) { tl.time(t); return; }
-  tl.time(from);
-  gsap.to(tl, { time: t, duration: t - from, ease: "none" });
+  const w = motionWindow(tl, from, t);
+  if (!w) { tl.time(t); return; }
+  tl.time(w[0]);
+  gsap.to(tl, { time: w[1], duration: (w[1] - w[0]) / (entering ? ENTRY_SPEED : STEP_SPEED), ease: "none", onComplete: function () { tl.time(t); } });
 }
 function register(id, tl) {
   if (!LIVE) { window.__timelines[id] = tl; return; }

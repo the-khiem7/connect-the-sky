@@ -78,11 +78,33 @@
   color: var(--fcaj-white);
 }
 
-/* Header: orange uppercase kicker above a white bold title, at the source positions (x 96, kicker y 65, title y 113). Sizes are the source point sizes (18 pt, 51 pt, 45 pt for a long title) at 4/3 px per pt: PowerPoint does not scale text with its group. */
+/* Header: orange uppercase kicker above a white bold title at x 96. The header, the body and the footer are not fixed in place: their positions are variables a slide moves with its content density. A one-line title (.fcaj--t1) frees about 50 px for the body; a dense slide lifts the header further (.fcaj--dense) and can lower the footer (.fcaj--foot-low). The source deck puts the kicker at y 65 and the title at y 113, which left a 2-line title touching the body. */
+.fcaj {
+  --fcaj-head-top: 44px;
+  --fcaj-body-top: 240px;
+  --fcaj-body-bottom: 130px;
+  --fcaj-foot-drop: 0px;
+}
+.fcaj--t1 {
+  --fcaj-body-top: 190px;
+}
+.fcaj--dense {
+  --fcaj-head-top: 32px;
+}
+.fcaj--dense.fcaj--t1 {
+  --fcaj-body-top: 172px;
+}
+.fcaj--dense.fcaj--t2 {
+  --fcaj-body-top: 224px;
+}
+.fcaj--foot-low {
+  --fcaj-body-bottom: 104px;
+  --fcaj-foot-drop: 16px;
+}
 .fcaj-head {
   position: absolute;
   left: 96px;
-  top: 65px;
+  top: var(--fcaj-head-top);
   right: 96px;
   z-index: 4;
 }
@@ -91,21 +113,23 @@
   font-family: var(--fcaj-font);
   font-weight: 700;
   font-size: 24px;
-  line-height: 41px;
+  line-height: 30px;
   letter-spacing: 4px;
   text-transform: uppercase;
   color: var(--fcaj-orange);
 }
+/* A title wraps into balanced lines, never a full line and a last word alone: balance shares the words out evenly; the title text itself is written to fit one line or two even lines. */
 .fcaj-title {
-  margin: 21px 0 0;
+  margin: 6px 0 0;
   font-family: var(--fcaj-font);
   font-weight: 700;
-  font-size: 68px;
-  line-height: 1.2;
+  font-size: 64px;
+  line-height: 1.12;
+  text-wrap: balance;
   color: var(--fcaj-white);
 }
 .fcaj-title--long {
-  font-size: 60px;
+  font-size: 56px;
 }
 
 /* Cover and closing type: large orange or white display line, orange presenter name, white role. */
@@ -145,6 +169,7 @@
   height: 97px;
   z-index: 4;
   pointer-events: none;
+  transform: translateY(var(--fcaj-foot-drop));
 }
 /* The logo is a CSS background, not an <img>: the same <img> repeated on every slide trips the duplicate_media_discovery_risk lint warning. */
 .fcaj-logo {
@@ -183,8 +208,8 @@
   position: absolute;
   left: 96px;
   right: 96px;
-  top: 250px;
-  bottom: 130px;
+  top: var(--fcaj-body-top);
+  bottom: var(--fcaj-body-bottom);
   z-index: 2;
 }
 

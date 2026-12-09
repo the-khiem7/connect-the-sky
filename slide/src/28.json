@@ -5,13 +5,13 @@
   "background": {
     "css": "navy"
   },
-  "duration": 11.5,
+  "duration": 9.5,
   "fragments": [
     1.5,
     3.5,
     5.5,
     7.5
   ],
-  "notes": "",
+  "notes": "Walk the table: few VPCs and no transit means peering; many VPCs or pass-through traffic means Transit Gateway; dev/prod separation uses Transit Gateway route tables.",
   "kicker": "Choosing"
 }

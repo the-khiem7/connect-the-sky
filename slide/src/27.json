@@ -5,12 +5,12 @@
   "background": {
     "css": "navy"
   },
-  "duration": 9.5,
+  "duration": 8,
   "fragments": [
     1.5,
     3.5,
     5.5
   ],
-  "notes": "",
+  "notes": "Same traffic, different cost shape. Peering: $10 at 3 or 10 VPCs, but 3 then 45 links to manage. Transit Gateway: $183 then $541, but 3 then 10 attachments. Close on: pay in dollars, or pay in effort.",
   "kicker": "Choosing"
 }

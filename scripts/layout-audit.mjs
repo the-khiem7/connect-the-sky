@@ -11,16 +11,31 @@
 //
 // Usage (the deck must be served, e.g. npm run present on port 3104):
 //   node scripts/layout-audit.mjs [--only 03,04] [--url http://localhost:3104/composition/index.html] [--json out.json]
+//   node scripts/layout-audit.mjs --deck slide/.work/b1      (a preview deck folder, opened from disk)
+//   --chrome <path> or CHROME_PATH when no local Chrome or Edge is found at the usual places.
+// Needs puppeteer-core, which the installed hyperframes package brings along.
 import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 
 const args = process.argv.slice(2);
 const val = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
-const url = val("--url") ?? "http://localhost:3104/composition/index.html";
+const deckDir = val("--deck");
+const url = deckDir ? pathToFileURL(path.resolve(deckDir, "index.html")).href : val("--url") ?? "http://localhost:3104/composition/index.html";
 const only = val("--only")?.split(",").map((s) => "s" + s.trim().padStart(2, "0"));
 const jsonOut = val("--json");
 
-const browser = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new" });
+const chromeCandidates = [
+  val("--chrome"), process.env.CHROME_PATH,
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+];
+const executablePath = chromeCandidates.find((p) => p && fs.existsSync(p));
+if (!executablePath) throw new Error("no Chrome or Edge found: pass --chrome <path> or set CHROME_PATH");
+const browser = await puppeteer.launch({ executablePath, headless: "new" });
 const page = await browser.newPage();
 await page.setViewport({ width: 1920, height: 1080 });
 await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -28,10 +43,13 @@ await page.waitForFunction(() => window.__playerReady === true && document.fonts
 
 const slides = await page.evaluate(() => {
   const island = JSON.parse(document.querySelector('script[type="application/hyperframes-slideshow+json"]').textContent);
-  return island.slides.map((s) => {
-    const el = document.getElementById(s.sceneId);
-    const start = +el.dataset.start, dur = +el.dataset.duration;
-    const at = s.fragments?.length ? s.fragments[s.fragments.length - 1] : start + dur / 2;
+  // The runtime removes data-duration once loaded, so a slide ends where the next one starts (the last one at the
+  // deck length).
+  const starts = island.slides.map((s) => +document.getElementById(s.sceneId).dataset.start);
+  const total = window.__player.getDuration();
+  return island.slides.map((s, i) => {
+    const start = starts[i], end = i + 1 < starts.length ? starts[i + 1] : total;
+    const at = s.fragments?.length ? s.fragments[s.fragments.length - 1] : start + (end - start) / 2;
     return { id: s.sceneId, at };
   });
 });
@@ -72,18 +90,30 @@ for (const s of slides) {
     const body = slide.querySelector(".fcaj-body") ?? slide;
     const els = [...body.querySelectorAll("*")].filter((e) => !e.closest(".fcaj-foot, .fcaj-head, .fcaj-bg, .fcaj-overlay, defs, clipPath, mask, pattern, marker") && visible(e));
     const rects = els.map((e) => ({ e, r: e.getBoundingClientRect() }));
-    if (rects.length) {
-      const top = Math.min(...rects.map((x) => x.r.top));
-      const bottom = Math.max(...rects.map((x) => x.r.bottom));
+    // Content bounds come only from elements that paint something: a transparent wrapper or an SVG root as large
+    // as the body would otherwise make the content look as if it started at the body top.
+    const SHAPES = new Set(["path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "image", "use"]);
+    const paints = (e) => {
+      if (e instanceof SVGElement) return SHAPES.has(e.tagName);
+      if (e.tagName === "IMG") return true;
+      const cs = getComputedStyle(e);
+      const ownText = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      return ownText || parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0 ||
+        (cs.backgroundColor !== "rgba(0, 0, 0, 0)" && cs.backgroundColor !== "transparent") || cs.backgroundImage !== "none";
+    };
+    const painted = rects.filter((x) => paints(x.e));
+    if (painted.length) {
+      const top = Math.min(...painted.map((x) => x.r.top));
+      const bottom = Math.max(...painted.map((x) => x.r.bottom));
       if (titleBottom !== null) {
         const gap = Math.round(top - titleBottom);
         if (gap < 16) out.push(["head-gap", `content starts ${gap} px under the title (overlap or too tight)`]);
         if (gap > 110) out.push(["head-gap", `${gap} px empty band under the title: move the content up (lower bodyTop) or grow it`]);
       }
       const footTop = 983 + (parseFloat(getComputedStyle(slide).getPropertyValue("--fcaj-foot-drop")) || 0);
-      const low = rects.filter((x) => x.r.bottom > footTop - 6 && x.r.width < 1900);
+      const low = painted.filter((x) => x.r.bottom > footTop - 6 && x.r.width < 1900);
       if (low.length) out.push(["foot", `reaches y ${Math.round(bottom)} into the footer band (top ${footTop}): ${low.slice(0, 3).map((x) => name(x.e)).join(", ")}`]);
-      const off = rects.filter((x) => x.r.left < -1 || x.r.right > 1921 || x.r.top < -1 || x.r.bottom > 1081);
+      const off = painted.filter((x) => x.r.left < -1 || x.r.right > 1921 || x.r.top < -1 || x.r.bottom > 1081);
       if (off.length) out.push(["foot", `off the canvas: ${off.slice(0, 3).map((x) => name(x.e)).join(", ")}`]);
     }
 

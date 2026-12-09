@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-09"
-code_ref: "uncommitted"
+code_ref: "63fa91a"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -26,6 +26,7 @@ code_ref: "uncommitted"
 | VPC-D11 | Speaker script in Vietnamese at `speaker/script.vi.md`, ignored by git | decided | VPC-D6, VPC-Q4 |
 | VPC-D12 | Section title and merged story angle | decided | VPC-D5, VPC-D7 |
 | VPC-D13 | Commit continuously as checkpoints | decided | - |
+| VPC-D14 | Build the deck with an orchestrator and Sonnet subagents | decided | VPC-D13, VPC-Q1 |
 | VPC-Q1 | AWS Console walkthrough mocked with Cloudscape inside the deck | open | VPC-D2 |
 
 ## Closed decisions
@@ -109,6 +110,14 @@ code_ref: "uncommitted"
 - Why: git acts as the checkpoint for reversing an accident [user].
 - What breaks if ignored: a lost or overwritten file, such as the emptied `.gitignore` seen 2026-12-09, has no committed state to return to.
 - Rejected: one commit per phase after the presenter approves each grouping - the presenter chose continuous commits [user].
+
+### VPC-D14: Build the deck with an orchestrator and Sonnet subagents
+
+- Decision: phases 3 and 4 run as a multi-agent operation: the main agent (Opus) orchestrates; subagents run Sonnet 5.5 at medium effort - 2 research agents (R1 Singapore prices and cost math, R2 official AWS Architecture Icons and their terms), 6 build agents owning slide ranges (B1 1-6, B2 7-12, B3 13-17, B4 18-20, B5 21-26, B6 27-29), 1 QA agent. Decided by the presenter, 2026-12-09.
+- Why: the presenter asked for the operation planned with Sonnet subagents and the main agent as orchestrator, then approved the plan [user].
+- How it runs: each build agent writes only its own fragments `slide/src/<NN>.*` with an id prefix per slide (`s<NN>-`) and its own preview port; the orchestrator alone assembles `slide/index.html`, commits, writes the pack and the content file; B1 builds slide 3 first as the diagram style sample the others follow; agents run lo-fi storyboard first, the orchestrator reviews it and decides VPC-Q1, then the same agents continue to hi-fi through messages [agent].
+- What breaks if ignored: several agents editing one `index.html` overwrite each other; parallel commits race on one git index; duplicate SVG defs ids across slides break the rendering.
+- Rejected: a Workflow script instead of agents driven one by one - the orchestrator needs to stop at the storyboard gate and resend fixes [agent].
 
 ## Open questions
 

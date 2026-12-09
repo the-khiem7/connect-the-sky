@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-09"
-code_ref: "uncommitted"
+code_ref: "63fa91a"
 ---
 
 # vpc-connectivity - Roadmap
@@ -21,9 +21,13 @@ code_ref: "uncommitted"
 
 ## Next action
 
-- Run the visual and motion outline for the 29 slides of the accepted outline: read `references/storyline/outline-visual.md` of the `slide-motions` skill, fill the metaphor table, the visual outline and the build guideline in `content/outline.md` following VPC-D7 (architecture diagrams with official AWS icons, drawn then zoomed into; isometric Nitro server; everyday images only in the openers), VPC-D9 (rounded-tile recaps) and the FCAJ theme.
-- Then the low-fidelity storyboard snapshotted per slide. The presenter asked to see the final result and give feedback after it, so the agent carries on to the storyboard and the build without stopping at the visual outline, and presents the result for feedback.
-- Commit continuously as checkpoints (VPC-D13).
+- Run phases 3 and 4 as the multi-agent operation of VPC-D14, in this order:
+  1. Orchestrator, with R1 (prices) and R2 (icons) running in parallel: read `references/storyline/outline-visual.md` and `references/build/live-motion.md` of the `slide-motions` skill and the FCAJ `THEME.md`; check the skill rules against CLI 0.10.17; scaffold the deck; fill the metaphor table, the visual outline and the build guideline in `content/outline.md` following VPC-D7 (architecture diagrams with official AWS icons, drawn then zoomed into; isometric Nitro server; everyday images only in the openers), VPC-D9 (rounded-tile recaps) and the FCAJ theme; write the agent brief `slide/src/BRIEF.md`.
+  2. B1 builds slide 3 as the style sample; then B1 to B6 build the low-fidelity storyboard snapshotted per slide.
+  3. Orchestrator reviews the storyboard and decides VPC-Q1; the same agents continue to the hi-fi build.
+  4. Orchestrator assembles and runs `check --json` and snapshots; the QA agent reviews; fixes go back to the owning agent.
+- The presenter asked to see the final result and give feedback after it, so the agent carries on to the storyboard and the build without stopping, and presents the result for feedback.
+- Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 - Before the build, read the Transit Gateway and cross-AZ data transfer prices for Asia Pacific (Singapore) (VPC-D3) and fill slides 25 and 27.
 
 ## VPC-P1: Phase 1 - Discover and pick the angle
@@ -43,11 +47,13 @@ code_ref: "uncommitted"
 ## VPC-P3: Phase 3 - Visual and motion outline, storyboard
 
 - Deliver: metaphor table, visual outline, build guideline; a low-fidelity storyboard snapshotted per slide.
-- Acceptance: motion explains the peering mesh against the transit hub; the presenter approves the storyboard.
+- Runs as: VPC-D14 (orchestrator plus Sonnet subagents).
+- Acceptance: motion explains the peering mesh against the transit hub; the orchestrator reviews the storyboard; the presenter reviews the built result ("let see the final result, i will have feedback after").
 
 ## VPC-P4: Phase 4 - Build with the FCAJ theme
 
 - Deliver: `slide/index.html` with `slide/assets/fcaj/`, the script in `content/outline.md`, closing slide with the presenter's GitHub and LinkedIn QR codes.
+- Runs as: VPC-D14; slides built as fragments in `slide/src/` and assembled into `slide/index.html` by the orchestrator.
 - Acceptance: `npx hyperframes check --json` clean; `snapshot --at` per slide matches the FCAJ sample decks; both QR codes decode to their URLs.
 
 ## VPC-P5: Phase 5 - Live check

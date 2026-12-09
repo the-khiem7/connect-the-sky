@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "introduction"
 status: "active"
 updated: "2026-12-09"
-code_ref: "uncommitted"
+code_ref: "63fa91a"
 ---
 
 # vpc-connectivity - Introduction

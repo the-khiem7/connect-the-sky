@@ -14,12 +14,12 @@ tl.fromTo(q("u45"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
 tl.fromTo([q("c10"), q("u10"), q("chip")], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
 tl.fromTo(S + " .s22-spoke", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
 tl.fromTo(q("hub"), { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
-// Beat 2 (F2 3.5): the mesh retracts, the station rises, one spoke per VPC, counter 10
+beat(2); // F2: the mesh retracts, the station rises, one spoke per VPC, counter 10
 tl.fromTo(S + " .s22-mesh", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.3, ease: "power1.in", stagger: 0.008, immediateRender: false }, 1.8);
 tl.fromTo(q("hub"), { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.4)", immediateRender: false }, 2.3);
 tl.fromTo(S + " .s22-spoke", { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", stagger: 0.03, immediateRender: false }, 2.75);
 tl.fromTo(q("u45"), { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 2.2);
 swap("c45", "c10", 2.2);
 tl.fromTo(q("u10"), { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 2.5);
-// Beat 3 (F3 5.5): the capacity chip
+beat(3); // F3: the capacity chip
 tl.fromTo(q("chip"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 3.7);

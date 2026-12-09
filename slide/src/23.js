@@ -9,12 +9,12 @@ rise("vA", 0.4, 50); rise("vC", 0.55, 50); rise("vB", 0.7, 50);
 tl.fromTo(q("hub"), { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.4)" }, 0.9);
 fade("hublbl", 1.05, 0.4);
 ["spA", "spC", "spB"].forEach((k, i) => rise(k, 1.0 + i * 0.12, -20, 0.4));
-// Beat 2 (F2 3.5): a packet goes A -> hub -> C
+beat(2); // F2: a packet goes A -> hub -> C
 tl.fromTo(q("pk"), { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 1.7);
 tl.fromTo(q("pk"), { x: 0, y: 0 }, { x: 440, y: -23, duration: 0.8, ease: "power1.inOut", immediateRender: false }, 1.8);
 tl.fromTo(q("pk"), { x: 440, y: -23 }, { x: 880, y: 0, duration: 0.8, ease: "power1.inOut", immediateRender: false }, 2.6);
 rise("trans", 2.5, 16, 0.5);
-// Beat 3 (F3 5.5): the camera drops to the hub, the route table card slides in
+beat(3); // F3: the camera drops to the hub, the route table card slides in
 tl.fromTo(q("cam"), { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: -693.2, y: -112.6, scale: 1.3, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut", immediateRender: false }, 3.7);
 ["vA", "vC", "vB", "spA", "spC", "spB", "plat"].forEach((k) => tl.fromTo(q(k), { opacity: 1 }, { opacity: 0.05, duration: 0.8, immediateRender: false }, 3.7));
 tl.fromTo([q("pk"), q("trans")], { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, 3.7);

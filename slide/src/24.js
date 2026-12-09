@@ -8,6 +8,7 @@ const zoom = (x0, s0, x1, y1, s1, at, dur, y0 = 0) => {
   tl.fromTo(q("cam"), { scale: s0, svgOrigin: "0 0" }, { scale: s1, svgOrigin: "0 0", duration: dur, ease: "power3.inOut", immediateRender: false }, at);
 };
 const mv = (id, a, b, at, dur, ease = "power1.inOut") => tl.fromTo(q(id), { x: a[0], y: a[1] }, { x: b[0], y: b[1], duration: dur, ease, immediateRender: false }, at);
+tl.set(q("pkR"), { x: 440, y: 56 }, 0);
 tl.set([q("pkD"), q("pkR"), q("pkS1"), q("pkS2"), q("blk"), q("blklbl"), q("shgl"), q("allow"), q("hlD"), q("hlP"), q("rtD"), q("rtP")], { x: 0, y: 0, opacity: 0 }, 0);
 // Beat 1 (F1 1.5): the Transit Gateway with its two route tables, dev and prod VPCs on spokes, shared services in front
 rise(q("plat"), 0.2, 40, 0.5);
@@ -15,24 +16,23 @@ rise(S + " .s24-far:not(.s24-sp)", 0.35, 50, 0.5, 0.08);
 rise(q("hub"), 0.7, 80, 0.6);
 tl.fromTo(S + " .s24-sp", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", stagger: 0.08 }, 0.9);
 tl.fromTo(q("hublbl"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.0);
-// Beat 2 (F2 3.5): the camera drops to the hub, the dev route table card
+beat(2); // F2: the camera drops to the hub, the dev route table card
 zoom(0, 1, -723.2, -26.7, 1.3, 1.8, 1.2);
 dim(true, 1.8);
 tl.fromTo(q("hlD"), { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 2.5);
 tl.fromTo(q("rtD"), { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 2.5);
-// Beat 3 (F3 5.5): the prod route table card
+beat(3); // F3: the prod route table card
 tl.fromTo(q("rtD"), { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 3.7);
 tl.fromTo(q("hlD"), { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 3.7);
 tl.fromTo(q("hlP"), { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 4.0);
 tl.fromTo(q("rtP"), { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 4.0);
-// Beat 4 (F4 7.5): back to the wide shot; dev -> prod is blocked at the hub, dev and prod both reach shared services
+beat(4); // F4: back to the wide shot; dev -> prod is blocked at the hub, dev and prod both reach shared services
 zoom(-723.2, 1.3, 0, 0, 1, 5.7, 1.1, -26.7);
 dim(false, 5.7);
 tl.fromTo([q("rtP"), q("hlP")], { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 5.7);
 tl.fromTo([q("pkD"), q("pkS1"), q("pkS2")], { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 6.4);
 mv("pkD", [0, 0], [328, 76], 6.4, 0.5); mv("pkD", [328, 76], [440, 56], 6.9, 0.35);
 tl.fromTo(q("pkD"), { opacity: 1 }, { opacity: 0, duration: 0.1, immediateRender: false }, 7.25);
-tl.set(q("pkR"), { x: 440, y: 56 }, 0);
 tl.fromTo(q("pkR"), { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, 7.25);
 tl.fromTo(q("blk"), { opacity: 0, scale: 0.3, svgOrigin: "864 212.5" }, { opacity: 1, scale: 1, svgOrigin: "864 212.5", duration: 0.3, ease: "back.out(2)", immediateRender: false }, 7.2);
 tl.fromTo(q("blklbl"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 7.25);

@@ -89,7 +89,21 @@ for (const s of slides) {
 
     const body = slide.querySelector(".fcaj-body") ?? slide;
     const els = [...body.querySelectorAll("*")].filter((e) => !e.closest(".fcaj-foot, .fcaj-head, .fcaj-bg, .fcaj-overlay, defs, clipPath, mask, pattern, marker") && visible(e));
-    const rects = els.map((e) => ({ e, r: e.getBoundingClientRect() }));
+    // What is on screen of an element: its box cut by every ancestor that clips its overflow (an svg clips by
+    // default), so a zoomed scene cropped by its frame does not count as content in the footer.
+    const clipped = (el) => {
+      const r = el.getBoundingClientRect();
+      let L = r.left, T = r.top, R = r.right, B = r.bottom;
+      for (let p = el.parentElement; p && p !== slide; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (/hidden|clip/.test(cs.overflow + cs.overflowX + cs.overflowY)) {
+          const q = p.getBoundingClientRect();
+          L = Math.max(L, q.left); T = Math.max(T, q.top); R = Math.min(R, q.right); B = Math.min(B, q.bottom);
+        }
+      }
+      return { left: L, top: T, right: R, bottom: B, width: R - L, height: B - T };
+    };
+    const rects = els.map((e) => ({ e, r: clipped(e) })).filter((x) => x.r.width > 1 && x.r.height > 1);
     // Content bounds come only from elements that paint something: a transparent wrapper or an SVG root as large
     // as the body would otherwise make the content look as if it started at the body top.
     const SHAPES = new Set(["path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "image", "use"]);

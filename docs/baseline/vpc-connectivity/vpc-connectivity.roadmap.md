@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
-updated: "2026-12-09"
-code_ref: "d560da8"
+updated: "2026-12-10"
+code_ref: "a5fa162"
 ---
 
 # vpc-connectivity - Roadmap
@@ -17,14 +17,14 @@ code_ref: "d560da8"
 | VPC-P2 | Word outline | VPC-P1 | complete |
 | VPC-P3 | Visual and motion outline, storyboard | VPC-P2 | complete |
 | VPC-P4 | Build with the FCAJ theme | VPC-P3 | in progress |
-| VPC-P5 | Live check | VPC-P4 | planned |
+| VPC-P6 | Presenter feedback round 2 | VPC-P4 | in progress |
+| VPC-P5 | Live check | VPC-P6 | planned |
 
 ## Next action
 
-- Show the presenter the built deck (`npm run present` from the repository root, or the snapshots in `snapshots/final/`) and collect feedback; the presenter asked to give feedback after seeing the final result.
-- Items the presenter must rule on: the slide 27 claim change (outline round 2 in `content/outline.md`); the cover name "Duy Khiem Nguyen" and event line; keeping the optional console walkthrough on slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon.
-- Live motion: the skill folder `references/build/` was renamed `references/deck/` so the managed policy no longer blocks it, and `references/deck/live-motion.md` is readable (checked 2026-12-09). The deck is still seek-only; the presenter has not yet ruled on applying the live-motion method before feedback (agent recommendation: apply it now, so the presenter sees the deck as it will play).
-- After feedback: apply it through the owning slide files in `slide/src/` and `node scripts/assemble.mjs`; then the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md`.
+- Show the presenter the rebuilt deck (`npm run present`, http://localhost:3104) and collect round 3 feedback; the peering slides 8, 13, 14 get one polish pass first (soft scene edges, 40 px labels, slide 13 scale), then the orchestrator assembles, checks, audits and commits.
+- Items the presenter must rule on: the shortened titles (outline round 3) and the slide 27 claim (round 2) in `content/outline.md`; the cover name and event line; keeping slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon.
+- After feedback: the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md`; then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
 ## VPC-P1: Phase 1 - Discover and pick the angle
@@ -55,8 +55,17 @@ code_ref: "d560da8"
 - Runs as: VPC-D14; slides built as fragments in `slide/src/` and assembled into `slide/index.html` by the orchestrator.
 - Status: in progress. Slides built by six Sonnet agents and assembled by the orchestrator 2026-12-09; script and speaker script not written.
 - Evidence, 2026-12-09: `npx hyperframes check slide --json` ok with only the deck-exempt warnings; every slide snapshotted at its last fragment and viewed (`snapshots/final/`), slide 21 station position fixed after it; `present` on port 3104 answered 200 for the page and every theme, vendor, icon, font and logo asset; both QR codes decoded with zxing-cpp to the presenter URLs (by the B6 agent); Singapore prices from `content/research/pricing-singapore.md`.
-- Not verified: clicking through in a browser, live motion, a phone scan of the QR codes.
+- Not verified: clicking through in a browser, a phone scan of the QR codes. Live motion added in VPC-P6.
 - Acceptance: `npx hyperframes check --json` clean; `snapshot --at` per slide matches the FCAJ sample decks; both QR codes decode to their URLs.
+
+## VPC-P6: Phase 6 - Presenter feedback round 2
+
+- Deliver: live playthrough and ambient loops; shorter fragment steps (VPC-D18); header, title and spacing rules (VPC-D17); alignment fixes and the layout audit (VPC-D19); isometric scenes (VPC-D15); keynote recap boards (VPC-D16).
+- Runs as: VPC-D14 - agents iso1 (kit and slides 3-5, the style sample, reviewed by the orchestrator before the others started), recap (6, 12, 17, 20, 26), fix (1, 2, 7, 9, 10, 11, 16, 18, 19, 21, 25, 27, 28, 29), iso2 (8, 13, 14), iso3 (15, 22, 23, 24).
+- Status: in progress; every slide except the iso2 polish committed 2026-12-10.
+- Evidence, 2026-12-10: `scripts/live-probe.mjs` against `present` showed entrances ramping and fragment steps moving at 0.12 s and at rest by 1.6 s, and the three ambient loops changing value; full-deck `check --json` ok with only the deck-exempt warnings; `scripts/layout-audit.mjs` clean of title, head-gap and foot findings on every agent preview except the Nitro scene's real bleed on slide 18; each agent's fragment snapshots viewed by the agent, contact sheets of slides 3-5, 8, 13, 15, 22, 23 and the slide 6 board viewed by the orchestrator.
+- Not verified: the whole deck clicked through live after the rebuild; going backwards; the ping rings on slides 22-24 live.
+- Acceptance: the presenter reviews the rebuilt deck.
 
 ## VPC-P5: Phase 5 - Live check
 

@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "vpc-connectivity"
 document: "introduction"
 status: "active"
-updated: "2026-12-09"
-code_ref: "d560da8"
+updated: "2026-12-10"
+code_ref: "a5fa162"
 ---
 
 # vpc-connectivity - Introduction
@@ -27,8 +27,8 @@ The presenter's section at FCAJ x FPT University Cloud Mastery, event day "Cloud
 | `content/outline.md` holds the header, the intake answers, the facts, misconceptions and scenarios of the discover phase, and the verified figures with source links | implemented 2026-12-09 |
 | Prices on the slides are valid for Asia Pacific (Singapore), printed next to each price (VPC-D3) | implemented 2026-12-09: `content/research/pricing-singapore.md`, Price List API, effective 2026-12-01 |
 | Story angle and section title "VPC Peering & Transit Gateway: Connecting the Sky" (VPC-D12) | decided 2026-12-09 |
-| Word outline | round 1 accepted 2026-12-09, 29 slides |
-| Built deck: 29 slides, `check --json` ok, every slide snapshotted at its last fragment, `present` serving every asset, QR codes decoded to the presenter URLs | implemented 2026-12-09; seek-only motion, not yet played live, not yet reviewed by the presenter |
+| Word outline | round 1 accepted 2026-12-09, 29 slides; round 3 (shortened titles) awaiting the presenter |
+| Built deck: 29 slides, `check --json` ok, `present` serving every asset, QR codes decoded to the presenter URLs | implemented 2026-12-09; reviewed by the presenter 2026-12-10 and rebuilt (VPC-P6): live playthrough with faster steps, isometric scenes, keynote recap boards, header that follows the content, layout audit |
 | Slide 27 claim is "Peering costs less in dollars; the hub pays back in effort as VPCs grow" | changed from the accepted outline by the agent after the Singapore prices; awaiting the presenter, round 2 in `content/outline.md` |
 | The official HyperFrames skills `hyperframes`, `slideshow`, `hyperframes-cli`, `hyperframes-registry` are in `.claude/skills` (VPC-D10) | implemented 2026-12-09; the installed copies name CLI 0.10.17, newer than the v0.9.41 the `slide-motions` skill was verified against; `slideshow/SKILL.md` and `hyperframes/SKILL.md` read in full |
 

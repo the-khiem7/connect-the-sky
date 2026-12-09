@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
-updated: "2026-12-09"
-code_ref: "d560da8"
+updated: "2026-12-10"
+code_ref: "a5fa162"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -19,14 +19,19 @@ code_ref: "d560da8"
 | VPC-D4 | Every file in the repository is written in English | decided | VPC-D1, VPC-Q3 |
 | VPC-D5 | Talk order: basics, then VPC Peering, then Transit Gateway | decided | - |
 | VPC-D6 | Script in English in the content file, speaker script kept out of git | decided | VPC-D1, VPC-D4, VPC-Q3 |
-| VPC-D7 | Visual direction: everyday examples to open, AWS architecture diagrams for the technical parts | decided | VPC-D5 |
+| VPC-D7 | Visual direction: everyday examples to open, AWS architecture diagrams for the technical parts | decided; diagram style changed by VPC-D15 | VPC-D5, VPC-D15 |
 | VPC-D8 | A small part on the Nitro card | decided | VPC-D7 |
-| VPC-D9 | Part recap slides of rounded tiles, Apple keynote style | decided | VPC-D7 |
+| VPC-D9 | Part recap slides of rounded tiles, Apple keynote style | decided; three-tile form reversed by VPC-D16 | VPC-D7, VPC-D16 |
 | VPC-D10 | Official HyperFrames skills installed project-scoped, `.claude/` ignored by git | decided | - |
 | VPC-D11 | Speaker script in Vietnamese at `speaker/script.vi.md`, ignored by git | decided | VPC-D6, VPC-Q4 |
 | VPC-D12 | Section title and merged story angle | decided | VPC-D5, VPC-D7 |
 | VPC-D13 | Commit continuously as checkpoints | decided | - |
 | VPC-D14 | Build the deck with an orchestrator and Sonnet subagents | decided | VPC-D13, VPC-Q1 |
+| VPC-D15 | Technical diagrams as isometric scenes with a camera zoom-in | decided | VPC-D7, VPC-D8 |
+| VPC-D16 | Part recaps as keynote summary boards on a static background | decided | VPC-D9 |
+| VPC-D17 | Header follows the content; titles on one line or two even lines | decided | VPC-D19 |
+| VPC-D18 | Fragment steps skip idle time and play faster in the presented deck | decided | - |
+| VPC-D19 | Layout and alignment check as its own stage after every build | decided | VPC-D17 |
 | VPC-Q1 | AWS Console walkthrough mocked with Cloudscape inside the deck | open | VPC-D2 |
 
 ## Closed decisions
@@ -118,6 +123,38 @@ code_ref: "d560da8"
 - How it runs: each build agent writes only its own fragments `slide/src/<NN>.*` with an id prefix per slide (`s<NN>-`) and its own preview port; the orchestrator alone assembles `slide/index.html`, commits, writes the pack and the content file; B1 builds slide 3 first as the diagram style sample the others follow; agents run lo-fi storyboard first, the orchestrator reviews it and decides VPC-Q1, then the same agents continue to hi-fi through messages [agent].
 - What breaks if ignored: several agents editing one `index.html` overwrite each other; parallel commits race on one git index; duplicate SVG defs ids across slides break the rendering.
 - Rejected: a Workflow script instead of agents driven one by one - the orchestrator needs to stop at the storyboard gate and resend fixes [agent].
+
+### VPC-D15: Technical diagrams as isometric scenes with a camera zoom-in
+
+- Decision: the technical diagrams (basics, peering, mesh, hub) are isometric scenes in the projection of the Nitro slide, with official AWS icons standing upright and unaltered, and a camera that zooms into the part the presenter names; built with the shared kit `scripts/iso-kit.mjs`. Decided by the presenter, 2026-12-10, after reviewing the built deck.
+- Why: the isometric Nitro card and its zoom-in were the strongest visual of the first build [user]; one isometric world per part lets the camera carry the hand-off from slide to slide [agent].
+- What breaks if ignored: flat diagrams sit beside one isometric slide and the deck reads as two styles.
+- Rejected: flat AWS architecture diagrams with zoom (the first build under VPC-D7) - the presenter chose isometric after seeing both [user].
+- Scope: slides 3, 4, 5, 8, 13, 14, 15, 22, 23, 24 and the Nitro slide 18; slides 9, 10, 11, 16, 19, 25, 27, 28 stay flat [agent].
+
+### VPC-D16: Part recaps as keynote summary boards on a static background
+
+- Decision: each part recap is a bento board of 8 to 11 rounded tiles of mixed sizes (a hero tile, big figures, keywords, official icons) on one static colour background (slate), captions at least 30 px. Decided by the presenter, 2026-12-10, with Apple's M1 summary board as the reference.
+- Why: three tiles were too thin for a part [user]; the board is text-heavy, so a gradient background is replaced by a static colour [user].
+- Rejected: three tiles per recap (VPC-D9 as first built) - the presenter asked for the keynote board [user].
+
+### VPC-D17: Header follows the content; titles on one line or two even lines
+
+- Decision: the header, body and footer of a slide move with its content density (title line count, dense content); a title is one line or two even lines, never a full line plus a lone word, reworded where needed while keeping the claim. Decided by the presenter, 2026-12-10.
+- Why: the kicker and title took space the content needed [user]; a lone last word makes the title look messy and unorganised [user].
+- Values: header top 44 px, body top 190 px under one title line and 240 px under two, one line holds about 46 characters at 64 px [agent].
+- What breaks if ignored: content starts under an empty band or collides with a second title line.
+
+### VPC-D18: Fragment steps skip idle time and play faster in the presented deck
+
+- Decision: in the presented deck a fragment step jumps over the idle stretch before and after its tweens and plays at 1.5 times authored speed; entrances play at authored speed (deck.json `live`). Decided by the presenter's request to shorten the wait on slides with many fragments, 2026-12-10; the mechanism and the speeds are the agent's [agent].
+- Why: the wait for each fragment of a multi-step slide was too long [user].
+- What breaks if ignored: a presenter who presses Next waits out gaps of up to 2 s per beat.
+
+### VPC-D19: Layout and alignment check as its own stage after every build
+
+- Decision: after every build, `node scripts/layout-audit.mjs` runs on the deck or a preview, every title, head-gap and foot finding is cleared, and every alignment finding is looked at in the snapshot. Decided by the presenter, 2026-12-10.
+- Why: elements meant to share a centre line were off by up to 26 px and only the presenter saw it [user].
 
 ## Open questions
 

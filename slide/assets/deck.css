@@ -168,3 +168,11 @@
   background: var(--sm-aws-orange);
   box-shadow: 0 0 24px 6px rgba(255, 153, 0, 0.6);
 }
+
+/* The page number is white brand chrome; on the bright bloom and aurora backgrounds it needs a dark chip to stay legible. */
+.sm-opener .fcaj-page,
+.sm-recap .fcaj-page {
+  background: rgba(6, 8, 40, 0.6);
+  padding: 2px 12px;
+  border-radius: 10px;
+}

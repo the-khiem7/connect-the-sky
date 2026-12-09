@@ -129,6 +129,13 @@ if (problems.length) {
 }
 
 const total = t;
+
+// The same icon file in several <img> tags makes check warn duplicate_media_discovery_risk, because each
+// scene's images are discovered as media. A per-tag query string keeps the file itself unaltered and shared.
+let imgN = 0;
+for (let i = 0; i < scenes.length; i++) {
+  scenes[i] = scenes[i].replace(/(<img\b[^>]*\bsrc=")(assets\/aws-icons\/[^"?]+)(?:\?[^"]*)?"/g, (_, pre, src) => `${pre}${src}?i=${++imgN}"`);
+}
 const html = `<!doctype html>
 <html lang="en">
 <head>

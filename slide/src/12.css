@@ -1,11 +1,17 @@
-#s12 .sm-tile { padding: 40px 44px; }
-#s12 .sm-tile .sm-tile-art { height: 260px; }
-#s12 .s12-vp { width: 110px; height: 150px; border: 5px solid #7aa116; border-radius: 8px; background: rgba(122,161,22,0.12); flex: none; }
-#s12 .s12-link { width: 36px; height: 6px; background: #fff; flex: none; }
-#s12 .s12-bridge { width: 112px; height: 112px; border-radius: 24px; background: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
-#s12 .s12-rows { display: flex; flex-direction: column; gap: 20px; }
-#s12 .s12-row { display: flex; align-items: center; gap: 14px; background: #0d1330; border: 2px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 14px 22px; font-size: 40px; line-height: 1; color: #fff; white-space: nowrap; }
-#s12 .mono { font-family: "Consolas", "Courier New", monospace; }
-#s12 .pcx { color: #ff9900; }
-#s12 .arrow { font-family: "Consolas", "Courier New", monospace; color: #cbd5f5; }
-#s12 .sm-tile .sm-tile-head { min-height: 2.3em; }
+/* Recap bento board: one 6 x 3 grid in the 1728 x 760 body, 20 px gutters, shared by the five recap slides */
+#s12 .bento { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); gap: 20px; }
+#s12 .rt { border-radius: 28px; background: rgba(255, 255, 255, 0.075); border: 1px solid rgba(255, 255, 255, 0.12); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-width: 0; min-height: 0; }
+#s12 .rt.hero { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 153, 0, 0.55); padding: 20px 20px 24px; }
+#s12 .art { position: relative; width: 522px; height: 330px; margin-top: 12px; }
+#s12 .art svg { position: absolute; left: 0; top: 0; }
+#s12 .ico { display: block; flex: none; background-size: contain; background-repeat: no-repeat; background-position: center; }
+#s12 .fg { font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; padding-bottom: 4px; }
+#s12 .cp { font-size: 30px; line-height: 1.15; color: #cbd5f5; }
+#s12 .hero .cp { color: #fff; font-weight: 700; }
+#s12 .fg.c1 { background: linear-gradient(90deg, #ff9900, #f08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s12 .fg.c2 { background: linear-gradient(90deg, #8c4fff, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s12 .fg.c3 { background: linear-gradient(90deg, #3ddc84, #01a88d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s12 .fg.c4 { background: linear-gradient(90deg, #01a88d, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s12 .fg.c5 { background: linear-gradient(90deg, #f08bff, #8c4fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s12 .fg.green { color: #3ddc84; }
+#s12 .fg.red { color: #ff5c5c; }

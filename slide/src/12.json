@@ -1,14 +1,15 @@
 {
   "label": "Recap 2",
   "layout": "recap",
-  "title": "Part 2 in three tiles",
+  "kicker": "Recap - peering",
+  "title": "Peering: a bridge with routes on both sides",
+  "titleLines": 1,
   "background": {
-    "file": "aurora-green.svg"
+    "css": "slate"
   },
-  "duration": 8,
+  "duration": 6,
   "fragments": [
     1.5
   ],
-  "notes": "Three takeaways of part 2: a private bridge, routes on both sides, no overlapping ranges.",
-  "kicker": "Recap - peering"
+  "notes": "Three takeaways of part 2: a private bridge, routes on both sides, no overlapping ranges."
 }

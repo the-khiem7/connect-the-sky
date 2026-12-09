@@ -1,14 +1,15 @@
 {
   "label": "Recap 5",
   "layout": "recap",
-  "title": "Part 5 in three tiles",
+  "kicker": "Recap - Transit Gateway",
+  "title": "Transit Gateway: one hub, n attachments",
+  "titleLines": 1,
   "background": {
-    "file": "aurora-teal.svg"
+    "css": "slate"
   },
-  "duration": 5,
+  "duration": 6,
   "fragments": [
     1.5
   ],
-  "notes": "One hub with one attachment per VPC, transitive routing, and route tables that separate environments.",
-  "kicker": "Recap - Transit Gateway"
+  "notes": "One hub with one attachment per VPC, transitive routing, and route tables that separate environments."
 }

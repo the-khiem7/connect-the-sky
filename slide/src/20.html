@@ -1,54 +1,22 @@
-<div class="sm-tiles" id="s20-tiles">
-  <div class="sm-tile" id="s20-tile1">
-    <div class="sm-tile-art">
-      <svg width="360" height="260" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
-        <rect x="40" y="30" width="280" height="200" rx="22" fill="#2a1763" stroke="#ff9900" stroke-width="6"/>
-        <rect x="70" y="60" width="90" height="90" rx="12" fill="#6b3d00" stroke="#ffc766" stroke-width="4"/>
-        <rect x="190" y="60" width="100" height="36" rx="8" fill="#ff9900"/>
-        <rect x="190" y="114" width="100" height="36" rx="8" fill="#ffc766"/>
-        <path d="M70 190 H290 M70 210 H230" stroke="#cdb6ff" stroke-width="6" stroke-linecap="round"/>
-        <path d="M70 182 V170 H150" stroke="#fff0d0" stroke-width="5" fill="none" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div>
-      <div class="sm-tile-head">Networking on hardware</div>
-      <div class="sm-tile-sub">A Nitro card runs the VPC data plane</div>
-    </div>
-  </div>
-  <div class="sm-tile" id="s20-tile2">
-    <div class="sm-tile-art">
-      <svg width="360" height="260" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="#cbd5f5" stroke-width="8" stroke-linecap="round">
-          <path d="M120 30 V60 M165 30 V60 M210 30 V60 M255 30 V60"/>
-          <path d="M120 200 V230 M165 200 V230 M210 200 V230 M255 200 V230"/>
-          <path d="M80 80 H110 M80 125 H110 M80 170 H110"/>
-          <path d="M265 80 H295 M265 125 H295 M265 170 H295"/>
-        </g>
-        <rect x="100" y="55" width="160" height="150" rx="18" fill="#e4e8fb" stroke="#8c4fff" stroke-width="6"/>
-        <rect x="132" y="87" width="96" height="86" rx="10" fill="#8c4fff"/>
-        <text x="180" y="143" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Arimo, Arial, sans-serif">CPU</text>
-      </svg>
-    </div>
-    <div>
-      <div class="sm-tile-head">Host CPU left for you</div>
-      <div class="sm-tile-sub">VPC networking stays off it</div>
-    </div>
-  </div>
-  <div class="sm-tile" id="s20-tile3">
-    <div class="sm-tile-art">
-      <svg width="360" height="260" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
-        <rect x="14" y="150" width="100" height="80" rx="10" fill="none" stroke="#7aa116" stroke-width="6"/>
-        <rect x="246" y="150" width="100" height="80" rx="10" fill="none" stroke="#7aa116" stroke-width="6"/>
-        <path d="M114 190 H246" stroke="#3ddc84" stroke-width="8" stroke-linecap="round"/>
-        <path d="M150 112 V82 a30 30 0 0 1 60 0 V112" fill="none" stroke="#3ddc84" stroke-width="12" stroke-linecap="round"/>
-        <rect x="132" y="108" width="96" height="70" rx="12" fill="#3ddc84"/>
-        <circle cx="180" cy="136" r="9" fill="#0d1330"/>
-        <rect x="175" y="140" width="10" height="22" rx="4" fill="#0d1330"/>
-      </svg>
-    </div>
-    <div>
-      <div class="sm-tile-head">Encrypted within VPC and peering</div>
-      <div class="sm-tile-sub">Not through a transit gateway</div>
-    </div>
-  </div>
+<div class="bento">
+  <div id="s20-t1" class="rt hero" style="grid-column:1 / span 2;grid-row:1 / span 2"><div class="art"><svg width="522" height="330" viewBox="0 0 522 330" aria-hidden="true">
+<rect x="4" y="4" width="514" height="322" rx="14" fill="none" stroke="#cbd5f5" stroke-width="4"/>
+<rect x="28" y="30" width="196" height="270" rx="10" fill="rgba(255,255,255,0.10)" stroke="#cbd5f5" stroke-width="3"/>
+<text x="50" y="150" font-size="36" fill="#fff" font-weight="700">Host CPU</text><text x="50" y="196" font-size="30" fill="#3ddc84">yours</text>
+<rect x="262" y="30" width="232" height="66" rx="10" fill="rgba(255,255,255,0.10)" stroke="#8c4fff" stroke-width="3"/>
+<text x="282" y="74" font-size="30" fill="#fff" >Security chip</text>
+<rect x="262" y="112" width="232" height="108" rx="10" fill="#ff9900"/>
+<text x="282" y="158" font-size="32" fill="#141b4d" font-weight="700">Nitro Card</text><text x="282" y="198" font-size="32" fill="#141b4d" font-weight="700">for VPC</text>
+<rect x="262" y="236" width="232" height="64" rx="10" fill="rgba(255,255,255,0.10)" stroke="#cbd5f5" stroke-width="3"/>
+<text x="282" y="278" font-size="30" fill="#fff" >Other cards</text>
+</svg></div><div class="cp">Networking on a Nitro card</div></div>
+  <div id="s20-t2" class="rt" style="grid-column:3 / span 2;grid-row:1 / span 1"><div class="fg c1" style="font-size:80px">Nitro card</div><div class="cp">runs the VPC data plane</div></div>
+  <div id="s20-t3" class="rt" style="grid-column:5 / span 1;grid-row:1 / span 1"><div class="fg c2" style="font-size:120px">3</div><div class="cp">parts: cards, chip, hypervisor</div></div>
+  <div id="s20-t4" class="rt" style="grid-column:6 / span 1;grid-row:1 / span 1"><div class="fg c3" style="font-size:80px">ENA</div><div class="cp">what your instance sees</div></div>
+  <div id="s20-t5" class="rt" style="grid-column:3 / span 2;grid-row:2 / span 1"><div class="fg c4" style="font-size:80px">Host CPU</div><div class="cp">stays yours</div></div>
+  <div id="s20-t6" class="rt" style="grid-column:5 / span 2;grid-row:2 / span 1"><div class="fg c5" style="font-size:64px">AES-256-GCM</div><div class="cp">encryption on supported instances</div></div>
+  <div id="s20-t7" class="rt" style="grid-column:1 / span 2;grid-row:3 / span 1"><div class="fg green" style="font-size:72px">Same VPC</div><div class="cp">encrypted by the card</div></div>
+  <div id="s20-t8" class="rt" style="grid-column:3 / span 2;grid-row:3 / span 1"><div class="fg green" style="font-size:72px">Peered VPC</div><div class="cp">encrypted by the card</div></div>
+  <div id="s20-t9" class="rt" style="grid-column:5 / span 1;grid-row:3 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/service-transit-gateway.svg');width:96px;height:96px;"></span><div class="cp">Transit gateway</div></div>
+  <div id="s20-t10" class="rt" style="grid-column:6 / span 1;grid-row:3 / span 1"><div class="fg red" style="font-size:96px">No</div><div class="cp">not encrypted through it</div></div>
 </div>

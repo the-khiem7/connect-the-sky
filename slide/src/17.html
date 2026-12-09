@@ -1,34 +1,18 @@
-<div class="sm-tiles" id="s17-tiles">
-  <div class="sm-tile" id="s17-t1">
-    <div class="sm-tile-art">
-      <svg viewBox="0 0 460 300" width="460" height="300">
-        <g fill="rgba(122,161,22,0.12)" stroke="#7aa116" stroke-width="5">
-          <rect x="10" y="110" width="110" height="90" rx="6"/><rect x="175" y="110" width="110" height="90" rx="6"/><rect x="340" y="110" width="110" height="90" rx="6"/>
-        </g>
-        <g fill="#fff" font-size="40" font-weight="700" text-anchor="middle" font-family="Arimo, sans-serif"><text x="65" y="167">A</text><text x="230" y="167">B</text><text x="395" y="167">C</text></g>
-        <line x1="120" y1="155" x2="175" y2="155" stroke="#cbd5f5" stroke-width="6"/>
-        <line x1="285" y1="155" x2="340" y2="155" stroke="#cbd5f5" stroke-width="6"/>
-        <path d="M65 110 C65 20 395 20 395 110" fill="none" stroke="#3ddc84" stroke-width="6" stroke-dasharray="16 12"/>
-        <g stroke="#ff5c5c" stroke-width="9" stroke-linecap="round"><line x1="204" y1="28" x2="256" y2="80"/><line x1="256" y1="28" x2="204" y2="80"/></g>
-      </svg>
-    </div>
-    <div><p class="sm-tile-head">Not transitive</p><p class="sm-tile-sub">A cannot reach C through B</p></div>
-  </div>
-  <div class="sm-tile" id="s17-t2">
-    <div class="sm-tile-art">
-      <div class="s17-gw"><img src="assets/aws-icons/res-internet-gateway.svg?u=17" alt="" width="200" height="200">
-        <svg viewBox="0 0 120 120" width="120" height="120" class="s17-gwx"><line x1="14" y1="14" x2="106" y2="106" stroke="#ff5c5c" stroke-width="14" stroke-linecap="round"/><line x1="106" y1="14" x2="14" y2="106" stroke="#ff5c5c" stroke-width="14" stroke-linecap="round"/></svg>
-      </div>
-    </div>
-    <div><p class="sm-tile-head">No shared way out</p><p class="sm-tile-sub">No NAT or internet gateway of a peer</p></div>
-  </div>
-  <div class="sm-tile" id="s17-t3">
-    <div class="sm-tile-art">
-      <svg viewBox="0 0 300 300" width="300" height="300">
-        <g stroke="#cbd5f5" stroke-width="4" stroke-opacity="0.85"><line x1="150" y1="20" x2="262" y2="85"/><line x1="150" y1="20" x2="262" y2="215"/><line x1="150" y1="20" x2="150" y2="280"/><line x1="150" y1="20" x2="38" y2="215"/><line x1="150" y1="20" x2="38" y2="85"/><line x1="262" y1="85" x2="262" y2="215"/><line x1="262" y1="85" x2="150" y2="280"/><line x1="262" y1="85" x2="38" y2="215"/><line x1="262" y1="85" x2="38" y2="85"/><line x1="262" y1="215" x2="150" y2="280"/><line x1="262" y1="215" x2="38" y2="215"/><line x1="262" y1="215" x2="38" y2="85"/><line x1="150" y1="280" x2="38" y2="215"/><line x1="150" y1="280" x2="38" y2="85"/><line x1="38" y1="215" x2="38" y2="85"/></g>
-        <g fill="#141b4d" stroke="#7aa116" stroke-width="5"><circle cx="150" cy="20" r="18"/><circle cx="262" cy="85" r="18"/><circle cx="262" cy="215" r="18"/><circle cx="150" cy="280" r="18"/><circle cx="38" cy="215" r="18"/><circle cx="38" cy="85" r="18"/></g>
-      </svg>
-    </div>
-    <div><p class="sm-tile-head">Mesh grows as<br>n(n-1)/2</p><p class="sm-tile-sub">20 VPCs need 190 peerings</p></div>
-  </div>
+<div class="bento">
+  <div id="s17-t1" class="rt hero" style="grid-column:1 / span 2;grid-row:1 / span 2"><div class="art"><svg width="522" height="330" viewBox="0 0 522 330" aria-hidden="true">
+<rect x="2" y="150" width="130" height="150" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/><rect x="196" y="150" width="130" height="150" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/><rect x="390" y="150" width="130" height="150" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/>
+<text x="48" y="244" font-size="64" fill="#fff" font-weight="700">A</text><text x="242" y="244" font-size="64" fill="#fff" font-weight="700">B</text><text x="436" y="244" font-size="64" fill="#fff" font-weight="700">C</text>
+<path d="M67 150 Q261 20 455 150" fill="none" stroke="#ff5c5c" stroke-width="5" stroke-dasharray="12 10"/>
+<path d="M233 68 L289 124 M289 68 L233 124" stroke="#ff5c5c" stroke-width="9" stroke-linecap="round" transform="translate(-28 -26)"/>
+</svg><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-vpc-peering.svg');width:60px;height:60px;position:absolute;left:135px;top:195px"></span><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-vpc-peering.svg');width:60px;height:60px;position:absolute;left:329px;top:195px"></span></div><div class="cp">A-B and B-C, but not A-C</div></div>
+  <div id="s17-t2" class="rt" style="grid-column:3 / span 2;grid-row:1 / span 1"><div class="fg c1" style="font-size:72px">Not transitive</div><div class="cp">A to B, B to C, still no A to C</div></div>
+  <div id="s17-t3" class="rt" style="grid-column:5 / span 1;grid-row:1 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-nat-gateway.svg');width:96px;height:96px;"></span><div class="cp">NAT gateway</div></div>
+  <div id="s17-t4" class="rt" style="grid-column:6 / span 1;grid-row:1 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-internet-gateway.svg');width:96px;height:96px;"></span><div class="cp">Internet gateway</div></div>
+  <div id="s17-t5" class="rt" style="grid-column:3 / span 2;grid-row:2 / span 1"><div class="fg red" style="font-size:96px">Blocked</div><div class="cp">B cannot use A's NAT or internet gateway</div></div>
+  <div id="s17-t6" class="rt" style="grid-column:5 / span 1;grid-row:2 / span 1"><div class="fg c2" style="font-size:120px">6</div><div class="cp">peerings<br>for 4 VPCs</div></div>
+  <div id="s17-t7" class="rt" style="grid-column:6 / span 1;grid-row:2 / span 1"><div class="fg c3" style="font-size:120px">45</div><div class="cp">peerings<br>for 10 VPCs</div></div>
+  <div id="s17-t8" class="rt" style="grid-column:1 / span 1;grid-row:3 / span 1"><div class="fg c4" style="font-size:120px">190</div><div class="cp">peerings<br>for 20 VPCs</div></div>
+  <div id="s17-t9" class="rt" style="grid-column:2 / span 2;grid-row:3 / span 1"><div class="fg c5" style="font-size:80px">n(n-1)/2</div><div class="cp">peerings for n VPCs</div></div>
+  <div id="s17-t10" class="rt" style="grid-column:4 / span 2;grid-row:3 / span 1"><div class="fg c1" style="font-size:64px">Anti-pattern</div><div class="cp">AWS REL02-BP04: peering more than two VPCs</div></div>
+  <div id="s17-t11" class="rt" style="grid-column:6 / span 1;grid-row:3 / span 1"><div class="fg c2" style="font-size:120px">50</div><div class="cp">peerings per VPC, up to 125</div></div>
 </div>

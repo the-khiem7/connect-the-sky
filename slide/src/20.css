@@ -1,3 +1,17 @@
-#s20 .sm-tile .sm-tile-art {
-  height: 260px;
-}
+/* Recap bento board: one 6 x 3 grid in the 1728 x 760 body, 20 px gutters, shared by the five recap slides */
+#s20 .bento { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); gap: 20px; }
+#s20 .rt { border-radius: 28px; background: rgba(255, 255, 255, 0.075); border: 1px solid rgba(255, 255, 255, 0.12); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-width: 0; min-height: 0; }
+#s20 .rt.hero { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 153, 0, 0.55); padding: 20px 20px 24px; }
+#s20 .art { position: relative; width: 522px; height: 330px; margin-top: 12px; }
+#s20 .art svg { position: absolute; left: 0; top: 0; }
+#s20 .ico { display: block; flex: none; background-size: contain; background-repeat: no-repeat; background-position: center; }
+#s20 .fg { font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; padding-bottom: 4px; }
+#s20 .cp { font-size: 30px; line-height: 1.15; color: #cbd5f5; }
+#s20 .hero .cp { color: #fff; font-weight: 700; }
+#s20 .fg.c1 { background: linear-gradient(90deg, #ff9900, #f08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s20 .fg.c2 { background: linear-gradient(90deg, #8c4fff, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s20 .fg.c3 { background: linear-gradient(90deg, #3ddc84, #01a88d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s20 .fg.c4 { background: linear-gradient(90deg, #01a88d, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s20 .fg.c5 { background: linear-gradient(90deg, #f08bff, #8c4fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s20 .fg.green { color: #3ddc84; }
+#s20 .fg.red { color: #ff5c5c; }

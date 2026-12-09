@@ -1,4 +1,17 @@
-#s26 .sm-tile { padding:36px 40px; }
-#s26 .sm-tile .sm-tile-art { height:260px; }
-#s26 .sm-tile { background:linear-gradient(160deg, rgba(13,19,48,0.72), rgba(13,19,48,0.55)); }
-#s26 .sm-tile .sm-tile-sub { color:#fff; }
+/* Recap bento board: one 6 x 3 grid in the 1728 x 760 body, 20 px gutters, shared by the five recap slides */
+#s26 .bento { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); gap: 20px; }
+#s26 .rt { border-radius: 28px; background: rgba(255, 255, 255, 0.075); border: 1px solid rgba(255, 255, 255, 0.12); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-width: 0; min-height: 0; }
+#s26 .rt.hero { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 153, 0, 0.55); padding: 20px 20px 24px; }
+#s26 .art { position: relative; width: 522px; height: 330px; margin-top: 12px; }
+#s26 .art svg { position: absolute; left: 0; top: 0; }
+#s26 .ico { display: block; flex: none; background-size: contain; background-repeat: no-repeat; background-position: center; }
+#s26 .fg { font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; padding-bottom: 4px; }
+#s26 .cp { font-size: 30px; line-height: 1.15; color: #cbd5f5; }
+#s26 .hero .cp { color: #fff; font-weight: 700; }
+#s26 .fg.c1 { background: linear-gradient(90deg, #ff9900, #f08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s26 .fg.c2 { background: linear-gradient(90deg, #8c4fff, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s26 .fg.c3 { background: linear-gradient(90deg, #3ddc84, #01a88d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s26 .fg.c4 { background: linear-gradient(90deg, #01a88d, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s26 .fg.c5 { background: linear-gradient(90deg, #f08bff, #8c4fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s26 .fg.green { color: #3ddc84; }
+#s26 .fg.red { color: #ff5c5c; }

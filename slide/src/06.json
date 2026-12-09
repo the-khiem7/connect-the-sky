@@ -1,14 +1,15 @@
 {
   "label": "Recap 1",
   "layout": "recap",
-  "title": "Part 1 in three tiles",
+  "kicker": "Recap - basics",
+  "title": "A VPC is private and isolated by default",
+  "titleLines": 1,
   "background": {
-    "file": "aurora-teal.svg"
+    "css": "slate"
   },
-  "duration": 8,
+  "duration": 6,
   "fragments": [
     1.5
   ],
-  "notes": "Three things to keep: a VPC is your private network, the route table is the signpost, and isolation is the default.",
-  "kicker": "Recap - basics"
+  "notes": "Three things to keep: a VPC is your private network, the route table is the signpost, and isolation is the default."
 }

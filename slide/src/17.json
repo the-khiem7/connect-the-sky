@@ -1,14 +1,15 @@
 {
   "label": "Recap 3",
   "layout": "recap",
-  "title": "Part 3 in three tiles",
+  "kicker": "Recap - limits",
+  "title": "Peering: not transitive, no shared way out",
+  "titleLines": 1,
   "background": {
-    "file": "aurora-magenta.svg"
+    "css": "slate"
   },
-  "duration": 8,
+  "duration": 6,
   "fragments": [
     1.5
   ],
-  "notes": "Recap: peering is not transitive, there is no shared way out, and a mesh grows as n(n-1)/2.",
-  "kicker": "Recap - limits"
+  "notes": "Recap: peering is not transitive, there is no shared way out, and a mesh grows as n(n-1)/2."
 }

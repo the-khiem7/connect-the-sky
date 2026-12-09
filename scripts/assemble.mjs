@@ -219,7 +219,10 @@ function beats(id, tl) {
       holds.push(prev);
     });
     if (expected && JSON.stringify(expected) !== JSON.stringify(holds)) console.warn("[holds] " + id + " measured " + JSON.stringify(holds) + ", deck built with " + JSON.stringify(expected) + ": run derive-holds.mjs");
-    return { holds: holds, duration: Math.round((prev + TAIL) * 1000) / 1000 };
+    // The length is rounded up to an eighth of a second: binary fractions add up exactly, so each slide's start plus
+    // length equals the next start. A length like 6.453 summed in floating point made check report two slides as
+    // overlapping.
+    return { holds: holds, duration: Math.ceil((prev + TAIL) * 8) / 8 };
   };
   return beat;
 }
@@ -249,7 +252,11 @@ function motionWindow(tl, from, t) {
   });
   return a < b ? [a, b] : null;
 }
-function follow(id, tl, t) {
+function follow(id, tl, t, dur) {
+  // On a slide change the runtime also seeks the slide being left: to its end going forwards, to its start going
+  // back (after the slide entered). Every hold lies strictly inside its slide, so a seek to either edge is that
+  // hidden slide: it is set without becoming the current one, or the next Next replays the entered slide from 0.
+  if (t <= 0.0005 || t >= dur - 0.0005) { gsap.killTweensOf(tl); tl.time(t); return; }
   const entering = currentSlide !== id;
   const back = entering && currentSlide !== null &&
     +document.getElementById(id).dataset.start < +document.getElementById(currentSlide).dataset.start;
@@ -271,7 +278,7 @@ function register(id, tl) {
   const seek = clock.totalTime;
   clock.totalTime = function (t) {
     const r = seek.apply(clock, arguments);
-    if (arguments.length) follow(id, tl, clock.time());
+    if (arguments.length) follow(id, tl, clock.time(), clock.duration());
     return r;
   };
   window.__timelines[id] = clock;

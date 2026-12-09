@@ -5,10 +5,12 @@
 // while the presenter talks. This script reads every slide's timeline and its holds and reports, per slide:
 //   midair  - a tween still running at a hold: the motion freezes half-way until the next click
 //   cut     - a tween that starts after the last hold: nobody ever sees it, the next click changes slide
-//   empty   - the first hold shows no content beyond the background and the header, or under a quarter of what
-//             the last hold shows: the slide looks blank on arrival and needs a click to start
+//   empty   - the first hold shows no content beyond the background and the header, or fewer than 10 elements and
+//             under a quarter of what the last hold shows: the slide looks blank on arrival and needs a click
 //   stale   - the deck was built with other holds than the beats measure now: run derive-holds.mjs
-//   fade    - content visible earlier in a click's window is gone at its hold: an exit played before the stop
+//   fade    - content that appeared during a click's window is gone again at its hold: the audience never got a
+//             hold on it (content already held at the previous stop may leave; that is a scene change, and a
+//             mark under 48 x 48 px such as a packet may vanish at its destination)
 //   bundle  - one click's window holds several beats separated by idle gaps: they play back to back
 //   long    - one click's window moves for longer than the budget: the presenter waits on the motion
 // Usage: node scripts/timing-audit.mjs [--deck slide] [--only 03,04] [--json out.json] [--gap 0.5] [--budget 2.4]
@@ -87,7 +89,8 @@ const visibleAt = (id, t) => page.evaluate(async (id, t) => {
     if (skip(el)) return;
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2 || r.right < 0 || r.left > 1920 || r.bottom < 0 || r.top > 1080) return;
-    if (op(el) > 0.15) keys.push(el.id || el.tagName + ":" + i);
+    // A mark under 48 x 48 px (a packet, a ping) is motion, not content: tagged so the fade check skips it.
+    if (op(el) > 0.15) keys.push((el.id || el.tagName + ":" + i) + (r.width * r.height < 2304 ? "~mark" : ""));
   });
   return keys;
 }, id, t);
@@ -116,18 +119,19 @@ for (const s of slides) {
     }
   }
 
-  // DOM: what is on screen at each hold, and what the window showed before it.
-  let peak = new Set(), r0 = 0;
+  // DOM: what is on screen at each hold, and what appeared during the window before it.
+  let prevHold = new Set(), r0 = 0;
   for (let i = 0; i < H.length; i++) {
     const a = i ? H[i - 1] : 0, b = H[i];
-    for (let t = a + 0.25; t < b - 0.05; t += 0.25) for (const k of await visibleAt(s.id, s.start + t)) peak.add(k);
+    const peak = new Set();
+    for (let t = a + 0.25; t < b - 0.05; t += 0.25) for (const k of await visibleAt(s.id, s.start + t)) if (!prevHold.has(k)) peak.add(k);
     const atHold = new Set(await visibleAt(s.id, s.start + b));
     if (i === 0) r0 = atHold.size;
     if (i === 0 && atHold.size === 0) f.push({ kind: "empty", at: b, msg: `the entry hold at ${b}s shows only the background and the header` });
-    if (i === H.length - 1 && H.length > 1 && r0 > 0 && r0 < atHold.size / 4) f.push({ kind: "empty", at: H[0], msg: `the entry hold at ${H[0]}s shows ${r0} elements, the last hold ${atHold.size}: arrival looks blank` });
-    const lost = [...peak].filter((k) => !atHold.has(k));
-    if (lost.length && lost.length >= Math.max(2, peak.size * 0.3)) f.push({ kind: "fade", at: b, msg: `${lost.length} of ${peak.size} elements seen earlier are gone at the hold ${b}s (e.g. ${lost.slice(0, 3).join(", ")})` });
-    peak = new Set([...peak, ...atHold].filter((k) => atHold.has(k)));
+    if (i === H.length - 1 && H.length > 1 && r0 > 0 && r0 < 10 && r0 < atHold.size / 4) f.push({ kind: "empty", at: H[0], msg: `the entry hold at ${H[0]}s shows ${r0} elements, the last hold ${atHold.size}: arrival looks blank` });
+    const lost = [...peak].filter((k) => !atHold.has(k) && !k.endsWith("~mark"));
+    if (lost.length && lost.length >= Math.max(2, peak.size * 0.3)) f.push({ kind: "fade", at: b, msg: `${lost.length} of ${peak.size} elements that appeared after the previous hold are gone at the hold ${b}s (e.g. ${lost.slice(0, 3).join(", ")})` });
+    prevHold = atHold;
   }
   results.push({ id: s.id, dur: s.dur, holds: H, entryVisible: r0, findings: f });
 }

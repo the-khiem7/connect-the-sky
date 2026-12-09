@@ -1,0 +1,119 @@
+---
+baseline_schema: "3.1.0"
+pack: "vpc-connectivity"
+document: "hallucination"
+status: "active"
+updated: "2026-12-09"
+code_ref: "uncommitted"
+---
+
+# vpc-connectivity - Decisions and Open Questions
+
+## Entry index
+
+| ID | About | Status | Related |
+|---|---|---|---|
+| VPC-D1 | Slides in English, spoken script in Vietnamese | decided | - |
+| VPC-D2 | No live demo in the talk | decided | VPC-Q1 |
+| VPC-D3 | Prices on the slides quote Asia Pacific (Singapore) | decided | VPC-Q2 |
+| VPC-D4 | Every file in the repository is written in English | decided | VPC-D1, VPC-Q3 |
+| VPC-D5 | Talk order: basics, then VPC Peering, then Transit Gateway | decided | - |
+| VPC-D6 | Script in English in the content file, speaker script kept out of git | decided | VPC-D1, VPC-D4, VPC-Q3 |
+| VPC-D7 | Visual direction: everyday examples to open, AWS architecture diagrams for the technical parts | decided | VPC-D5 |
+| VPC-D8 | A small part on the Nitro card | decided | VPC-D7 |
+| VPC-D9 | Part recap slides of rounded tiles, Apple keynote style | decided | VPC-D7 |
+| VPC-D10 | Official HyperFrames skills installed project-scoped, `.claude/` ignored by git | decided | - |
+| VPC-D11 | Speaker script in Vietnamese at `speaker/script.vi.md`, ignored by git | decided | VPC-D6, VPC-Q4 |
+| VPC-D12 | Section title and merged story angle | decided | VPC-D5, VPC-D7 |
+| VPC-D13 | Commit continuously as checkpoints | decided | - |
+| VPC-Q1 | AWS Console walkthrough mocked with Cloudscape inside the deck | open | VPC-D2 |
+
+## Closed decisions
+
+### VPC-D1: Slides in English, spoken script in Vietnamese
+
+- Decision: slide text is English and keeps the AWS terms as the console names them; the script in `content/outline.md` is Vietnamese. Decided by the presenter, 2026-12-09.
+- Why: the audience meets these terms in English in the console and the docs [agent]; the FCAJ theme font ships the Vietnamese subset, so either language renders [agent].
+- Rejected: slides in Vietnamese with English terms kept - the presenter chose English slides [user].
+
+### VPC-D2: No live demo in the talk
+
+- Decision: the talk has no live AWS demo. Decided by the presenter, 2026-12-09.
+- Why: the time is short [user].
+- Rejected: a short screen recording of the console - the presenter chose no demo now and a mocked walkthrough only if time allows (VPC-Q1) [user].
+
+### VPC-D3: Prices on the slides quote Asia Pacific (Singapore)
+
+- Decision: every price on a slide is read for Asia Pacific (Singapore) from the AWS pricing page or the Price List API before the build, and the region is printed next to it. Closes VPC-Q2. Decided by the presenter, 2026-12-09.
+- Why: Transit Gateway and cross-AZ data transfer prices differ per region [agent]; Singapore is the region the audience most likely uses from Vietnam [agent].
+- What breaks if ignored: the slides quote the US East (Ohio) example from the pricing page, which is not what the audience pays.
+- Rejected: US East (N. Virginia), the default of many bootcamp labs - the presenter chose Singapore [user].
+
+### VPC-D4: Every file in the repository is written in English
+
+- Decision: the content file, the pack and every other file in this repository are written in English. Decided by the presenter, 2026-12-09.
+- Why: the presenter asked for the whole repository in English [user].
+- What breaks if ignored: the content file mixes languages and the build reads Vietnamese text into an English deck.
+
+### VPC-D5: Talk order - basics, then VPC Peering, then Transit Gateway
+
+- Decision: the talk starts from the VPC basics the audience knows, moves to VPC Peering, and reaches Transit Gateway last; the story angle is built on this order. Decided by the presenter, 2026-12-09.
+- Why: jumping straight to Transit Gateway would lose an audience that knows VPCs only from a developer's side [user].
+- What breaks if ignored: the hub is shown before the audience has felt the limits of peering, so it answers a question nobody asked.
+
+### VPC-D6: Script in English in the content file, speaker script kept out of git
+
+- Decision: the script section of `content/outline.md`, read into the deck's speaker notes, is English; the presenter also gets a separate speaker script that git ignores. Closes VPC-Q3. Decided by the presenter, 2026-12-09.
+- Why: the repository stays in one language (VPC-D4) while the presenter keeps a script to speak from [user].
+- Rejected: the content-file script in Vietnamese as the one exception to VPC-D4 - the presenter chose English plus an ignored speaker script [user].
+
+### VPC-D7: Visual direction - everyday examples to open, AWS architecture diagrams for the technical parts
+
+- Decision: everyday examples appear only in the opening, the story lead-in and the openers of each part; the technical parts are illustrated with AWS architecture diagrams using the official AWS service icons, drawn on screen and then zoomed into to reveal the text, in the manner of a tech product introduction video; the Nitro card is shown as an isometric hardware illustration. Decided by the presenter, 2026-12-09.
+- Why: the topic is deeply technical, and a talk illustrated by everyday images from start to end loses the technical content [user]; an everyday example still pulls the audience into the story at the start [user].
+- What breaks if ignored: the deck explains networking through harbours and spider webs and never shows the audience the diagrams they will meet in AWS.
+- Rejected: one everyday metaphor carried through the whole talk (islands, bridges and a central harbour, or a spider web) - the presenter asked for technical diagrams in the technical parts [user].
+
+### VPC-D8: A small part on the Nitro card
+
+- Decision: the talk includes a small part on how AWS moved virtualization and VPC networking from host software onto dedicated hardware, the Nitro card. Decided by the presenter, 2026-12-09.
+- Why: it shows the audience where VPC networking actually runs [user]; the Nitro Card for VPC encrypts traffic between supported instances in the same or peered VPCs but not through a transit gateway, which ties the hardware to the peering against hub choice [agent].
+- What breaks if ignored: VPC stays an abstract box and the encryption difference between peering and Transit Gateway has no cause the audience can see.
+
+### VPC-D9: Part recap slides of rounded tiles, Apple keynote style
+
+- Decision: each part of the talk ends with a recap slide of rounded rectangles, each holding an illustration and a few words, in the style of Apple keynote events. Decided by the presenter, 2026-12-09.
+- Why: the recap sums up what the part said before the next part starts [user].
+
+### VPC-D10: Official HyperFrames skills installed project-scoped, `.claude/` ignored by git
+
+- Decision: `hyperframes`, `slideshow`, `hyperframes-cli` and `hyperframes-registry` are installed into this repository's `.claude/skills` with `npx -y skills add heygen-com/hyperframes ... --agent claude-code -y`; `.claude/` and `.agents/` are in `.gitignore`. Decided by the presenter, 2026-12-09.
+- Why: the `slide-motions` skill needs the official `slideshow` and `hyperframes` skills before the storyboard and the build, and none was installed on this machine [agent]; the presenter chose the project scope [user].
+- What breaks if ignored: the deck is built from memory of the official guidance, and the vendor copies enter git.
+- Rejected: the global scope - the presenter chose project [user].
+
+### VPC-D11: Speaker script in Vietnamese at `speaker/script.vi.md`, ignored by git
+
+- Decision: the speaker script is Vietnamese, lives at `speaker/script.vi.md`, and `speaker/` is in `.gitignore`; it is written after the storyboard is approved, slide by slide from the English script. Closes VPC-Q4. Decided by the presenter, 2026-12-09.
+- Why: the presenter speaks Vietnamese on stage [agent], and the repository stays English (VPC-D4) [user].
+
+### VPC-D12: Section title and merged story angle
+
+- Decision: the section title is "VPC Peering & Transit Gateway: Connecting the Sky"; the story angle merges the three proposed angles into one arc: basics, VPC Peering, the limits of peering, the Nitro card, Transit Gateway, how to choose; details in `content/outline.md`, section "Angle". Decided by the presenter, 2026-12-09.
+- Why: the presenter liked all three angles and asked for the talk to run from the basics into VPC Peering and then Transit Gateway (VPC-D5) [user]; the title follows the presenter's own wording [user].
+- Rejected: angle A alone (scale pain, then the right tool), angle B alone (myth and correction), angle C alone (a growing company as case study) - the presenter asked for one merged arc [user]. Titles "From 2 VPCs to 20: When Peering Stops Scaling", "Bridges or a Hub? Connecting VPCs on AWS" and five variants of the sky wording - the presenter chose "Connecting the Sky" [user].
+
+### VPC-D13: Commit continuously as checkpoints
+
+- Decision: the agent commits locally after each meaningful step with `commit-composer-max`, without asking for each grouping, so git holds a checkpoint the work can be reversed to after an accident; never pushed. Decided by the presenter, 2026-12-09.
+- Why: git acts as the checkpoint for reversing an accident [user].
+- What breaks if ignored: a lost or overwritten file, such as the emptied `.gitignore` seen 2026-12-09, has no committed state to return to.
+- Rejected: one commit per phase after the presenter approves each grouping - the presenter chose continuous commits [user].
+
+## Open questions
+
+### VPC-Q1: AWS Console walkthrough mocked with Cloudscape inside the deck
+
+- Question: the presenter raised a walkthrough part that mimics the AWS Console with the Cloudscape UI library inside the slides, if time allows. Does the talk get it, and where?
+- Recommendation [agent]: slide 11 of the accepted outline holds the walkthrough as optional; decide it at the storyboard; if kept, one or two slides showing the console screens for creating a peering connection and a Transit Gateway attachment, as static mock screens animated with GSAP, placed after the mechanism slides. The deck must stay a HyperFrames composition, so the mock is HTML and CSS styled after Cloudscape, not a running React app.
+

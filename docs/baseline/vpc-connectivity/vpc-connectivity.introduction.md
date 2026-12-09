@@ -1,0 +1,37 @@
+---
+baseline_schema: "3.1.0"
+pack: "vpc-connectivity"
+document: "introduction"
+status: "active"
+updated: "2026-12-09"
+code_ref: "uncommitted"
+---
+
+# vpc-connectivity - Introduction
+
+## Scope
+
+The presenter's section at FCAJ x FPT University Cloud Mastery, event day "CloudOps - Enterprise In Action": a talk of about 30 minutes on VPC Peering and AWS Transit Gateway for bootcamp students learning AWS, built as a HyperFrames deck with the `slide-motions` skill and its FCAJ theme. The section title comes out of the discover phase. This repository is also the benchmark of the `slide-motions` storyline phases on a real talk; what concerns the skill is recorded in that skill's own repository, not here.
+
+## Target
+
+- The audience leaves able to look at a diagram of N VPCs, pick VPC Peering or Transit Gateway, and explain why: connection count, transitive routing, cost.
+- A deck in which every slide is titled by an assertion, motion explains the peering mesh against the transit hub, the FCAJ theme matches the sample decks, `npx hyperframes check --json` is clean and `present` plays live.
+
+## Current truth
+
+| Claim | Status |
+|---|---|
+| Repository created with `git init`, branch `main`, no remote | implemented 2026-12-09 |
+| Layout is the one-talk flat form of `slide-motions`: `content/outline.md`, `slide/index.html`, `slide/assets/fcaj/`; no cover thumbnail, no homepage | decided, `slide/` not built yet |
+| `content/outline.md` holds the header, the intake answers, the facts, misconceptions and scenarios of the discover phase, and the verified figures with source links | implemented 2026-12-09 |
+| Prices on the slides are valid for Asia Pacific (Singapore), printed next to each price (VPC-D3) | planned; the only price collected so far is the AWS example for US East (Ohio) |
+| Story angle and section title "VPC Peering & Transit Gateway: Connecting the Sky" (VPC-D12) | decided 2026-12-09 |
+| Word outline | round 1 accepted 2026-12-09, 29 slides |
+| The official HyperFrames skills `hyperframes`, `slideshow`, `hyperframes-cli`, `hyperframes-registry` are in `.claude/skills` (VPC-D10) | implemented 2026-12-09; the installed copies name CLI 0.10.17, newer than the v0.9.41 the `slide-motions` skill was verified against; `slideshow/SKILL.md` and `hyperframes/SKILL.md` read in full |
+
+## Constraints
+
+- Every number on a slide comes from vendor documentation with a link carrying a text fragment; an unverified figure is built as a visibly labelled placeholder.
+- No customer or employer internal data on a slide: scenarios are illustrative unless the presenter supplies a story cleared for a public audience.
+- Commits stay local, made continuously with `commit-composer-max` as checkpoints (VPC-D13); never pushed.

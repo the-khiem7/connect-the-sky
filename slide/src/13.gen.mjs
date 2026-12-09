@@ -68,6 +68,7 @@ rise("brAB-posts", 0.9, -30, 0.4); rise("brAB-deck", 1.0, -40, 0.4); rise("brBC-
 tl.fromTo(S + "-p1", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 1.1);
 tl.fromTo(S + "-p2", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 1.2);
 fade("q", 1.0, 0.4);
+beat(2);
 // Beat 2 (F2 3.8): A reaches B, B reaches C
 tl.fromTo(S + "-pk1", { opacity: 0 }, { opacity: 1, duration: 0.2, ${o} }, 1.8);
 tl.fromTo(S + "-pk1", { x: 0, y: 0 }, { x: ${d1x}, y: ${d1y}, duration: 0.8, ease: "power1.inOut", ${o} }, 1.9);
@@ -77,6 +78,7 @@ tl.fromTo(S + "-pk2", { opacity: 0 }, { opacity: 1, duration: 0.2, ${o} }, 2.8);
 tl.fromTo(S + "-pk2", { x: 0, y: 0 }, { x: ${d2x}, y: ${d2y}, duration: 0.8, ease: "power1.inOut", ${o} }, 2.9);
 tl.fromTo(S + "-pk2", { opacity: 1 }, { opacity: 0, duration: 0.2, ${o} }, 3.7);
 tl.fromTo(S + "-okC", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", ${o} }, 3.7);
+beat(3);
 // Beat 3 (F3 6.0): A tries C through B and is stopped on B
 gone("okB", 4.1, 0.3);
 tl.fromTo(S + "-pk3", { opacity: 0 }, { opacity: 1, duration: 0.2, ${o} }, 4.1);
@@ -85,9 +87,11 @@ tl.fromTo(S + "-pk3r", { opacity: 0 }, { opacity: 1, duration: 0.15, ${o} }, 5.0
 tl.fromTo(S + "-pk3", { opacity: 1 }, { opacity: 0, duration: 0.15, ${o} }, 5.0);
 tl.fromTo(S + "-block", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", ${o} }, 5.0);
 gone("q", 4.9, 0.3); tl.fromTo(S + "-nt", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 5.2);
+beat(4);
 // Beat 4 (F4 8.2): the camera drops onto B, where it stopped
 tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: ${CAM.x}, y: ${CAM.y}, scale: ${CAM.scale}, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut" }, 6.6);
 ["lblA", "cidrA", "lblB", "cidrB", "lblC", "cidrC"].forEach((k) => gone(k, 6.6, 0.4));
+beat(5);
 // Beat 5 (F5 10.8): back to the wide shot; the missing A-C bridge is only a dashed outline
 tl.fromTo(S + "-cam", { x: ${CAM.x}, y: ${CAM.y}, scale: ${CAM.scale} }, { x: 0, y: 0, scale: 1, duration: 1.1, ease: "power3.inOut", ${o} }, 8.9);
 ["lblA", "cidrA", "lblB", "cidrB", "lblC", "cidrC"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 0 }, { opacity: 1, duration: 0.5, ${o} }, 9.6));

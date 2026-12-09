@@ -10,10 +10,12 @@ fade("lblA", 0.9, 0.4); fade("cidrA", 0.95, 0.4); fade("lblB", 1.0, 0.4); fade("
 tl.fromTo(S + "-appA", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.8);
 tl.fromTo(S + "-appB", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.95);
 fade("ipA", 1.1, 0.4); fade("ipB", 1.2, 0.4);
+beat(2);
 // Beat 2 (F2 3.5): the peering connection is built: posts, deck, then its icon
-rise("br-posts", 1.7, -34, 0.5); rise("br-deck", 1.95, -50, 0.6);
-tl.fromTo(S + "-pcx", { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 2.6);
-fade("pcxlbl", 3.0, 0.4);
+rise("br-posts", 1.7, -34, 0.5); rise("br-deck", 1.9, -50, 0.6);
+tl.fromTo(S + "-pcx", { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 2.4);
+fade("pcxlbl", 2.8, 0.4);
+beat(3);
 // Beat 3 (F3 5.5): packets cross both ways on private IPs; the four properties enter
 tl.fromTo(S + "-pk", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 3.7);
 tl.fromTo(S + "-pk", { x: 0, y: 0 }, { x: 499, y: 0, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 3.8);
@@ -22,6 +24,7 @@ tl.fromTo(S + "-pkr", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRend
 tl.fromTo(S + "-pkr", { x: 0, y: 0 }, { x: -499, y: 0, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 4.0);
 tl.fromTo(S + "-pkr", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 5.2);
 ["chip1", "chip2", "chip3", "chip4"].forEach((k, i) => tl.fromTo(S + "-" + k, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 4.2 + i * 0.25));
+beat(4);
 // Beat 4 (F4 7.5): the camera drops onto the bridge
 tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: -691.2, y: -139.6, scale: 1.8, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut" }, 5.7);
 ["chip1", "chip2", "chip3", "chip4"].forEach((k) => gone(k, 5.7, 0.5));

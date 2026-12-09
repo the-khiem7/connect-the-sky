@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-10"
-code_ref: "574f105"
+code_ref: "99e88ac"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -32,8 +32,9 @@ code_ref: "574f105"
 | VPC-D17 | Header follows the content; titles on one line or two even lines | decided | VPC-D19 |
 | VPC-D18 | Fragment steps skip idle time and play faster in the presented deck | decided | - |
 | VPC-D19 | Layout and alignment check as its own stage after every build | decided | VPC-D17 |
+| VPC-D20 | Holds measured from beats; timing audit after every build, click walk before review | decided | VPC-D14, VPC-D18, VPC-D19 |
+| VPC-D21 | Slide 18 Nitro scene keeps its reach into the footer band | decided | VPC-Q5, VPC-D15, VPC-D17 |
 | VPC-Q1 | AWS Console walkthrough mocked with Cloudscape inside the deck | open | VPC-D2 |
-| VPC-Q5 | Nitro scene on slide 18 reaching into the footer band | open | VPC-D15, VPC-D17 |
 
 ## Closed decisions
 
@@ -157,14 +158,24 @@ code_ref: "574f105"
 - Decision: after every build, `node scripts/layout-audit.mjs` runs on the deck or a preview, every title, head-gap and foot finding is cleared, and every alignment finding is looked at in the snapshot. Decided by the presenter, 2026-12-10.
 - Why: elements meant to share a centre line were off by up to 26 px and only the presenter saw it [user].
 
+### VPC-D20: Holds measured from beats; timing audit after every build, click walk before review
+
+- Decision: each slide script marks one `beat(N)` per click and `scripts/derive-holds.mjs` measures the holds and the slide length into `slide/src/NN.holds.json`; `scripts/timing-audit.mjs` runs after every build and must show no midair, cut, empty, stale or fade finding; `scripts/click-walk.mjs` (with and without `--audience`) runs before the deck goes to the presenter; the orchestrator re-runs both before accepting a worker's slides. Decided by the presenter, 2026-12-10 (beats over re-typed fragments, and the click walk as an end-of-phase gate).
+- Why: the presenter saw slides open blank, freeze mid-motion, change slide on a click meant to finish a motion, and stop on an emptied frame [user]. The cause was fragment times typed as a grid (1.5, 3.5, 5.5 s) apart from the tween times written by the agents: the timing audit measured 15 tweens across a hold and 43 tweens after the last hold, and no check compared them (`check` verifies only that fragments sit inside their slide; the layout audit and the live probe never looked at hold timing) [agent].
+- What breaks if ignored: a hold inside a tween freezes the motion until the next click; motion after the last hold is never seen; a slide opens without its figure.
+- Rejected: moving the typed fragments to match the current tweens - faster, but the next edit drifts them apart again; the presenter chose the beats [user].
+- Lesson: the first click walk found that after Prev the next Next replayed the entered slide from 0, because the runtime also seeks the slide being left (to its start going back) and the live layer took it as current; fixed by ignoring seeks to a slide's edges. `check` reported slides 15/16 and 28/29 as overlapping once lengths were measured to the millisecond; lengths are now rounded up to eighths of a second. The runtime floors every seek to its 30 fps grid, so the 0.05 s hold pad must stay above one frame.
+
+### VPC-D21: Slide 18 Nitro scene keeps its reach into the footer band
+
+- Decision: the isometric server on slide 18 keeps reaching y 1010, 27 px into the footer band (top 983); the layout audit's foot finding on slide 18 is accepted. Decided by the presenter, 2026-12-10.
+- Why: the presenter likes the overflow [user].
+- Rejected: shrink or lift the scene to clear the footer - the agent's recommendation, the presenter kept the bleed [user].
+- Closes VPC-Q5.
+
 ## Open questions
 
 ### VPC-Q1: AWS Console walkthrough mocked with Cloudscape inside the deck
 
 - Question: the presenter raised a walkthrough part that mimics the AWS Console with the Cloudscape UI library inside the slides, if time allows. Does the talk get it, and where?
 - Recommendation [agent]: slide 11 of the accepted outline holds the walkthrough as optional; decide it at the storyboard; if kept, one or two slides showing the console screens for creating a peering connection and a Transit Gateway attachment, as static mock screens animated with GSAP, placed after the mechanism slides. The deck must stay a HyperFrames composition, so the mock is HTML and CSS styled after Cloudscape, not a running React app.
-
-### VPC-Q5: Nitro scene on slide 18 reaching into the footer band
-
-- Question: at its last hold the isometric server on slide 18 reaches y 1010, 27 px into the footer band (top 983), the only footer finding of the layout audit on the rebuilt deck. Is the bleed kept as a deliberate edge-to-edge scene, or is the scene shrunk to clear the footer?
-- Recommendation [agent]: shrink or lift the scene so it clears the footer; the logo and the page number sit in that band and the rest of the deck now keeps it clear (VPC-D17).

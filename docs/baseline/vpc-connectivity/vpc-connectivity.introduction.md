@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "introduction"
 status: "active"
 updated: "2026-12-10"
-code_ref: "574f105"
+code_ref: "99e88ac"
 ---
 
 # vpc-connectivity - Introduction
@@ -23,7 +23,7 @@ The presenter's section at FCAJ x FPT University Cloud Mastery, event day "Cloud
 | Claim | Status |
 |---|---|
 | Repository created with `git init`, branch `main`, no remote | implemented 2026-12-09 |
-| Layout is the one-talk flat form of `slide-motions`: `content/outline.md`, `slide/index.html`, `slide/assets/fcaj/`; no cover thumbnail, no homepage | implemented 2026-12-09: `slide/src/` fragments assembled into `slide/index.html` by `scripts/assemble.mjs` |
+| Layout is the one-talk flat form of `slide-motions`: `content/outline.md`, `slide/index.html`, `slide/assets/fcaj/`; no cover thumbnail, no homepage | implemented 2026-12-09: `slide/src/` fragments assembled into `slide/index.html` by `scripts/assemble.mjs`; since 2026-12-10 each slide's holds and length are measured from its beats by `scripts/derive-holds.mjs` (VPC-D20) |
 | `content/outline.md` holds the header, the intake answers, the facts, misconceptions and scenarios of the discover phase, and the verified figures with source links | implemented 2026-12-09 |
 | Prices on the slides are valid for Asia Pacific (Singapore), printed next to each price (VPC-D3) | implemented 2026-12-09: `content/research/pricing-singapore.md`, Price List API, effective 2026-12-01 |
 | Story angle and section title "VPC Peering & Transit Gateway: Connecting the Sky" (VPC-D12) | decided 2026-12-09 |

@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-10"
-code_ref: "574f105"
+code_ref: "99e88ac"
 ---
 
 # vpc-connectivity - Roadmap
@@ -18,13 +18,15 @@ code_ref: "574f105"
 | VPC-P3 | Visual and motion outline, storyboard | VPC-P2 | complete |
 | VPC-P4 | Build with the FCAJ theme | VPC-P3 | in progress |
 | VPC-P6 | Presenter feedback round 2 | VPC-P4 | in progress |
-| VPC-P5 | Live check | VPC-P6 | planned |
+| VPC-P7 | Click timing rework | VPC-P6 | complete |
+| VPC-P5 | Live check | VPC-P7 | planned |
 
 ## Next action
 
-- Show the presenter the rebuilt deck (`npm run present`, http://localhost:3104) and collect round 3 feedback; every slide of round 2 is built and committed.
-- Items the presenter must rule on: the shortened titles (outline round 3 in `content/outline.md`); the slide 18 footer bleed (VPC-Q5); the slide 27 claim (round 2); the cover name and event line; keeping slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon.
-- After feedback: the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md`; then the live check (VPC-P5).
+- Show the presenter the deck rebuilt in beats (`npm run present`, http://localhost:3104) and collect feedback on the click timing (VPC-P7).
+- Items the presenter must still rule on: the slide 27 claim (outline round 2); the cover name and event line; keeping slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon. Ruled 2026-12-10: the shortened titles accepted (outline round 3), the slide 18 bleed kept (VPC-D21).
+- Ambient loops dropped by the beat split (slides 4, 5, 9, 11, 21, 25 now play their packets, cursor or trains once): ask the presenter whether any should come back as a live loop.
+- After feedback: the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md`; then the live check (VPC-P5). After every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
 ## VPC-P1: Phase 1 - Discover and pick the angle
@@ -67,6 +69,15 @@ code_ref: "574f105"
 - Full deck after the last commit, 2026-12-10: 29 slides, 254.4 s; `check --json` ok, deck-exempt warnings only; layout audit with no title or head-gap finding and one footer finding (VPC-Q5); live probe with steps moving at 0.12 s and the hub ping rings running.
 - Not verified: the whole deck clicked through live after the rebuild; going backwards; the ping rings on slides 22-24 live.
 - Acceptance: the presenter reviews the rebuilt deck.
+
+## VPC-P7: Phase 7 - Click timing rework
+
+- Deliver: holds measured from beats (VPC-D20); every slide split into one beat per click; the timing audit and the click walk.
+- Runs as: VPC-D14 - the orchestrator changed `scripts/assemble.mjs` and wrote `scripts/derive-holds.mjs`, `scripts/timing-audit.mjs` and `scripts/click-walk.mjs`; four Sonnet agents split slides 02-07, 08-13, 14-21 and 22-28 into beats, each in its own preview under `slide/.work/`.
+- Status: complete 2026-12-10; waiting for the presenter's review.
+- Evidence, full deck 2026-12-10: 29 slides, 132.75 s, 84 holds; `derive-holds.mjs` stable on the second pass; `timing-audit.mjs` no finding; `check --json` ok with the deck-exempt warnings only; layout audit with the slide 11 align-x offset and the accepted slide 18 foot finding (VPC-D21) as its only findings worth review; `click-walk.mjs` 85 next and 29 prev presses resting, 0 failures, slowest press 2.34 s (slide 15 entry), the same with `--audience`.
+- Not verified: the speaker script against the new holds; the slide 18 pulse loop on screen; a phone; the network off.
+- Acceptance: the presenter clicks through the deck without a blank arrival, a frozen motion or a skipped motion.
 
 ## VPC-P5: Phase 5 - Live check
 

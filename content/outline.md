@@ -204,7 +204,7 @@ Shared figures keep their colour, size and place between neighbouring slides: VP
 - Diagrams follow the AWS architecture style: group boxes with the official group icon in the top-left corner, service and resource icons from `slide/assets/aws-icons/` used unaltered, labels at least 40 px; Availability Zones are dashed boxes because AWS ships no AZ icon.
 - Colours: VPC border `#7aa116`, Transit Gateway `#8c4fff`, packets AWS orange `#ff9900`, blocked red `#ff5c5c`, allowed green `#3ddc84`; text white on the FCAJ backgrounds.
 - Motion: draw, then zoom: a diagram enters part by part as the presenter names each part, then the camera scales into the part that carries the claim. A packet moves along the path in the flow direction. A figure reused on the next slide keeps its place and colour.
-- Every tween uses `fromTo` in the slide's registered timeline, so a seek lands on the same frame; fragment F<k> is the time beat k reaches rest.
+- Every tween uses `fromTo` in the slide's registered timeline, so a seek lands on the same frame; fragment F<k> is the time beat k reaches rest. A slide script opens each click with `beat(k)`, and `scripts/derive-holds.mjs` measures F<k> from where that beat's last tween ends; no fragment time is typed (VPC-D20).
 - Recaps use the shared rounded tiles (`.sm-tiles`, `.sm-tile`): one drawing and one short line per tile.
 - Text the audience reads is at least 40 px; kicker, copyright and page number are brand chrome.
 
@@ -213,7 +213,7 @@ Shared figures keep their colour, size and place between neighbouring slides: VP
 | Round | Change | Accepted |
 |---|---|---|
 | 1 | First full outline, 29 slides | Yes, 2026-12-09 |
-| 3 | Titles shortened to one line or two even lines after the presenter asked that no title leave a word alone on its last line; each keeps its claim (slides 3, 4, 5, 8, 9, 13, 14, 15, 16, 22, 23, 24, 25) and the five recaps get a claim instead of "Part N in three tiles" (slides 6, 12, 17, 20, 26) | Pending, shown to the presenter with the rebuilt deck |
+| 3 | Titles shortened to one line or two even lines after the presenter asked that no title leave a word alone on its last line; each keeps its claim (slides 3, 4, 5, 8, 9, 13, 14, 15, 16, 22, 23, 24, 25) and the five recaps get a claim instead of "Part N in three tiles" (slides 6, 12, 17, 20, 26) | Yes, 2026-12-10 |
 | 2 | Slide 27 claim changed: Singapore prices show peering cheaper than Transit Gateway at 3 and at 10 VPCs (1,000 GB a month), so "the hub pays for itself" was false on the bill | Pending, shown to the presenter with the built deck |
 
 ## Verified figures

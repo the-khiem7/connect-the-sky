@@ -1,4 +1,6 @@
-#s22 .s22-count { position:absolute; left:1300px; top:150px; width:428px; }
-#s22 .s22-num { font-size:150px; font-weight:700; line-height:1; color:#fff; }
-#s22 .s22-cap { font-size:40px; color:#cbd5f5; line-height:1.2; margin-top:8px; }
-#s22 #s22-chip { position:absolute; left:1260px; top:440px; width:440px; padding:20px 28px; border:3px solid #8c4fff; border-radius:24px; background:rgba(140,79,255,0.18); font-size:40px; font-weight:700; }
+#s22 #s22-svg text { font-family: "Arimo", Arial, sans-serif; }
+#s22 .s22-t { position: absolute; left: 1230px; top: 20px; margin: 0; font-size: 88px; line-height: 1; font-weight: 700; color: #fff; }
+#s22 .s22-num { position: absolute; left: 1230px; top: 140px; margin: 0; width: 480px; font-size: 240px; line-height: 1; font-weight: 700; color: #ff9900; }
+#s22 .s22-b { color: #b999ff; }
+#s22 .s22-unit { position: absolute; left: 1230px; top: 400px; margin: 0; width: 480px; font-size: 56px; line-height: 1.1; color: #cbd5f5; }
+#s22 #s22-chip { position: absolute; left: 1230px; top: 540px; width: 480px; box-sizing: border-box; padding: 20px 28px; border: 3px solid #8c4fff; border-radius: 24px; background: rgba(140,79,255,0.18); font-size: 40px; line-height: 1.25; font-weight: 700; color: #fff; }

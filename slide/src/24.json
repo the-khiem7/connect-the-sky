@@ -1,11 +1,11 @@
 {
   "label": "TGW route tables",
   "layout": "content",
-  "title": "Separate Transit Gateway route tables keep dev and prod apart on one hub",
+  "title": "Route tables keep dev and prod apart on one hub",
   "background": {
     "css": "slate"
   },
-  "duration": 9.5,
+  "duration": 9,
   "fragments": [
     1.5,
     3.5,
@@ -13,5 +13,6 @@
     7.5
   ],
   "notes": "Association says which table a VPC uses; propagation says which routes a table learns. Dev and prod cannot reach each other but both reach shared services.",
-  "kicker": "Transit Gateway"
+  "kicker": "Transit Gateway",
+  "titleLines": 1
 }

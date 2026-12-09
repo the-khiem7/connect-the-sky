@@ -1,16 +1,17 @@
 {
   "label": "Mesh to hub",
   "layout": "content",
-  "title": "Transit Gateway turns the mesh into a hub: one attachment per VPC",
+  "title": "Transit Gateway: one hub, one attachment per VPC",
   "background": {
     "css": "slate"
   },
-  "duration": 7.5,
+  "duration": 6.5,
   "fragments": [
     1.5,
     3.5,
     5.5
   ],
   "notes": "10 VPCs need 45 peering links but only 10 attachments to a Transit Gateway. Up to 5,000 attachments per Region.",
-  "kicker": "Transit Gateway"
+  "kicker": "Transit Gateway",
+  "titleLines": 1
 }

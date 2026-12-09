@@ -1,16 +1,17 @@
 {
   "label": "Mesh",
   "layout": "content",
-  "title": "Every new VPC in a full mesh needs a peering to every other VPC",
+  "title": "Each new VPC needs a peering to every other VPC",
   "background": {
     "css": "sweep"
   },
-  "duration": 9.5,
+  "duration": 7.5,
   "fragments": [
     1.5,
     3.5,
     5.5
   ],
-  "notes": "Without transit, every VPC needs a peering to every other VPC: 4 VPCs need 6, 10 need 45, 20 need 190. The count grows as n(n-1)/2.",
-  "kicker": "Limits"
+  "notes": "Without transit, every VPC needs a peering to every other VPC: 4 VPCs need 6, 10 need 45, 20 need 190. The count grows as n(n-1)/2, and every route table is edited by hand.",
+  "kicker": "Limits",
+  "titleLines": 1
 }

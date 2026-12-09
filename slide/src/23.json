@@ -1,16 +1,17 @@
 {
   "label": "Transitive",
   "layout": "content",
-  "title": "Through the hub, A reaches C: Transit Gateway routes transitively",
+  "title": "Transit Gateway routes A to C through the hub",
   "background": {
     "css": "slate"
   },
-  "duration": 7.5,
+  "duration": 7,
   "fragments": [
     1.5,
     3.5,
     5.5
   ],
   "notes": "Transit Gateway routes transitively: A reaches C through the hub. All routes live in the hub route table.",
-  "kicker": "Transit Gateway"
+  "kicker": "Transit Gateway",
+  "titleLines": 1
 }

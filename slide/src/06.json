@@ -9,6 +9,6 @@
   "fragments": [
     1.5
   ],
-  "notes": "",
+  "notes": "Three things to keep: a VPC is your private network, the route table is the signpost, and isolation is the default.",
   "kicker": "Recap - basics"
 }

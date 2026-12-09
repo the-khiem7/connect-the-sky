@@ -1,1 +1,17 @@
-<div class="sb-box" id="s03-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - AWS diagram built up: AWS Cloud, Region, VPC 10.0.0.0/16, two AZ boxes, one subnet each, an EC2 instance labelled "your app"; camera zooms into the VPC label to reveal "private network"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>AWS Cloud and Region</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>VPC box draws its border, CIDR appears</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>subnets in two AZs</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">4</span>the instance enters, labelled "your app"</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">5</span>zoom to the CIDR: "the VPC's address range"</p></div>
+<div id="s03-clip">
+<div id="s03-fig" class="fig">
+  <div id="s03-cloud" class="sm-group dim" style="left:0;top:0;width:1000px;height:620px;border-color:#cbd5f5"><div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-aws-cloud.svg');"></span>AWS Cloud</div></div>
+  <div id="s03-region" class="sm-group dim" style="left:16px;top:60px;width:968px;height:544px;border-style:dashed;border-color:#00a4a6"><div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-region.svg');"></span>Region</div></div>
+  <div id="s03-vpc" class="sm-group" style="left:36px;top:120px;width:928px;height:464px;border:0">
+    <svg id="s03-vpcline" class="dim" width="928" height="464" viewBox="0 0 928 464" style="position:absolute;left:0;top:0"><rect id="s03-vpcrect" x="1.5" y="1.5" width="925" height="461" rx="4" fill="rgba(122,161,22,0.07)" stroke="#7aa116" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg>
+    <div id="s03-vpclabel" class="sm-group-label" style="left:3px;top:3px"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-vpc.svg');"></span>VPC</div>
+  </div>
+  <div id="s03-cidr" class="cidr" style="left:204px;top:123px">10.0.0.0/16</div>
+  <div id="s03-azA" class="sm-group az dim" style="left:60px;top:184px;width:410px;height:380px"><div class="az-label">AZ A</div></div>
+  <div id="s03-azB" class="sm-group az dim" style="left:530px;top:184px;width:410px;height:380px"><div class="az-label">AZ B</div></div>
+  <div id="s03-subA" class="sm-group sub-pub dim" style="left:76px;top:244px;width:378px;height:300px"><div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-public-subnet.svg');"></span>Public subnet</div></div>
+  <div id="s03-subB" class="sm-group sub-priv dim" style="left:546px;top:244px;width:378px;height:300px"><div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-private-subnet.svg');"></span>Private subnet</div></div>
+  <div id="s03-app" class="sm-icon dim" style="left:165px;top:330px;width:200px"><span id="s03-appicon" class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');"></span><span id="s03-appcap">your app</span></div>
+</div>
+  <div id="s03-zoomcap"><div class="big">the VPC's address range</div><div class="sub">a private network with its own IP space</div></div>
+</div>

@@ -1,1 +1,15 @@
-<div class="sb-box" id="s05-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Two VPCs side by side (A 10.0.0.0/16, B 10.1.0.0/16), a packet leaves A towards B and stops at A's border with a red block</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>both VPCs</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>packet travels and bounces at the border</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>"no route between them" with both route tables showing only local</p></div>
+<div id="s05-chip" class="chip">Same AWS account</div>
+<svg id="s05-guide" width="1728" height="700" viewBox="0 0 1728 700" style="position:absolute;left:0;top:0;pointer-events:none"><defs><marker id="s05-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#cbd5f5"/></marker></defs><path d="M604 261 H1122" fill="none" stroke="#cbd5f5" stroke-width="3" stroke-dasharray="12 12" opacity="0.55" marker-end="url(#s05-arrow)"/></svg>
+<div id="s05-vpcA" class="sm-group" style="left:40px;top:140px;width:560px;height:420px">
+  <div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-vpc.svg');"></span>VPC A<span class="cidr">10.0.0.0/16</span></div>
+  <div id="s05-appA" class="sm-icon" style="left:250px;top:70px;width:160px"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');"></span><span>app</span></div>
+  <div id="s05-rtA" class="sm-rt"><div class="rt-head"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');"></span>Route table</div><div class="rt-row"><span>10.0.0.0/16</span><span>local</span></div></div>
+</div>
+<div id="s05-vpcB" class="sm-group" style="left:1128px;top:140px;width:560px;height:420px">
+  <div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-vpc.svg');"></span>VPC B<span class="cidr">10.1.0.0/16</span></div>
+  <div id="s05-appB" class="sm-icon" style="left:144px;top:70px;width:160px"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');"></span><span>app</span></div>
+  <div id="s05-rtB" class="sm-rt"><div class="rt-head"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');"></span>Route table</div><div class="rt-row"><span>10.1.0.0/16</span><span>local</span></div></div>
+</div>
+<div id="s05-dot" class="sm-packet" style="left:422px;top:243px"></div>
+<svg id="s05-block" class="block" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ff5c5c" stroke="#141b4d" stroke-width="4"/><path d="M20 20 L44 44 M44 20 L20 44" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+<div id="s05-nort" class="nort">No route between them</div>

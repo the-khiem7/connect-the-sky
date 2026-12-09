@@ -1,1 +1,30 @@
-<div class="sb-box" id="s04-sb" style="flex-direction:column;align-items:flex-start;justify-content:flex-start"><p style="margin:0 0 20px;font-size:30px;color:#cbd5f5">STORYBOARD - Same diagram as slide 3, moved left; a route table card slides in on the right; zoom into its rows</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">1</span>diagram from slide 3</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">2</span>route table card with 10.0.0.0/16 -&gt; local</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">3</span>row 0.0.0.0/0 -&gt; igw highlighted, internet gateway icon enters and a packet goes out</p><p style="margin:10px 0;font-size:34px;text-align:left"><span class="sb-marker">4</span>"one route table per subnet" note</p></div>
+<div id="s04-fig" class="fig">
+  <div id="s04-cloud" class="sm-group" style="left:0;top:0;width:1000px;height:620px;border-color:#cbd5f5"><div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-aws-cloud.svg');"></span>AWS Cloud</div></div>
+  <div id="s04-region" class="sm-group" style="left:16px;top:60px;width:968px;height:544px;border-style:dashed;border-color:#00a4a6"><div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-region.svg');"></span>Region</div></div>
+  <div id="s04-vpc" class="sm-group" style="left:36px;top:120px;width:928px;height:464px;border:0">
+    <svg id="s04-vpcline" width="928" height="464" viewBox="0 0 928 464" style="position:absolute;left:0;top:0"><rect id="s04-vpcrect" x="1.5" y="1.5" width="925" height="461" rx="4" fill="rgba(122,161,22,0.07)" stroke="#7aa116" stroke-width="3"/></svg>
+    <div id="s04-vpclabel" class="sm-group-label" style="left:3px;top:3px"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-vpc.svg');"></span>VPC</div>
+  </div>
+  <div id="s04-cidr" class="cidr" style="left:204px;top:123px">10.0.0.0/16</div>
+  <div id="s04-azA" class="sm-group az" style="left:60px;top:184px;width:410px;height:380px"><div class="az-label">AZ A</div></div>
+  <div id="s04-azB" class="sm-group az" style="left:530px;top:184px;width:410px;height:380px"><div class="az-label">AZ B</div></div>
+  <div id="s04-subA" class="sm-group sub-pub" style="left:76px;top:244px;width:378px;height:300px"><div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-public-subnet.svg');"></span>Public subnet</div></div>
+  <div id="s04-subB" class="sm-group sub-priv" style="left:546px;top:244px;width:378px;height:300px"><div class="sm-group-label"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-private-subnet.svg');"></span>Private subnet</div></div>
+  <div id="s04-app" class="sm-icon" style="left:165px;top:330px;width:200px"><span id="s04-appicon" class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');"></span><span id="s04-appcap">your app</span></div>
+  <svg id="s04-path" width="1000" height="620" viewBox="0 0 1000 620" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none"><path d="M318 378 H500 V150 H640 V-14" fill="none" stroke="#ff9900" stroke-width="3" stroke-dasharray="10 10" opacity="0.5"/></svg>
+  <span id="s04-badgeA" class="ico badge" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');left:396px;top:488px"></span>
+  <span id="s04-badgeB" class="ico badge" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');left:866px;top:488px"></span>
+  <div id="s04-igw" class="sm-icon" style="left:592px;top:72px;width:96px"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-internet-gateway.svg');"></span></div>
+  <div id="s04-igwcap" class="igw-cap" style="left:700px;top:128px">igw</div>
+  <div id="s04-net" class="net" style="left:540px;top:-70px;width:200px">Internet</div>
+  <div id="s04-dot" class="sm-packet" style="left:300px;top:360px"></div>
+</div>
+<div id="s04-rt" class="sm-rt" style="left:1048px;top:150px;width:680px">
+  <div class="rt-head"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');"></span>Route table</div>
+  <table><thead><tr><th>Destination</th><th>Target</th></tr></thead><tbody>
+    <tr id="s04-row1"><td>10.0.0.0/16</td><td>local</td></tr>
+    <tr id="s04-row2"><td>0.0.0.0/0</td><td>igw</td></tr>
+  </tbody></table>
+  <p id="s04-igwnote" class="rt-note">igw = internet gateway</p>
+</div>
+<div id="s04-note" class="pill"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');"></span>One route table per subnet</div>

@@ -12,6 +12,6 @@
     5.5,
     7.5
   ],
-  "notes": "",
+  "notes": "The route table is the signpost: local keeps traffic inside the VPC, 0.0.0.0/0 to the internet gateway sends everything else out. Every subnet is tied to one route table.",
   "kicker": "Basics"
 }

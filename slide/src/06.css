@@ -1,0 +1,4 @@
+#s06 .ico { display: block; flex: none; width: 48px; height: 48px; background-size: contain; background-repeat: no-repeat; background-position: center; }
+#s06 .sm-icon .ico { width: 96px; height: 96px; }
+#s06 .sm-tile { background: linear-gradient(160deg, rgba(20, 27, 77, 0.78), rgba(20, 27, 77, 0.55)); }
+#s06 .sm-tile > div:last-child { min-height: 170px; }

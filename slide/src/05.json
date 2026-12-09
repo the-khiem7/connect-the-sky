@@ -11,6 +11,6 @@
     3.5,
     5.5
   ],
-  "notes": "",
+  "notes": "Out of the box a VPC is an island: the packet from A has no route to B, so it never leaves A. Both route tables know only their own range. Something must connect them.",
   "kicker": "Basics"
 }

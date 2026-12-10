@@ -1,0 +1,7 @@
+#s12 #s12-svg text {
+  font-family: "Arimo", Arial, sans-serif;
+}
+#s12 #s12-svg {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 60px), transparent);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 60px), transparent);
+}

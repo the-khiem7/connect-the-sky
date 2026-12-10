@@ -1,12 +1,12 @@
 {
   "label": "Nitro card",
   "layout": "content",
-  "title": "VPC networking does not run on your server's CPU: it runs on a dedicated Nitro card",
+  "title": "VPC networking runs on a Nitro card, not your CPU",
   "background": {
     "css": "violet",
     "overlay": "cubes.svg"
   },
-  "titleLines": 2,
+  "titleLines": 1,
   "notes": "Four steps: the server, its parts, the zoom into the Nitro Card for VPC (the VPC data plane runs on the card, not on the host CPU), then ENA as the interface the instance sees.",
   "kicker": "Under the hood"
 }

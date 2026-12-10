@@ -1,7 +1,5 @@
 const q = (id) => S + " #s13-" + id;
-// Beat 1: the server enters part by part (rest at 1.5)
-tl.fromTo(q("chassis"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.3);
-tl.fromTo(q("front"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.4);
+// Beat 1: the server arrives from slide 12 with its tray and front already in place; the board and the cards drop in (rest at 1.5)
 tl.fromTo(q("board"), { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.7);
 tl.fromTo(q("cards-other"), { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.95);
 tl.fromTo(q("card-vpc"), { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.0);

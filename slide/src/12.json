@@ -3,8 +3,10 @@
   "layout": "content",
   "kicker": "Under the hood",
   "title": "The bridge is not a cable: it lives in AWS hardware",
+  "titleLines": 1,
   "background": {
     "css": "violet",
     "overlay": "cubes.svg"
-  }
+  },
+  "notes": "One camera from the AWS data center down to a single server: campus, hall of rack rows, one row, one rack, and one server sliding out of its rack. The peering is not a cable between VPCs: it is software on this hardware."
 }

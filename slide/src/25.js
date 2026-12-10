@@ -1,18 +1,20 @@
-var claim = S + "-claim", sub = S + "-sub";
-tl.fromTo(claim, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.3);
-tl.fromTo(S + " #s25-city", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.4);
-tl.fromTo(S + " .s25-br", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, stagger: 0.06, ease: "power1.inOut" }, 0.5);
+var q = function (id) { return S + "-" + id; };
+tl.set([q("ram"), q("share"), q("acc"), q("attach"), S + " .s25-tk"], { opacity: 0 }, 0);
+// Beat 1: the claim, the Network account with its hub, and the four team accounts that will use it
+tl.fromTo(q("claim"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.2);
+tl.fromTo(q("net"), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.4);
+tl.fromTo(q("tgw"), { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(1.6)" }, 0.8);
+tl.fromTo(q("tgwl"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.0);
+["t1", "t2", "t3", "t4"].forEach(function (k, i) { tl.fromTo(q(k), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.0 + i * 0.1); });
 beat(2);
-// F2: bridges give way to the station and straight lines
-tl.fromTo(S + " #s25-bridges", { opacity: 1 }, { opacity: 0, duration: 0.4 }, 1.7);
-tl.fromTo(S + " #s25-station", { scale: 0, opacity: 0, svgOrigin: "0 0" }, { scale: 1, opacity: 1, svgOrigin: "0 0", duration: 0.5, ease: "back.out(1.6)" }, 1.9);
-tl.fromTo(S + " .s25-sp", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, stagger: 0.06, ease: "power1.inOut" }, 2.2);
+// Beat 2: the RAM share card, shared with the organization
+tl.fromTo(q("ram"), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 1.8);
+tl.fromTo(q("share"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.0);
 beat(3);
-// F3: claim line
-tl.fromTo(sub, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 3.8);
-// trains run station to building, one pass
-var tx = [1390, 1676, 1676, 1390, 1104, 1104], ty = [290, 415, 665, 790, 665, 415];
-document.querySelectorAll(S + " .s25-tr").forEach(function (el, i) {
-  tl.fromTo(el, { opacity: 0, x: 1390, y: 540 }, { opacity: 1, duration: 0.2 }, 3.9 + i * 0.08);
-  tl.fromTo(el, { x: 1390, y: 540 }, { x: tx[i], y: ty[i], duration: 1.4, ease: "power1.inOut", immediateRender: false }, 3.9 + i * 0.08);
-});
+// Beat 3: each team attaches its VPC with one line
+tl.fromTo(q("attach"), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3.8);
+tl.fromTo(S + " .s25-ln", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, stagger: 0.15, ease: "power1.inOut" }, 3.8);
+beat(4);
+// Beat 4: the Network team accepts
+tl.fromTo(q("acc"), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 5.8);
+tl.fromTo(S + " .s25-tk", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.1 }, 6.0);

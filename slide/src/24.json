@@ -7,5 +7,5 @@
   "background": {
     "css": "slate"
   },
-  "notes": "Recap: peering is not transitive, there is no shared way out, and a mesh grows as n(n-1)/2."
+  "notes": "Recap: peering is not transitive (the app cannot reach Fraud through Payments), there is no shared way out (no NAT, internet gateway, VPN or Direct Connect to borrow), and a mesh grows as n(n-1)/2."
 }

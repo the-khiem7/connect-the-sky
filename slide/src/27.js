@@ -3,6 +3,7 @@ const q = (id) => S + "-" + id;
 const rise = (id, at, dy = 40, dur = 0.6) => tl.fromTo(q(id), { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
 const fade = (id, at, dur = 0.5) => tl.fromTo(q(id), { opacity: 0 }, { opacity: 1, duration: dur, ease: "power1.out" }, at);
 tl.set(q("pk"), { x: 0, y: 0, opacity: 0 }, 0);
+tl.set(q("ambg"), { opacity: 0 }, 0);
 // Beat 1 (F1 1.5): the three VPCs, the Transit Gateway station, one spoke each
 rise("plat", 0.2, 40, 0.5);
 rise("vA", 0.4, 50); rise("vC", 0.55, 50); rise("vB", 0.7, 50);
@@ -14,8 +15,9 @@ tl.fromTo(q("pk"), { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender:
 tl.fromTo(q("pk"), { x: 0, y: 0 }, { x: 440, y: -23, duration: 0.8, ease: "power1.inOut", immediateRender: false }, 1.8);
 tl.fromTo(q("pk"), { x: 440, y: -23 }, { x: 880, y: 0, duration: 0.8, ease: "power1.inOut", immediateRender: false }, 2.6);
 rise("trans", 2.5, 16, 0.5);
+fade("ambg", 3.5, 0.3);
 beat(3); // F3: the camera drops to the hub, the route table card slides in
 tl.fromTo(q("cam"), { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: -693.2, y: -112.6, scale: 1.3, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut", immediateRender: false }, 3.7);
-["vA", "vC", "vB", "spA", "spC", "spB", "plat"].forEach((k) => tl.fromTo(q(k), { opacity: 1 }, { opacity: 0.05, duration: 0.8, immediateRender: false }, 3.7));
+["ambg", "vA", "vC", "vB", "spA", "spC", "spB", "plat"].forEach((k) => tl.fromTo(q(k), { opacity: 1 }, { opacity: 0.05, duration: 0.8, immediateRender: false }, 3.7));
 tl.fromTo([q("pk"), q("trans")], { opacity: 1 }, { opacity: 0, duration: 0.4, immediateRender: false }, 3.7);
 tl.fromTo(q("rt"), { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 4.3);

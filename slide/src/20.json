@@ -1,11 +1,11 @@
 {
   "label": "Not transitive",
   "layout": "content",
-  "title": "Peering is not transitive: A cannot reach C via B",
+  "title": "Peering is not transitive: the app cannot reach Fraud",
   "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "notes": "Peering is not transitive: A reaches B and B reaches C, but A cannot reach C through B; the packet stops on B. If A needs C, it needs its own peering.",
+  "notes": "Can the app reach Fraud? Mobile App is peered with Payments and Payments with Fraud, but the app packet stops at Payments: peering is not transitive. App to Fraud needs its own peering.",
   "kicker": "Limits"
 }

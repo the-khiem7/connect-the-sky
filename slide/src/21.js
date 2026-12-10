@@ -2,33 +2,31 @@
 const rise = (id, at, dy = 40, dur = 0.7) => tl.fromTo(S + "-" + id, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ease: "power2.out" }, at);
 const fade = (id, at, dur = 0.5) => tl.fromTo(S + "-" + id, { opacity: 0 }, { opacity: 1, duration: dur, ease: "power1.out" }, at);
 const gone = (id, at, dur = 0.4) => tl.fromTo(S + "-" + id, { opacity: 1 }, { opacity: 0, duration: dur, immediateRender: false }, at);
-tl.set([S + "-pkA", S + "-pkAr", S + "-pkB", S + "-block", S + "-blk", S + "-ok"], { opacity: 0 }, 0);
-// Beat 1 (F1 1.5): VPC A bridged to VPC B; B has the NAT gateway and internet gateway on its edge to the Internet
-rise("b", 0.2, 40, 0.5); rise("a", 0.35, 40, 0.5);
-["lblA", "cidrA", "lblB", "cidrB"].forEach((k, i) => fade(k, 0.7 + i * 0.07, 0.4));
+tl.set([S + "-pk1", S + "-pk1r", S + "-pk2", S + "-pk2r", S + "-block1", S + "-block2", S + "-rule"], { opacity: 0 }, 0);
+// Beat 1 (F1 1.5): Mobile App peered to Payments; Payments has a NAT gateway, an internet gateway and a VPN to core banking
+rise("b", 0.2, 40, 0.5); rise("a", 0.35, 40, 0.5); rise("dc", 0.5, 40, 0.5);
+["lblA", "cidrA", "lblB", "cidrB", "lblD", "cidrD"].forEach((k, i) => fade(k, 0.7 + i * 0.05, 0.4));
 tl.fromTo(S + "-appA", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 0.8);
-tl.fromTo(S + "-appB", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 0.9);
-fade("appAlbl", 1.0, 0.4); fade("appBlbl", 1.05, 0.4);
+fade("appAlbl", 1.0, 0.4);
 rise("br-posts", 0.8, -30, 0.4); rise("br-deck", 0.95, -40, 0.4);
 tl.fromTo(S + "-pcx", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 1.1);
-tl.fromTo(S + "-nat", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.9);
-tl.fromTo(S + "-igw", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 1.0);
-fade("natlbl", 1.2, 0.3); fade("igwlbl", 1.3, 0.3); fade("route", 1.1, 0.4); fade("net", 1.2, 0.4);
+["nat", "igw", "vpn"].forEach((k, i) => tl.fromTo(S + "-" + k, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.9 + i * 0.1));
+["natlbl", "igwlbl", "vpnlbl"].forEach((k, i) => fade(k, 1.2 + i * 0.05, 0.3));
+fade("routeN", 1.1, 0.4); fade("routeD", 1.1, 0.4); fade("net", 1.2, 0.4);
 beat(2);
-// Beat 2 (F2 3.7): A's packet crosses the peering and is stopped before B's gateways
-tl.fromTo(S + "-pkA", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 1.8);
-tl.fromTo([S + "-pkA", S + "-pkAr"], { x: 0, y: 0 }, { x: 458, y: 0, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 1.9);
-tl.fromTo(S + "-pkAr", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 3.1);
-tl.fromTo(S + "-pkA", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 3.1);
-tl.fromTo(S + "-block", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 3.1);
-fade("blk", 3.2, 0.3);
+// Beat 2 (F2): the app's packet crosses the peering, aims for the NAT gateway and is stopped
+tl.fromTo(S + "-pk1", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 1.8);
+tl.fromTo([S + "-pk1", S + "-pk1r"], { x: 0, y: 0 }, { keyframes: [{ x: 321, y: 0, duration: 1, ease: "power1.inOut" }, { x: 417, y: -85, duration: 0.35, ease: "power1.inOut" }], immediateRender: false }, 1.9);
+tl.fromTo(S + "-pk1r", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 3.25);
+tl.fromTo(S + "-pk1", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 3.25);
+tl.fromTo(S + "-block1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 3.25);
 beat(3);
-// Beat 3 (F3 5.9): B's own packet goes out through its NAT gateway and internet gateway
-tl.fromTo(S + "-pkB", { opacity: 0, x: 0, y: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 3.9);
-tl.fromTo(S + "-pkB", { x: 0, y: 0 }, { keyframes: [{ x: 0, y: -134, duration: 0.35, ease: "none" }, { x: 262, y: -134, duration: 0.45, ease: "none" }, { x: 524, y: -134, duration: 0.5, ease: "none" }], immediateRender: false }, 4.0);
-tl.fromTo(S + "-ok", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 5.4);
+// Beat 3 (F3): a second packet aims for the VPN to core banking and is stopped too
+tl.fromTo(S + "-pk2", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 3.9);
+tl.fromTo([S + "-pk2", S + "-pk2r"], { x: 0, y: 0 }, { keyframes: [{ x: 321, y: 0, duration: 1, ease: "power1.inOut" }, { x: 443, y: 113, duration: 0.35, ease: "power1.inOut" }], immediateRender: false }, 4.0);
+tl.fromTo(S + "-pk2r", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 5.35);
+tl.fromTo(S + "-pk2", { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: false }, 5.35);
+tl.fromTo(S + "-block2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 5.35);
 beat(4);
-// Beat 4 (F4 8.0): the camera drops onto the gateways, the rule
-tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: -532.6, y: -55.1, scale: 1.2, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut" }, 6.2);
-["lblA", "cidrA", "lblB", "cidrB"].forEach((k) => gone(k, 6.2, 0.4));
-fade("rule", 7.0, 0.5);
+// Beat 4 (F4): the rule
+fade("rule", 6.4, 0.5);

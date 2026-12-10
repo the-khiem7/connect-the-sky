@@ -17,6 +17,8 @@ tl.fromTo(q("t4"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, eas
 tl.fromTo(q("c4"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
 tl.fromTo(q("unit"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
 ring(4, 0.2, 0.7, 0.12);
+// Team names land with their VPC icons, in their own class so the icon stagger stays four steps long.
+tl.fromTo(S + " .s22-nm4", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.24 }, 0.4);
 beat(2);
 // Beat 2 (F2 3.5): zoom out, 10 VPCs, 45 peerings
 tl.fromTo(cam, { x: 0, y: 0, scale: 1.7, svgOrigin: "0 0" }, { ...{ x: 0, y: 0, scale: 1.22, svgOrigin: "0 0" }, duration: 1.3, ease: "power2.inOut", immediateRender: false }, 1.8);

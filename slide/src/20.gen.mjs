@@ -28,11 +28,11 @@ const CAM = K.camTo([bx, by, TOP + 30], [864, 440], 1.9);
 const q = (x, y) => K.iso(x, y, DECK).join(",");
 const hw = 22 / Math.SQRT2;
 const ghost = `<polygon id="s20-ghost" points="${[q(175 - hw, 365 - hw), q(365 - hw, 175 - hw), q(365 + hw, 175 + hw), q(175 + hw, 365 + hw)].join(" ")}" fill="rgba(255,255,255,0.06)" stroke="${BRIDGE.edge}" stroke-width="3" stroke-dasharray="12 10" stroke-linejoin="round"/>`;
-const lab = (id, v, cidr, side) => {
+const lab = (id, v, name, cidr, side) => {
   const pt = side === "t" ? [v.x, v.y] : [v.x + v.w, v.y + v.d / 2 - v.d / 2 + 0];
   const common = side === "t" ? { x: v.x, y: v.y, z: TOP, anchor: "middle" } : { x: v.x + v.w, y: v.y, z: TOP, anchor: "start" };
   const dx = side === "t" ? 0 : 18, dy1 = side === "t" ? -70 : -4, dy2 = side === "t" ? -20 : 44;
-  return K.label({ id: `s20-lbl${id}`, ...common, text: `VPC ${id}`, icon: "group-vpc", dx, dy: dy1 }) +
+  return K.label({ id: `s20-lbl${id}`, ...common, text: name, icon: "group-account", dx, dy: dy1 }) +
     K.label({ id: `s20-cidr${id}`, ...common, text: cidr, mono: true, fill: "#ff9900", dx, dy: dy2 });
 };
 
@@ -43,7 +43,7 @@ const scn = `<g id="s20-cam">` + [
   K.slab({ id: "s20-a", ...A, edge: GREEN, top: "#16345a" }),
   K.slab({ id: "s20-c", ...C, edge: GREEN, top: "#16345a" }),
   K.slab({ id: "s20-b", ...B, edge: GREEN, top: "#16345a" }),
-  lab("A", A, "10.0.0.0/16", "t"), lab("C", C, "10.2.0.0/16", "t"), lab("B", B, "10.1.0.0/16", "r"),
+  lab("A", A, "Mobile App", "10.0.0.0/16", "t"), lab("C", C, "Fraud", "10.2.0.0/16", "t"), lab("B", B, "Payments", "10.1.0.0/16", "r"),
   ghost,
   brAB.posts, addAmb(brAB.deck, amb("s20-ambAB", s1)), brBC.posts, addAmb(brBC.deck, amb("s20-ambBC", s2)),
   K.billboard({ id: "s20-p1", x: (S + B.x) / 2, y: ay, z: DECK, icon: "res-vpc-peering", size: 96 }),
@@ -57,7 +57,7 @@ const scn = `<g id="s20-cam">` + [
   ok({ id: "s20-okC", x: e2[0], y: e2[1], z: PZ + 52 }),
   K.block({ id: "s20-block", x: e1[0], y: e1[1], z: PZ + 52, r: 32 }),
 ].join("\n") + `</g>`;
-const slot = `<p id="s20-q" class="slot">Can A reach C?</p><p id="s20-nt" class="slot red">Not transitive</p><p id="s20-own" class="slot">A-C needs<br>its own peering</p>\n`;
+const slot = `<p id="s20-q" class="slot">Can the app reach Fraud?</p><p id="s20-nt" class="slot red">Not transitive</p><p id="s20-own" class="slot">App-Fraud needs<br>its own peering</p>\n`;
 fs.writeFileSync(path.join(dir, "20.html"), K.svg("s20", W, H, K.defs("s20") + scn) + slot);
 
 const o = "immediateRender: false";

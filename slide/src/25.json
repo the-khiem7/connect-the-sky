@@ -1,11 +1,11 @@
 {
   "label": "Hub",
   "layout": "opener",
-  "title": "A city that outgrows its bridges builds a central station",
+  "title": "The network team builds one hub and shares it with every team",
   "background": {
     "css": "bloom"
   },
-  "notes": "A city with many bridges ends up with a tangle. A central station gives every building one straight line.",
+  "notes": "The Network team owns the Transit Gateway. It shares the hub with the SkyBank organization through AWS RAM, each team attaches its VPC with one line, and the Network team accepts each attachment.",
   "kicker": "Transit Gateway",
   "freeLayout": true
 }

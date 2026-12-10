@@ -5,3 +5,4 @@
 #s23 .s23-chips { position: absolute; left: 64px; top: 580px; width: 1600px; display: flex; gap: 40px; }
 #s23 .s23-chip { margin: 0; padding: 18px 44px; border-radius: 80px; border: 3px solid #7aa116; background: rgba(122, 161, 22, 0.18); font-size: 48px; color: #fff; }
 #s23 .s23-big { font-size: 64px; font-weight: 700; color: #ff9900; }
+#s23 .s23-dot { position: absolute; left: 1480px; top: 90px; width: 40px; height: 40px; border-radius: 50%; background: #ff9900; }

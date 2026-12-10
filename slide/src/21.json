@@ -1,11 +1,11 @@
 {
   "label": "No edge routing",
   "layout": "content",
-  "title": "A peer cannot borrow your NAT or internet gateway",
+  "title": "A peer cannot borrow your NAT, VPN or Direct Connect",
   "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "notes": "A peering carries traffic only between the two VPCs. B cannot borrow the way out of A (its NAT or internet gateway): no edge-to-edge routing, also not through a VPN or Direct Connect.",
+  "notes": "Mobile App is peered with Payments, but a peering carries traffic only between the two VPCs. The app packet is stopped at the NAT gateway, the internet gateway and the VPN to core banking: no edge-to-edge routing.",
   "kicker": "Limits"
 }

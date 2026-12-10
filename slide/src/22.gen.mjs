@@ -43,8 +43,13 @@ const build = ({ n, R, size, icon, plat, bw, sw, phase }) => {
     return `<g class="s22-l${n}">` + ribbon({ a, b, z: TOPZ, h: 6, width: bw, sw }) + amb + `</g>`;
   }).join("");
   const icons = order.map((i) => `<g class="s22-n${n}">` + K.billboard({ x: pts[i][0], y: pts[i][1], z: TOPZ, icon: "res-vpc", size: icon, lift: 6 }) + `</g>`).join("");
+  // Team names on the four-VPC ring only: a label is 24 world px so it reads 40 px at the camera scale 1.7.
+  const TEAMS = { 1: "Mobile App", 2: "Payments", 3: "Fraud", 0: "Data" };
+  // Per team: which slab vertex the label hangs from (clear of the bridges and of the slide edge), its anchor and shift.
+  const LB = { 1: { v: "b", anchor: "end", dx: -14, dy: 34 }, 2: { v: "r", anchor: "start", dx: 14, dy: 12 }, 3: { v: "b", anchor: "start", dx: 14, dy: 34 }, 0: { v: "b", anchor: "middle", dx: 0, dy: 42 } };
+  const names = n === 4 ? order.map((i) => { const l = LB[i], h = size / 2, [px, py] = pts[i], vx = px + h, vy = l.v === "r" ? py - h : py + h; return `<g class="s22-nm4">` + K.label({ x: vx, y: vy, z: TOPZ, text: TEAMS[i], size: 24, anchor: l.anchor, dx: l.dx, dy: l.dy }) + `</g>`; }).join("") : "";
   const base = `<g class="s22-p${n}">` + disc({ cx: 0, cy: 0, r: plat, z: 0, h: 14, edge: TEAL, top: "#0f2f55" }) + `</g>`;
-  return `<g id="s22-r${n}">${base}${slabs}${bridges}${icons}</g>`;
+  return `<g id="s22-r${n}">${base}${slabs}${bridges}${icons}${names}</g>`;
 };
 
 // GSAP rescales an unchanged x with the scale when svgOrigin is used, so the ring centre sits in a static wrapper and only the scale animates.
@@ -77,6 +82,8 @@ tl.fromTo(q("t4"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, eas
 tl.fromTo(q("c4"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
 tl.fromTo(q("unit"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
 ring(4, 0.2, 0.7, 0.12);
+// Team names land with their VPC icons, in their own class so the icon stagger stays four steps long.
+tl.fromTo(S + " .s22-nm4", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.24 }, 0.4);
 beat(2);
 // Beat 2 (F2 3.5): zoom out, 10 VPCs, 45 peerings
 tl.fromTo(cam, ${camSet(cams[0])}, { ...${camSet(cams[1])}, duration: 1.3, ease: "power2.inOut", immediateRender: false }, 1.8);

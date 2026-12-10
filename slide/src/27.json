@@ -1,11 +1,11 @@
 {
   "label": "Transitive",
   "layout": "content",
-  "title": "Transit Gateway routes A to C through the hub",
+  "title": "Transit Gateway routes the app to Fraud via the hub",
   "background": {
     "css": "slate"
   },
-  "notes": "Transit Gateway routes transitively: A reaches C through the hub. All routes live in the hub route table.",
+  "notes": "Mobile App, Payments and Fraud each attach to the hub. A packet from the app goes into the hub and out to Fraud: transitive routing, with all routes held in the hub route table.",
   "kicker": "Transit Gateway",
   "titleLines": 1
 }

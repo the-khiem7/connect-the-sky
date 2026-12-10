@@ -25,8 +25,8 @@ code_ref: "45e02e6"
 
 ## Next action
 
-- The presenter reviews outline round 4 in `content/outline.md` (VPC-P9, VPC-D24): the story table, the word outline of 37 slides and the visual outline; open with the presenter: VPC-Q8 (RAM share on the hub opener), VPC-Q7 (loop packets, now slides 6 and 7).
-- After acceptance: add the AWS icons the build guideline lists, rebuild the deck in the round 4 order with Sonnet workers per part (VPC-D14), renumbering `slide/src/NN.*`; after every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20); an ambient loop on every slide that can move (VPC-D23).
+- Outline round 4 accepted 2026-12-10 (VPC-P9, VPC-D24, VPC-D30). Open with the presenter: VPC-Q7 (loop packets, now slides 6 and 7).
+- Now: add the AWS icons the build guideline lists, rebuild the deck in the round 4 order with Sonnet workers per part (VPC-D14), renumbering `slide/src/NN.*`; after every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20); an ambient loop on every slide that can move (VPC-D23).
 - Then the presenter clicks through the rebuilt deck; the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` come after that feedback, on the measured holds; then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
@@ -84,7 +84,7 @@ code_ref: "45e02e6"
 
 - Deliver: outline round 4 in `content/outline.md` (VPC-D24 to VPC-D29): a bank whose teams each own an account; new slides 2, 5, 11, 12, 16, 29, 30, 31, 36; Nitro inside the peering part (VPC-D25); about 40 minutes, 37 slides (VPC-D26); egress and hybrid at the hub (VPC-D27); Q&A slide (VPC-D28); the facts for the new slides in `content/research/storyline-round4.md`; then the rebuilt deck.
 - Input: the presenter's requirement on story telling with screenshots of slides 3, 4, 5, 8 and 9, and the answers of 2026-12-10.
-- Status: outline round 4 written 2026-12-10; waiting for the presenter's acceptance; deck not rebuilt.
+- Status: outline round 4 accepted by the presenter 2026-12-10, with the RAM share as one beat (VPC-D30); deck rebuild in progress.
 - Acceptance: the presenter accepts round 4; the rebuilt deck passes every gate of VPC-D20 and the presenter clicks through it.
 
 ## VPC-P7: Phase 7 - Click timing rework

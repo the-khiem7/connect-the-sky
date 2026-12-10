@@ -39,11 +39,11 @@ code_ref: "45e02e6"
 | VPC-D24 | Storyline round 4: a bank whose teams each own an AWS account | decided | VPC-D7, VPC-D12, VPC-Q6 |
 | VPC-D25 | Nitro part moved into VPC Peering, opened by a zoom from the data center | decided | VPC-D8, VPC-D24 |
 | VPC-D26 | Talk raised to about 40 minutes, no slide cut | decided | VPC-D2, VPC-D24 |
-| VPC-D27 | Transit Gateway part adds centralized egress and the hybrid link | decided | VPC-D24, VPC-Q8 |
+| VPC-D27 | Transit Gateway part adds centralized egress and the hybrid link | decided | VPC-D24, VPC-D30 |
 | VPC-D28 | A Q&A slide with visuals before the closing slide | decided | VPC-D24 |
 | VPC-D29 | Security group references across a transit gateway: round 1 claim disproven | decided | VPC-D3 |
 | VPC-Q7 | Delay the slide 4 and 5 loop packets past the timeline packet | open | VPC-D23 |
-| VPC-Q8 | Keep the AWS RAM share on the hub opener slide | open | VPC-D27 |
+| VPC-D30 | AWS RAM share kept as one beat of the hub opener, no deep dive | decided | VPC-D27, VPC-Q8 |
 
 ## Closed decisions
 
@@ -234,14 +234,16 @@ code_ref: "45e02e6"
 - Disproven by: AWS Networking blog "Introducing security group referencing for AWS Transit Gateway" and the Transit Gateway VPC attachment guide, read through AWS Knowledge on 2026-12-10.
 - What breaks if ignored: a false limitation on a slide in front of students; a later edit copying the comparison tables restores it.
 
+### VPC-D30: The AWS RAM share stays as one beat of the hub opener, never a slide of its own
+
+- Decision: slide 25 shows the Network account sharing the transit gateway with the organization through AWS RAM as one beat; the talk does not explain RAM, Organizations or account setup further. Decided by the presenter, 2026-12-10.
+- Why: without the share, team accounts attach to a hub they cannot see [agent]; a deep dive on RAM moves the talk into the landing zone topic [user].
+- Rejected: show only the hub and the attachments - the presenter chose to keep the beat [user].
+- Closes VPC-Q8.
+
 ## Open questions
 
 ### VPC-Q7: Start the slide 4 and 5 loop packets only after the timeline packet's beat
 
 - Question: on slides 4 and 5 (slides 6 and 7 in outline round 4) the loop packet becomes visible as soon as its path shows, so it can run along the same path as the timeline's own packet during that beat; not checked by eye. Delay the loop until that beat ends?
 - Recommendation [agent]: decide after the presenter views the slides; if the two packets read as clutter, add the delay in `04.gen.mjs` and `05.gen.mjs`.
-
-### VPC-Q8: Keep the AWS RAM share on the hub opener slide
-
-- Question: AWS RAM sharing was not among the approved new Transit Gateway topics (VPC-D27), but the round 4 hub opener (slide 25) shows the Network account sharing the transit gateway through AWS RAM, because a VPC in another account cannot attach without that share. Keep the RAM card on slide 25, or show only the hub and the attachments?
-- Recommendation [agent]: keep it as one beat of the opener, no slide of its own; without it the story has team accounts attaching to a hub they cannot see.

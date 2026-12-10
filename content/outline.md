@@ -8,7 +8,7 @@
 | Presenters | 1 (the author) |
 | Slide count | 37 in round 4 |
 | Theme | FCAJ |
-| Accepted outline round | 3; round 4 proposed 2026-12-10, waiting for the presenter |
+| Accepted outline round | 4 |
 
 ## Discovery
 
@@ -262,7 +262,7 @@ Round 4. Shared figures keep their colour, size and place between neighbouring s
 | 1 | First full outline, 29 slides | Yes, 2026-12-09 |
 | 3 | Titles shortened to one line or two even lines after the presenter asked that no title leave a word alone on its last line; each keeps its claim (slides 3, 4, 5, 8, 9, 13, 14, 15, 16, 22, 23, 24, 25) and the five recaps get a claim instead of "Part N in three tiles" (slides 6, 12, 17, 20, 26) | Yes, 2026-12-10 |
 | 2 | Slide 27 claim changed: Singapore prices show peering cheaper than Transit Gateway at 3 and at 10 VPCs (1,000 GB a month), so "the hub pays for itself" was false on the bill | Yes, 2026-12-10 |
-| 4 | Story changed to SkyBank's team accounts (VPC-D24); everyday openers dropped; new slides 2, 5, 11, 12, 16, 29, 30, 31, 36; Nitro moved into the peering part after slide 11; the Nitro recap folded into recap 2; 40 minutes, 37 slides; the security group claim of round 3 slide 25 corrected | Proposed 2026-12-10 |
+| 4 | Story changed to SkyBank's team accounts (VPC-D24); everyday openers dropped; new slides 2, 5, 11, 12, 16, 29, 30, 31, 36; Nitro moved into the peering part after slide 11; the Nitro recap folded into recap 2; 40 minutes, 37 slides; the security group claim of round 3 slide 25 corrected | Yes, 2026-12-10; the AWS RAM share stays one beat of slide 25, no deep dive (VPC-D30) |
 
 ## Verified figures
 

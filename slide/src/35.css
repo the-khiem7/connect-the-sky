@@ -1,8 +1,9 @@
-#s35 .s35-line{position:absolute;left:0;width:1728px;height:180px;display:flex;align-items:center;box-sizing:border-box;padding:0 40px;border-radius:20px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)}
-#s35 .s35-h{height:80px;background:none;border:none;border-bottom:3px solid #ff9900;border-radius:0;top:10px;font-size:40px;color:#cbd5f5}
-#s35 #s35-r1{top:110px}
-#s35 #s35-r2{top:310px}
-#s35 #s35-r3{top:510px}
+#s35 .s35-line{position:absolute;left:0;width:1728px;height:150px;display:flex;align-items:center;box-sizing:border-box;padding:0 40px;border-radius:20px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)}
+#s35 .s35-h{height:70px;background:none;border:none;border-bottom:3px solid #ff9900;border-radius:0;top:0;font-size:40px;color:#cbd5f5}
+#s35 #s35-r1{top:84px}
+#s35 #s35-r2{top:250px}
+#s35 #s35-r3{top:416px}
+#s35 #s35-r4{top:582px}
 #s35 .s35-q{flex:0 0 900px;padding-right:30px;box-sizing:border-box;font-size:44px;color:#fff;font-weight:700;line-height:1.15}
 #s35 .s35-h .s35-q{font-weight:400;color:#cbd5f5;font-size:40px}
 #s35 .s35-a{display:flex;align-items:center;gap:24px;font-size:44px;font-weight:700;line-height:1.15;color:#fff}

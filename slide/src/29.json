@@ -2,8 +2,10 @@
   "label": "Egress",
   "layout": "content",
   "kicker": "Transit Gateway",
-  "title": "One egress VPC gives every team the way out peering could not share",
+  "title": "One egress VPC gives every team a way out",
+  "titleLines": 1,
   "background": {
     "css": "slate"
-  }
+  },
+  "notes": "Five team VPCs each pay for their own NAT gateway. Centralized: every team sends 0.0.0.0/0 to the hub, and one egress VPC in the Network account holds two NAT gateways (one per AZ), Network Firewall and the internet gateway. Trade-off, not a rule: fewer NAT gateways at 0.059 USD per hour in Singapore, against 0.02 USD per GB through the hub; a VPC with huge traffic can still win with its own NAT."
 }

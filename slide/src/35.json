@@ -1,11 +1,11 @@
 {
   "label": "Decide",
   "layout": "content",
-  "title": "Count your VPCs, check whether traffic must pass through, then pick",
+  "title": "Count your VPCs, check the traffic, then pick",
   "background": {
     "css": "navy"
   },
-  "titleLines": 2,
-  "notes": "Walk the table: few VPCs and no transit means peering; many VPCs or pass-through traffic means Transit Gateway; dev/prod separation uses Transit Gateway route tables.",
+  "titleLines": 1,
+  "notes": "Walk the table: few VPCs and no transit means peering; many VPCs or pass-through traffic means Transit Gateway; dev and prod apart uses Transit Gateway route tables; a shared way out or your own data center means Transit Gateway too (centralized egress, VPN, Direct Connect).",
   "kicker": "Choosing"
 }

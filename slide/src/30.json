@@ -2,8 +2,10 @@
   "label": "Hybrid",
   "layout": "content",
   "kicker": "Hybrid",
-  "title": "One VPN or Direct Connect on the hub links core banking to every team",
+  "title": "One hub link joins core banking to every team",
+  "titleLines": 1,
   "background": {
     "css": "slate"
-  }
+  },
+  "notes": "Core banking stays in the bank's data center. With peering every team VPC would need its own link home; with the hub one VPN or Direct Connect attachment reaches every attached VPC. The Open Banking reference architecture shows this shape: core banking on premises, a Transit Gateway hub shared by workloads in different accounts."
 }

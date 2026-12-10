@@ -1,13 +1,13 @@
 #s32 .s32-panel { position:absolute; box-sizing:border-box; border:3px solid var(--sm-panel-line); border-radius:24px; background:rgba(13,19,48,0.6); }
 #s32 .s32-row { position:absolute; left:40px; font-size:40px; }
-#s32 .s32-node { position:absolute; width:96px; display:flex; flex-direction:column; align-items:center; font-size:40px; font-weight:700; color:#fff; }
+#s32 .s32-node { position:absolute; width:96px; white-space:nowrap; display:flex; flex-direction:column; align-items:center; font-size:40px; font-weight:700; color:#fff; }
 #s32 .s32-badge { position:absolute; box-sizing:border-box; left:640px; top:284px; width:160px; height:60px; text-align:center; line-height:48px; padding:6px 0; border-radius:40px; background:#ff9900; color:#141b4d; font-size:40px; font-weight:700; }
 #s32 .s32-cardhead { display:flex; align-items:center; gap:20px; padding:28px 40px; font-size:48px; font-weight:700; }
 #s32 .s32-cardhead .ico { width:80px; height:80px; }
 #s32 .s32-price { padding:12px 40px 28px; display:flex; flex-direction:column; }
 #s32 .s32-big { font-size:84px; font-weight:700; color:#ff9900; line-height:1.1; }
 #s32 .s32-small { font-size:40px; color:#cbd5f5; }
-#s32 #s32-note { position:absolute; left:0; top:580px; width:1728px; box-sizing:border-box; padding:16px 32px; border:3px solid #ff5c5c; border-radius:20px; background:rgba(255,92,92,0.14); font-size:44px; font-weight:700; display:flex; align-items:center; gap:24px; }
-#s32 .s32-no { display:inline-flex; width:72px; height:72px; border-radius:50%; background:#ff5c5c; color:#fff; font-size:32px; align-items:center; justify-content:center; }
+#s32 #s32-note { position:absolute; left:0; top:580px; width:1728px; box-sizing:border-box; padding:16px 32px; border:3px solid #3ddc84; border-radius:20px; background:rgba(61,220,132,0.14); font-size:44px; font-weight:700; display:flex; align-items:center; gap:24px; }
+#s32 .s32-no { display:inline-flex; width:72px; height:72px; border-radius:50%; background:#3ddc84; color:#0a0f3a; font-size:32px; align-items:center; justify-content:center; }
 #s32 .ico { display:block; flex:none; width:96px; height:96px; background-size:contain; background-repeat:no-repeat; background-position:center; }
 #s32 .sm-group-label .ico { width:48px; height:48px; }

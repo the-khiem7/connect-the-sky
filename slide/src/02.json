@@ -6,5 +6,6 @@
   "background": {
     "css": "bloom"
   },
+  "notes": "In your labs one AWS account holds one VPC, and the app and its database sit side by side in it. That is normal while learning; next, how a company does it.",
   "freeLayout": true
 }

@@ -1,4 +1,4 @@
-// Tiles pop in grid order, 0.06 s apart, at rest by the first fragment (1.5 s).
-for (let i = 1; i <= 11; i++) {
-  tl.fromTo(S + "-t" + i, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0.4 + (i - 1) * 0.06);
+// Tiles rise in grid order, 0.1 s apart, at rest by the first fragment.
+for (let i = 1; i <= 3; i++) {
+  tl.fromTo(S + "-t" + i, { opacity: 0, y: 50, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 0.4 + (i - 1) * 0.12);
 }

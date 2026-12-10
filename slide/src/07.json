@@ -1,11 +1,11 @@
 {
   "label": "Isolated",
   "layout": "content",
-  "title": "Two VPCs cannot talk by default, even in one account",
+  "title": "VPCs in two accounts cannot talk by default",
   "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "notes": "Out of the box a VPC is an island: the packet from A has no route to B, so it never leaves A. Both route tables know only their own range. Something must connect them.",
+  "notes": "Two teams, two accounts: Mobile App and Payments each own a VPC. Out of the box a VPC is an island: the packet from the app has no route to Payments, so it stops at the account border. Both route tables know only their own range. Something must connect them.",
   "kicker": "Basics"
 }

@@ -1,33 +1,62 @@
-<div id="s03-claim" style="position:absolute;left:120px;top:250px;width:860px;z-index:2;font-size:72px;line-height:1.2;font-weight:700;color:#fff">Two offices of one company cannot call each other until someone <span style="color:#ff9900">builds the line</span></div>
-<div id="s03-today" style="position:absolute;left:120px;top:680px;z-index:2;padding:14px 36px;border-radius:60px;background:#ff9900;color:#141b4d;font-size:48px;font-weight:700;line-height:1.2">Today: how AWS builds the line</div>
-<svg id="s03-art" style="position:absolute;left:960px;top:110px;z-index:2" width="900" height="820" viewBox="0 0 900 820" aria-hidden="true">
-  <defs><clipPath id="s03-reveal"><rect id="s03-rev" x="310" y="370" width="280" height="100"/></clipPath></defs>
-  <line x1="10" y1="700" x2="890" y2="700" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-  <g id="s03-bA">
-    <rect x="40" y="260" width="270" height="440" fill="#141b4d" stroke="#fff" stroke-width="6"/>
-    <path d="M175 260 V205" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="175" cy="196" r="10" fill="#ff9900"/><circle class="amb" id="s03-pingA" cx="175" cy="196" r="10" fill="none" stroke="#ff9900" stroke-width="4"/>
-    <g fill="#cbd5f5">
-      <rect x="75" y="300" width="44" height="54"/><rect x="153" y="300" width="44" height="54"/><rect x="231" y="300" width="44" height="54"/>
-      <rect x="75" y="385" width="44" height="54" fill="#ff9900"/><rect x="153" y="385" width="44" height="54"/><rect x="231" y="385" width="44" height="54"/>
-      <rect x="75" y="470" width="44" height="54"/><rect x="153" y="470" width="44" height="54" fill="#ff9900"/><rect x="231" y="470" width="44" height="54"/>
-      <rect x="75" y="555" width="44" height="54"/><rect x="153" y="555" width="44" height="54"/><rect x="231" y="555" width="44" height="54" fill="#ff9900"/>
-    </g>
-    <rect x="145" y="635" width="60" height="65" fill="#cbd5f5"/>
+<div id="s03-kicker" style="position:absolute;left:120px;top:70px;font-size:44px;font-weight:700;color:#ff9900;letter-spacing:2px">OPENING</div>
+<div id="s03-claim" style="position:absolute;left:120px;top:140px;width:1100px;z-index:2;font-size:64px;line-height:1.15;font-weight:700;color:#fff;text-wrap:balance">A bank gives every team <span style="color:#ff9900">its own AWS account</span></div>
+<div id="s03-today" style="position:absolute;left:120px;top:830px;z-index:2;padding:14px 36px;border-radius:60px;background:#ff9900;color:#141b4d;font-size:48px;font-weight:700;line-height:1.2">Today: how their networks talk</div>
+<svg id="s03-art" style="position:absolute;left:0;top:0;z-index:2" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true" font-family="Arimo, Arial, sans-serif">
+<g id="s03-lab">
+  <rect x="1470" y="74" width="330" height="160" fill="rgba(231,21,123,0.07)" stroke="#e7157b" stroke-width="3"/>
+  <image href="assets/aws-icons/group-account.svg" x="1470" y="74" width="40" height="40"/>
+  <rect x="1490" y="130" width="130" height="88" fill="rgba(122,161,22,0.12)" stroke="#7aa116" stroke-width="3"/>
+  <image href="assets/aws-icons/group-vpc.svg" x="1490" y="130" width="32" height="32"/>
+  <text x="1636" y="192" font-size="40" font-weight="700" fill="#fff">your lab</text>
+</g>
+<g id="s03-acc1">
+    <rect x="125" y="320" width="310" height="450" fill="rgba(231,21,123,0.07)" stroke="#e7157b" stroke-width="4"/>
+    <image href="assets/aws-icons/group-account.svg" x="125" y="320" width="48" height="48"/>
+    <text x="183" y="358" font-size="40" font-weight="700" fill="#fff" >Mobile App</text>
+    <g id="s03-ico1"><rect x="200" y="440" width="160" height="160" rx="24" fill="#eef1fa"/><image href="assets/aws-icons/res-mobile-client.svg" x="216" y="456" width="128" height="128"/></g>
+    <path d="M195 700 H365" stroke="#cbd5f5" stroke-width="4"/>
+    <circle id="s03-n11" cx="195" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n12" cx="280" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n13" cx="365" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/>
+    <g class="amb"><circle id="s03-pk1" cx="195" cy="700" r="10" fill="#ff9900"/></g>
+  </g><g id="s03-acc2">
+    <rect x="465" y="320" width="310" height="450" fill="rgba(231,21,123,0.07)" stroke="#e7157b" stroke-width="4"/>
+    <image href="assets/aws-icons/group-account.svg" x="465" y="320" width="48" height="48"/>
+    <text x="523" y="358" font-size="40" font-weight="700" fill="#fff" >Payments</text>
+    <g id="s03-ico2"><rect x="540" y="440" width="160" height="160" rx="24" fill="#eef1fa"/><image href="assets/aws-icons/res-ec2-instances.svg" x="556" y="456" width="128" height="128"/></g>
+    <path d="M535 700 H705" stroke="#cbd5f5" stroke-width="4"/>
+    <circle id="s03-n21" cx="535" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n22" cx="620" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n23" cx="705" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/>
+    <g class="amb"><circle id="s03-pk2" cx="535" cy="700" r="10" fill="#ff9900"/></g>
+  </g><g id="s03-acc3">
+    <rect x="805" y="320" width="310" height="450" fill="rgba(231,21,123,0.07)" stroke="#e7157b" stroke-width="4"/>
+    <image href="assets/aws-icons/group-account.svg" x="805" y="320" width="48" height="48"/>
+    <text x="863" y="358" font-size="40" font-weight="700" fill="#fff" >Fraud</text>
+    <g id="s03-ico3"><rect x="880" y="440" width="160" height="160" rx="24" fill="#eef1fa"/><image href="assets/aws-icons/res-users.svg" x="896" y="456" width="128" height="128"/></g>
+    <path d="M875 700 H1045" stroke="#cbd5f5" stroke-width="4"/>
+    <circle id="s03-n31" cx="875" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n32" cx="960" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n33" cx="1045" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/>
+    <g class="amb"><circle id="s03-pk3" cx="875" cy="700" r="10" fill="#ff9900"/></g>
+  </g><g id="s03-acc4">
+    <rect x="1145" y="320" width="310" height="450" fill="rgba(231,21,123,0.07)" stroke="#e7157b" stroke-width="4"/>
+    <image href="assets/aws-icons/group-account.svg" x="1145" y="320" width="48" height="48"/>
+    <text x="1203" y="358" font-size="40" font-weight="700" fill="#fff" >Lending</text>
+    <g id="s03-ico4"><rect x="1220" y="440" width="160" height="160" rx="24" fill="#eef1fa"/><image href="assets/aws-icons/res-office-building.svg" x="1236" y="456" width="128" height="128"/></g>
+    <path d="M1215 700 H1385" stroke="#cbd5f5" stroke-width="4"/>
+    <circle id="s03-n41" cx="1215" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n42" cx="1300" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n43" cx="1385" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/>
+    <g class="amb"><circle id="s03-pk4" cx="1215" cy="700" r="10" fill="#ff9900"/></g>
+  </g><g id="s03-acc5">
+    <rect x="1485" y="320" width="310" height="450" fill="rgba(231,21,123,0.07)" stroke="#e7157b" stroke-width="4"/>
+    <image href="assets/aws-icons/group-account.svg" x="1485" y="320" width="48" height="48"/>
+    <text x="1543" y="358" font-size="40" font-weight="700" fill="#fff" >Data</text>
+    <g id="s03-ico5"><rect x="1560" y="440" width="160" height="160" rx="24" fill="#eef1fa"/><image href="assets/aws-icons/res-database.svg" x="1576" y="456" width="128" height="128"/></g>
+    <path d="M1555 700 H1725" stroke="#cbd5f5" stroke-width="4"/>
+    <circle id="s03-n51" cx="1555" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n52" cx="1640" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/><circle id="s03-n53" cx="1725" cy="700" r="16" fill="rgba(61,220,132,0)" stroke="#cbd5f5" stroke-width="4"/>
+    <g class="amb"><circle id="s03-pk5" cx="1555" cy="700" r="10" fill="#ff9900"/></g>
   </g>
-  <g id="s03-bB">
-    <rect x="590" y="140" width="270" height="560" fill="#141b4d" stroke="#fff" stroke-width="6"/>
-    <path d="M725 140 V85" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="725" cy="76" r="10" fill="#ff9900"/><circle class="amb" id="s03-pingB" cx="725" cy="76" r="10" fill="none" stroke="#ff9900" stroke-width="4"/>
-    <g fill="#cbd5f5">
-      <rect x="625" y="180" width="44" height="54"/><rect x="703" y="180" width="44" height="54" fill="#ff9900"/><rect x="781" y="180" width="44" height="54"/>
-      <rect x="625" y="265" width="44" height="54"/><rect x="703" y="265" width="44" height="54"/><rect x="781" y="265" width="44" height="54" fill="#ff9900"/>
-      <rect x="625" y="350" width="44" height="54" fill="#ff9900"/><rect x="703" y="350" width="44" height="54"/><rect x="781" y="350" width="44" height="54"/>
-      <rect x="625" y="435" width="44" height="54"/><rect x="703" y="435" width="44" height="54" fill="#ff9900"/><rect x="781" y="435" width="44" height="54"/>
-      <rect x="625" y="520" width="44" height="54"/><rect x="703" y="520" width="44" height="54"/><rect x="781" y="520" width="44" height="54" fill="#ff9900"/>
-    </g>
-    <rect x="695" y="635" width="60" height="65" fill="#cbd5f5"/>
-  </g>
-  <g id="s03-line" clip-path="url(#s03-reveal)"><path d="M312 420 H588" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="18 16"/><circle class="amb" id="s03-sigA" cx="312" cy="420" r="11" fill="#ff9900"/><circle class="amb" id="s03-sigB" cx="312" cy="420" r="11" fill="#ff9900"/></g>
-  <g id="s03-cross"><circle cx="450" cy="420" r="40" fill="#141b4d" stroke="#ff5c5c" stroke-width="6"/><path d="M430 400 L470 440 M470 400 L430 440" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round"/></g>
-  <rect x="80" y="732" width="190" height="58" rx="14" fill="#141b4d"/><text x="175" y="772" text-anchor="middle" font-size="44" font-weight="700" fill="#fff" font-family="Arimo, sans-serif">Office A</text>
-  <rect x="630" y="732" width="190" height="58" rx="14" fill="#141b4d"/><text x="725" y="772" text-anchor="middle" font-size="44" font-weight="700" fill="#fff" font-family="Arimo, sans-serif">Office B</text>
+<g id="s03-shared">
+  <rect x="360" y="310" width="1200" height="460" fill="#1a0b2a" fill-opacity="0.92" stroke="#e7157b" stroke-width="4" stroke-dasharray="14 10"/>
+  <image href="assets/aws-icons/group-account.svg" x="360" y="310" width="48" height="48"/>
+  <text x="418" y="348" font-size="40" font-weight="700" fill="#fff" >One shared account</text>
+  <g transform="translate(0,60)"><path d="M410 470 H640 L880 600 H1510" fill="none" stroke="#cbd5f5" stroke-width="6" stroke-linejoin="round"/><path d="M410 540 H700 L880 470 H1510" fill="none" stroke="#ff9900" stroke-width="6" stroke-linejoin="round"/><path d="M410 610 H600 L900 520 H1510" fill="none" stroke="#3ddc84" stroke-width="6" stroke-linejoin="round"/><path d="M410 430 H760 L940 640 H1510" fill="none" stroke="#8c4fff" stroke-width="6" stroke-linejoin="round"/><path d="M410 660 H820 L1010 450 H1510" fill="none" stroke="#4f8cff" stroke-width="6" stroke-linejoin="round"/></g>
+  <circle cx="900" cy="600" r="44" fill="#141b4d" stroke="#ff5c5c" stroke-width="6"/>
+  <path d="M878 578 L922 622 M922 578 L878 622" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round"/>
+  <text x="1260" y="420" font-size="56" font-weight="700" fill="#ff5c5c">conflicts</text>
+</g>
 </svg>

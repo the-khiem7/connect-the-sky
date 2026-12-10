@@ -6,6 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "notes": "The route table is the signpost: local keeps traffic inside the VPC, 0.0.0.0/0 to the internet gateway sends everything else out. Every subnet is tied to one route table.",
+  "notes": "The route table is the signpost: local keeps traffic inside the VPC. 0.0.0.0/0 locks no bit, so it matches every address and sends everything else to the internet gateway. When two routes match, the most specific one wins, so traffic to 10.0.0.0/16 stays local.",
   "kicker": "Basics"
 }

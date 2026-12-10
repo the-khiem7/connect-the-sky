@@ -1,23 +1,36 @@
-<div class="bento">
-  <div id="s08-t1" class="rt hero" style="grid-column:1 / span 2;grid-row:1 / span 2"><div class="art"><svg width="522" height="330" viewBox="0 0 522 330" aria-hidden="true">
-<rect x="2" y="2" width="518" height="326" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/>
-<rect x="24" y="76" width="226" height="230" fill="none" stroke="#cbd5f5" stroke-width="3" stroke-dasharray="10 8"/>
-<rect x="272" y="76" width="226" height="230" fill="none" stroke="#cbd5f5" stroke-width="3" stroke-dasharray="10 8"/>
-<text x="34" y="106" font-size="30" fill="#cbd5f5">AZ A</text><text x="282" y="106" font-size="30" fill="#cbd5f5">AZ B</text>
-<rect x="42" y="124" width="190" height="164" fill="rgba(122,161,22,0.22)" stroke="#7aa116" stroke-width="3"/>
-<rect x="290" y="124" width="190" height="164" fill="rgba(0,164,166,0.22)" stroke="#00a4a6" stroke-width="3"/>
-<text x="56" y="158" font-size="30" fill="#fff" >Public</text><text x="304" y="158" font-size="30" fill="#fff" >Private</text>
-<g class="amb" id="s08-ambg"><circle id="s08-pk" cx="196" cy="236" r="9" fill="#ff9900"/></g>
-<text x="78" y="40" font-size="32" fill="#fff" font-family="Consolas, monospace" font-weight="700">10.0.0.0/16</text>
-</svg><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-vpc.svg');width:56px;height:56px;position:absolute;left:12px;top:6px"></span><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');width:84px;height:84px;position:absolute;left:95px;top:186px"></span></div><div class="cp">A VPC: your private network</div></div>
-  <div id="s08-t2" class="rt" style="grid-column:3 / span 2;grid-row:1 / span 1"><div class="fg c1" style="font-size:72px">10.0.0.0/16</div><div class="cp">the VPC's address range</div></div>
-  <div id="s08-t3" class="rt" style="grid-column:5 / span 1;grid-row:1 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-ec2-instance.svg');width:96px;height:96px;"></span><div class="cp">your app</div></div>
-  <div id="s08-t4" class="rt" style="grid-column:6 / span 1;grid-row:1 / span 1"><div class="fg c2" style="font-size:120px">2</div><div class="cp">AZs, a subnet each</div></div>
-  <div id="s08-t5" class="rt" style="grid-column:3 / span 1;grid-row:2 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');width:96px;height:96px;"></span><div class="cp">Route table</div></div>
-  <div id="s08-t6" class="rt" style="grid-column:4 / span 1;grid-row:2 / span 1"><div class="fg c3" style="font-size:64px">local</div><div class="cp">stays in the VPC</div></div>
-  <div id="s08-t7" class="rt" style="grid-column:5 / span 2;grid-row:2 / span 1"><div class="fg c4" style="font-size:80px">0.0.0.0/0</div><div class="cp">to the internet gateway</div></div>
-  <div id="s08-t8" class="rt" style="grid-column:1 / span 2;grid-row:3 / span 1"><div class="fg c5" style="font-size:72px">No route</div><div class="cp">between VPC A and VPC B</div></div>
-  <div id="s08-t9" class="rt" style="grid-column:3 / span 1;grid-row:3 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-internet-gateway.svg');width:96px;height:96px;"></span><div class="cp">Internet gateway</div></div>
-  <div id="s08-t10" class="rt" style="grid-column:4 / span 1;grid-row:3 / span 1"><div class="fg c1" style="font-size:120px">1</div><div class="cp">route table per subnet</div></div>
-  <div id="s08-t11" class="rt" style="grid-column:5 / span 2;grid-row:3 / span 1"><div class="fg c2" style="font-size:80px">Isolated</div><div class="cp">by default, even in one account</div></div>
+<div class="sm-tiles">
+  <div id="s08-t1" class="sm-tile">
+    <div class="sm-tile-art"><svg width="461" height="300" viewBox="0 0 461 300" aria-hidden="true">
+      <rect x="100" y="8" width="260" height="180" fill="rgba(122,161,22,0.12)" stroke="#7aa116" stroke-width="4"/>
+      <image href="assets/aws-icons/res-vpc.svg" x="155" y="20" width="150" height="150"/>
+      <text x="230" y="288" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="96" font-weight="700" fill="#ff9900">/16</text>
+      <g class="amb"><circle id="s08-pk1" cx="100" cy="8" r="11" fill="#ff9900"/></g>
+    </svg></div>
+    <div><div class="sm-tile-head">Your private network</div><div class="sm-tile-sub">a range from /16 to /28</div></div>
+  </div>
+  <div id="s08-t2" class="sm-tile">
+    <div class="sm-tile-art"><svg width="461" height="300" viewBox="0 0 461 300" aria-hidden="true">
+      <image href="assets/aws-icons/res-router.svg" x="155" y="10" width="150" height="150"/>
+      <path d="M200 170 L130 214" stroke="#cbd5f5" stroke-width="4" fill="none"/><path d="M260 170 L330 214" stroke="#cbd5f5" stroke-width="4" fill="none"/>
+      <rect x="14" y="214" width="232" height="70" rx="35" fill="rgba(255,255,255,0.08)" stroke="#cbd5f5" stroke-width="3"/>
+      <text x="130" y="263" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Arimo, Arial, sans-serif">local</text>
+      <rect x="262" y="214" width="190" height="70" rx="35" fill="rgba(255,255,255,0.08)" stroke="#cbd5f5" stroke-width="3"/>
+      <text x="357" y="263" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Arimo, Arial, sans-serif">igw</text>
+      <g class="amb"><circle id="s08-pk2" cx="200" cy="170" r="11" fill="#ff9900"/><circle id="s08-pk2b" cx="260" cy="170" r="11" fill="#ff9900"/></g>
+    </svg></div>
+    <div><div class="sm-tile-head">Route table = signpost</div><div class="sm-tile-sub">the most specific route wins</div></div>
+  </div>
+  <div id="s08-t3" class="sm-tile">
+    <div class="sm-tile-art"><svg width="461" height="300" viewBox="0 0 461 300" aria-hidden="true">
+      <rect x="10" y="70" width="150" height="170" fill="rgba(122,161,22,0.12)" stroke="#7aa116" stroke-width="4"/>
+      <image href="assets/aws-icons/group-vpc.svg" x="10" y="70" width="48" height="48"/><image href="assets/aws-icons/res-ec2-instance.svg" x="61" y="130" width="88" height="88"/>
+      <rect x="301" y="70" width="150" height="170" fill="rgba(122,161,22,0.12)" stroke="#7aa116" stroke-width="4"/>
+      <image href="assets/aws-icons/group-vpc.svg" x="301" y="70" width="48" height="48"/><image href="assets/aws-icons/res-ec2-instance.svg" x="332" y="130" width="88" height="88"/>
+      <path d="M205 150 v-20 a25 25 0 0 1 50 0 v20" fill="none" stroke="#ff5c5c" stroke-width="9" stroke-linecap="round"/>
+      <rect x="192" y="148" width="76" height="62" rx="10" fill="#ff5c5c"/>
+      <circle cx="230" cy="176" r="8" fill="#141b4d"/>
+      <g class="amb"><circle id="s08-pk3" cx="172" cy="176" r="11" fill="#ff9900"/></g>
+    </svg></div>
+    <div><div class="sm-tile-head">Isolated by default</div><div class="sm-tile-sub">no route, no talk</div></div>
+  </div>
 </div>

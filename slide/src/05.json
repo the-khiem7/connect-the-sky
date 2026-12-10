@@ -2,8 +2,10 @@
   "label": "CIDR",
   "layout": "content",
   "kicker": "Basics",
-  "title": "The number after the slash says how many addresses you get",
+  "title": "The slash number says how many addresses you get",
+  "titleLines": 1,
   "background": {
     "css": "slate"
-  }
+  },
+  "notes": "An IPv4 address is 32 bits. The number after the slash is how many leading bits are locked: /16 locks 16 and leaves 16 free, so 65,536 addresses; /24 leaves 256. A VPC is between /16 and /28, and AWS keeps 5 addresses of every subnet."
 }

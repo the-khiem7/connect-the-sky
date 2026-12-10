@@ -13,8 +13,9 @@ rise("subA", 4.4, 30, 0.6); rise("subB", 4.7, 30, 0.6); fade("subAlbl", 5.0); fa
 beat(4); // the EC2 instance drops in, "your app"
 tl.fromTo(S + "-app", { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.6)" }, 5.7);
 fade("applbl", 6.5, 0.6);
-beat(5); // the camera zooms in on the VPC; the Cloud and Region step back
-tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: -172.8, y: 52, scale: 1.2, svgOrigin: "0 0", duration: 1.4, ease: "power3.inOut" }, 7.7);
-["cloud", "region"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0.12, duration: 0.9, immediateRender: false }, 7.8));
-["cloudlbl", "regionlbl", "subAlbl", "subBlbl", "subBld"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, 7.8));
-tl.fromTo(S + "-cap", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 8.7);
+beat(5); // the camera zooms into the CIDR label itself and it glows; the rest steps back
+tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: -469.1, y: -418.7, scale: 2.8, svgOrigin: "0 0", duration: 1.4, ease: "power3.inOut" }, 7.7);
+["cloud", "region"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0.1, duration: 0.9, immediateRender: false }, 7.8));
+["vpc", "azA", "azB", "app"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0.12, duration: 0.9, immediateRender: false }, 7.8));
+["cloudlbl", "regionlbl", "vpclbl", "azAlbl", "azBlbl", "subA", "subB", "subAlbl", "subBlbl", "subBld", "applbl"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, 7.8));
+tl.fromTo(S + "-cidrfx", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 8.4);

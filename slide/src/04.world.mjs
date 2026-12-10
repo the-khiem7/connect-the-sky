@@ -54,3 +54,9 @@ export function scene(p) {
   g.applbl = K.label({ id: id("applbl"), ...APP, z: SUBZ, text: "your app", anchor: "middle", dy: 52 });
   return g;
 }
+
+/** Screen centre of the CIDR text label (11 monospace characters at 40 px, right-aligned 40 px left of the VPC edge; 0.55 em per character), for a camera that zooms into the label itself. */
+export const CIDR_C = (() => {
+  const [sx, sy] = K.iso(VPC.x, VPC.y + VPC.d / 2, TOPZ);
+  return [Math.round((sx - 40 - 121) * 10) / 10, Math.round((sy + 8 - 14) * 10) / 10];
+})();

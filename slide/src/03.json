@@ -1,11 +1,11 @@
 {
-  "label": "Hook",
+  "label": "SkyBank",
   "layout": "opener",
-  "title": "Two offices of one company cannot call each other until someone builds the line",
+  "title": "A bank gives every team its own AWS account",
   "background": {
     "css": "bloom"
   },
-  "notes": "Same company, two offices, no phone line: they are separate networks until someone builds the line. Today: how AWS builds it.",
+  "notes": "SkyBank is a fictional bank. Each team owns a part of the business, its own AWS account and its own pipeline: the account is the isolation, access and billing boundary and limits the blast radius. One shared account breeds conflicts. Today: how their networks talk.",
   "kicker": "Opening",
   "freeLayout": true
 }

@@ -5,7 +5,7 @@
   "title": "A VPC is private and isolated by default",
   "titleLines": 1,
   "background": {
-    "css": "slate"
+    "file": "aurora-teal.svg"
   },
-  "notes": "Three things to keep: a VPC is your private network, the route table is the signpost, and isolation is the default."
+  "notes": "Three things to keep: a VPC is your private network with an address range, the route table is the signpost, and isolation is the default."
 }

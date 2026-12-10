@@ -6,6 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "notes": "Everything you deploy already sits inside a VPC: a private network with its own address range, split into subnets across Availability Zones. Zoom: the CIDR block is the VPC's address range.",
+  "notes": "Everything you deploy already sits inside a VPC: a private network with its own address range, split into subnets across Availability Zones. Zoom into the label itself: 10.0.0.0/16 is the VPC's address range, and the next slide explains the number after the slash.",
   "kicker": "Basics"
 }

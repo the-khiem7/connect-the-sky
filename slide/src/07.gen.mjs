@@ -1,4 +1,4 @@
-// Generates 07.html and 07.js (slide 07, two isolated VPCs in one Region, isometric). Run: node slide/src/07.gen.mjs
+// Generates 07.html, 07.js and 07.live.js (slide 07, two team accounts with a VPC each in one Region, isometric). Run: node slide/src/07.gen.mjs
 // World: Region slab 600 x 600; VPC A at the left, VPC B at the right (they sit on the x = -y diagonal, so a straight
 // line from A to B is horizontal on screen); the gap between A's right corner and B's left corner is 140 world units.
 import fs from "node:fs";
@@ -11,31 +11,36 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 const W = 1728, H = 760;
 K.view({ ox: 864, oy: 55, s: 1.1 });
 const REGION = { x: 0, y: 0, w: 600, d: 600, z: 0, h: 14 };
-const A = { x: 30, y: 340, w: 220, d: 220, z: 20, h: 12 };
-const B = { x: 340, y: 30, w: 220, d: 220, z: 20, h: 12 };
-const TOP = 32;
+const ACC_A = { x: 10, y: 320, w: 260, d: 260, z: 18, h: 8 }; // account slabs (AWS account pink), one per team
+const ACC_B = { x: 320, y: 10, w: 260, d: 260, z: 18, h: 8 };
+const A = { x: 45, y: 355, w: 190, d: 190, z: 28, h: 12 };
+const B = { x: 355, y: 45, w: 190, d: 190, z: 28, h: 12 };
+const TOP = 40;
+const PINK = "#e7157b";
 const GREEN = "#7aa116", TEAL = "#00a4a6";
 const centre = (v) => [v.x + v.w / 2, v.y + v.d / 2];
 const [ax, ay] = centre(A), [bx, by] = centre(B);
 const PZ = TOP + 40; // packet height
-const start = [ax + 36, ay - 36, PZ], edge = [A.x + A.w, A.y, PZ], end = [bx - 36, by + 36, PZ];
+const start = [ax + 36, ay - 36, PZ], edge = [ACC_A.x + ACC_A.w, ACC_A.y, PZ], end = [bx - 36, by + 36, PZ];
 const CAM = K.camTo([295, 295, TOP], [864, 400], 1.8);
 const off = (a, b) => { const s = K.iso(...a), t = K.iso(...b); return [Math.round(t[0] - s[0]), Math.round(t[1] - s[1])]; };
 
-const [cx, cy] = K.iso(A.x, A.y, TOP);
 const arrow = `<defs><marker id="s07-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#cbd5f5"/></marker></defs>`;
 const guide = `<path id="s07-guide" d="${K.pathD([start, end])}" fill="none" stroke="#cbd5f5" stroke-width="3" stroke-dasharray="12 12" stroke-opacity="0.6" marker-end="url(#s07-arrow)"/>`;
-const chip = `<g id="s07-chip"><rect x="40" y="40" width="470" height="64" rx="32" fill="rgba(10,15,58,0.6)" stroke="#cbd5f5" stroke-width="2.5" stroke-dasharray="10 8"/><text x="275" y="86" text-anchor="middle" font-family="Arimo, Arial, sans-serif" font-size="40" fill="#cbd5f5">Same AWS account</text></g>`;
 
 const scn = `<g id="s07-cam">` + [
   K.slab({ id: "s07-region", ...REGION, edge: TEAL, top: "#0f2f55" }),
   K.label({ id: "s07-regionlbl", x: 0, y: REGION.d, z: REGION.h, text: "Region", anchor: "end", icon: "group-region", dx: -14, dy: 30 }),
+  K.slab({ id: "s07-accA", ...ACC_A, edge: PINK, top: "#3a1745" }),
+  K.slab({ id: "s07-accB", ...ACC_B, edge: PINK, top: "#3a1745" }),
   K.slab({ id: "s07-vpcA", ...A, edge: GREEN, top: "#16345a" }),
   K.slab({ id: "s07-vpcB", ...B, edge: GREEN, top: "#16345a" }),
-  K.label({ id: "s07-lblA", x: A.x, y: A.y, z: TOP, text: "VPC A", anchor: "middle", icon: "group-vpc", dy: -70 }),
-  K.label({ id: "s07-cidrA", x: A.x, y: A.y, z: TOP, text: "10.0.0.0/16", anchor: "middle", mono: true, fill: "#ff9900", dy: -20 }),
-  K.label({ id: "s07-lblB", x: B.x, y: B.y, z: TOP, text: "VPC B", anchor: "middle", icon: "group-vpc", dy: -70 }),
-  K.label({ id: "s07-cidrB", x: B.x, y: B.y, z: TOP, text: "10.1.0.0/16", anchor: "middle", mono: true, fill: "#ff9900", dy: -20 }),
+  K.label({ id: "s07-acclA", x: ACC_A.x, y: ACC_A.y, z: ACC_A.z + ACC_A.h, text: "Mobile App", anchor: "middle", icon: "group-account", dy: -112 }),
+  K.label({ id: "s07-lblA", x: A.x, y: A.y, z: TOP, text: "VPC", anchor: "middle", icon: "group-vpc", dy: -60 }),
+  K.label({ id: "s07-cidrA", x: A.x, y: A.y, z: TOP, text: "10.0.0.0/16", anchor: "middle", mono: true, fill: "#ff9900", dy: -12 }),
+  K.label({ id: "s07-acclB", x: ACC_B.x, y: ACC_B.y, z: ACC_B.z + ACC_B.h, text: "Payments", anchor: "middle", icon: "group-account", dy: -112 }),
+  K.label({ id: "s07-lblB", x: B.x, y: B.y, z: TOP, text: "VPC", anchor: "middle", icon: "group-vpc", dy: -60 }),
+  K.label({ id: "s07-cidrB", x: B.x, y: B.y, z: TOP, text: "10.1.0.0/16", anchor: "middle", mono: true, fill: "#ff9900", dy: -12 }),
   guide,
   K.billboard({ id: "s07-appA", x: ax, y: ay, z: TOP, icon: "res-ec2-instance", size: 96 }),
   K.label({ id: "s07-appAlbl", x: ax, y: ay, z: TOP, text: "app", anchor: "middle", dy: 50 }),
@@ -48,8 +53,8 @@ const scn = `<g id="s07-cam">` + [
 ].join("\n") + `</g>`;
 
 const card = (id, side, vpc, cidr) => `<div id="s07-${id}" class="sm-rt rt" style="left:${side}px;top:20px"><div class="rt-head"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');"></span>${vpc} route table</div><div class="rt-row"><span>${cidr}</span><span>local</span></div></div>`;
-const html = K.svg("s07", W, H, K.defs("s07") + arrow + scn + chip) +
-  card("rtA", 24, "VPC A", "10.0.0.0/16") + card("rtB", 1120, "VPC B", "10.1.0.0/16") +
+const html = K.svg("s07", W, H, K.defs("s07") + arrow + scn) +
+  card("rtA", 24, "Mobile App", "10.0.0.0/16") + card("rtB", 1120, "Payments", "10.1.0.0/16") +
   `<div id="s07-nort" class="nort">No route between them</div>\n`;
 fs.writeFileSync(path.join(dir, "07.html"), html);
 
@@ -65,8 +70,8 @@ tl.set([S + "-dot", S + "-dotr"], { x: 0, y: 0 }, 0);
 tl.set([S + "-dot", S + "-dotr", S + "-block"], { opacity: 0 }, 0);
 // Beat 1 (F1 1.5): the Region, two VPCs with a gap, an app in each
 rise("region", 0.2, 40, 0.6); fade("regionlbl", 0.6, 0.4);
-rise("vpcA", 0.4, 50, 0.6); rise("vpcB", 0.6, 50, 0.6);
-fade("lblA", 0.9, 0.4); fade("cidrA", 0.95, 0.4); fade("lblB", 1.0, 0.4); fade("cidrB", 1.05, 0.4); fade("chip", 1.0, 0.4);
+rise("accA", 0.3, 50, 0.6); rise("accB", 0.5, 50, 0.6); rise("vpcA", 0.5, 50, 0.6); rise("vpcB", 0.7, 50, 0.6); fade("acclA", 0.9, 0.4); fade("acclB", 1.0, 0.4);
+fade("lblA", 0.95, 0.4); fade("cidrA", 1.0, 0.4); fade("lblB", 1.05, 0.4); fade("cidrB", 1.1, 0.4);
 tl.fromTo(S + "-appA", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.8);
 tl.fromTo(S + "-appB", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.95);
 fade("appAlbl", 1.1, 0.4); fade("appBlbl", 1.2, 0.4); fade("guide", 1.1, 0.4);
@@ -78,9 +83,10 @@ tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.15, ${o} }, 2.6)
 tl.fromTo(S + "-block", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)", ${o} }, 2.6);
 beat(3); // the camera drops to the gap, both route tables hold only local
 tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: ${CAM.x}, y: ${CAM.y}, scale: ${CAM.scale}, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut" }, 3.7);
-["chip", "regionlbl", "lblA", "cidrA", "lblB", "cidrB"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0, duration: 0.5, ${o} }, 3.7));
+["regionlbl", "acclA", "acclB", "lblA", "cidrA", "lblB", "cidrB"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0, duration: 0.5, ${o} }, 3.7));
 tl.fromTo([S + "-dot", S + "-dotr"], { x: ${ox}, y: ${oy} }, { x: 0, y: 0, duration: 0.6, ease: "power2.out", ${o} }, 4.0);
 tl.fromTo(S + "-region", { opacity: 1 }, { opacity: 0.12, duration: 0.8, ${o} }, 3.8);
+tl.fromTo([S + "-accA", S + "-accB"], { opacity: 1 }, { opacity: 0.5, duration: 0.8, ${o} }, 3.8);
 rise("rtA", 4.5, 20, 0.5); rise("rtB", 4.7, 20, 0.5); rise("nort", 5.0, 16, 0.5);
 `;
 fs.writeFileSync(path.join(dir, "07.js"), js);
@@ -98,4 +104,4 @@ t.to(S + "-pkr", { x: 0, y: 0, duration: 0.6, ease: "power2.out" }, ">+0.15");
 t.to(S + "-pkr", { opacity: 0, duration: 0.2, ease: "none" }, "-=0.2");
 `;
 fs.writeFileSync(path.join(dir, "07.live.js"), live);
-console.log("05: html + js written");
+console.log("07: html + js + live written");

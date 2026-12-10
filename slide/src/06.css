@@ -4,5 +4,6 @@
 #s06 .sm-rt td { padding: 8px 40px 8px 12px; }
 #s06 .rt-head { display: flex; align-items: center; gap: 12px; font-size: 40px; font-weight: 700; margin-bottom: 8px; }
 #s06 .rt-note { margin: 8px 0 0 12px; font-size: 40px; color: #cbd5f5; }
-#s06 .pill { position: absolute; left: 1048px; top: 560px; width: 680px; box-sizing: border-box; padding: 14px 28px; border: 2px solid rgba(255,255,255,0.18); border-radius: 16px; background: rgba(255,255,255,0.06); font-size: 40px; line-height: 1.2; display: flex; align-items: center; gap: 16px; }
+#s06 .pill { position: absolute; left: 1048px; top: 648px; width: 680px; box-sizing: border-box; padding: 14px 28px; border: 2px solid rgba(255,255,255,0.18); border-radius: 16px; background: rgba(255,255,255,0.06); font-size: 40px; line-height: 1.2; display: flex; align-items: center; gap: 16px; }
 #s06 .ico { display: block; flex: none; width: 48px; height: 48px; background-size: contain; background-repeat: no-repeat; background-position: center; }
+#s06 .bits { padding: 14px 32px 16px; box-sizing: border-box; }

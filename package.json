@@ -11,5 +11,8 @@
   "devDependencies": {
     "gsap": "3.15.1",
     "hyperframes": "0.10.17"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

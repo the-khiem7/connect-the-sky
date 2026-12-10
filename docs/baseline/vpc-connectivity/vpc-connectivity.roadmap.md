@@ -24,7 +24,7 @@ code_ref: "45e02e6"
 
 ## Next action
 
-- Show the presenter the deck with the ambient loops (`npm run present`) and collect feedback on the loops and the click timing (VPC-P8, VPC-P7). Ruled 2026-12-10: the slide 27 claim, the cover, slide 11 and the green VPC borders kept as built (VPC-D22); loops on every possible slide (VPC-D23).
+- Show the presenter the deck with the ambient loops (`npm run present`) and collect feedback on the loops and the click timing (VPC-P8, VPC-P7). Open with the presenter: VPC-Q6 (slide 21 trains), VPC-Q7 (slide 4 and 5 packets). Ruled 2026-12-10: the slide 27 claim, the cover, slide 11 and the green VPC borders kept as built (VPC-D22); loops on every possible slide (VPC-D23).
 - After the presenter's feedback: the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` on the measured holds; then the live check (VPC-P5). After every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 

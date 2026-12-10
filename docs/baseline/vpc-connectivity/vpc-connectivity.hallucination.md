@@ -36,6 +36,8 @@ code_ref: "45e02e6"
 | VPC-D21 | Slide 18 Nitro scene keeps its reach into the footer band | decided | VPC-Q5, VPC-D15, VPC-D17 |
 | VPC-D22 | Slide 27 claim, cover, slide 11 and VPC border colour kept as built | decided | VPC-Q1, VPC-D2, VPC-D3 |
 | VPC-D23 | Ambient loop on every slide that has something to move | decided | VPC-D18, VPC-D20 |
+| VPC-Q6 | Remove the slide 21 timeline trains beside the loop | open | VPC-D23 |
+| VPC-Q7 | Delay the slide 4 and 5 loop packets past the timeline packet | open | VPC-D23 |
 
 ## Closed decisions
 
@@ -189,4 +191,12 @@ code_ref: "45e02e6"
 
 ## Open questions
 
-None open.
+### VPC-Q6: Remove the one-pass timeline trains on slide 21 now that the trains loop
+
+- Question: at the third hold of slide 21 the timeline's own trains run once while the ambient trains (VPC-D23) run beside them, so trains overlap during that beat. Remove the timeline trains?
+- Recommendation [agent]: remove them, re-measure the slide's holds with `derive-holds.mjs` and re-run every gate; keeping them changes nothing but leaves the overlap.
+
+### VPC-Q7: Start the slide 4 and 5 loop packets only after the timeline packet's beat
+
+- Question: on slides 4 and 5 the loop packet becomes visible as soon as its path shows, so it can run along the same path as the timeline's own packet during that beat; not checked by eye. Delay the loop until that beat ends?
+- Recommendation [agent]: decide after the presenter views the slides; if the two packets read as clutter, add the delay in `04.gen.mjs` and `05.gen.mjs`.

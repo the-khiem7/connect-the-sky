@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-10"
-code_ref: "99e88ac"
+code_ref: "45e02e6"
 ---
 
 # vpc-connectivity - Roadmap
@@ -19,14 +19,13 @@ code_ref: "99e88ac"
 | VPC-P4 | Build with the FCAJ theme | VPC-P3 | in progress |
 | VPC-P6 | Presenter feedback round 2 | VPC-P4 | in progress |
 | VPC-P7 | Click timing rework | VPC-P6 | complete |
-| VPC-P5 | Live check | VPC-P7 | planned |
+| VPC-P8 | Ambient loops on every slide | VPC-P7 | complete |
+| VPC-P5 | Live check | VPC-P8 | planned |
 
 ## Next action
 
-- Show the presenter the deck rebuilt in beats (`npm run present`, http://localhost:3104) and collect feedback on the click timing (VPC-P7).
-- Items the presenter must still rule on: the slide 27 claim (outline round 2); the cover name and event line; keeping slide 11 (VPC-Q1); VPC borders green against the purple official VPC group icon. Ruled 2026-12-10: the shortened titles accepted (outline round 3), the slide 18 bleed kept (VPC-D21).
-- Ambient loops dropped by the beat split (slides 4, 5, 9, 11, 21, 25 now play their packets, cursor or trains once): ask the presenter whether any should come back as a live loop.
-- After feedback: the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md`; then the live check (VPC-P5). After every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
+- Show the presenter the deck with the ambient loops (`npm run present`) and collect feedback on the loops and the click timing (VPC-P8, VPC-P7). Ruled 2026-12-10: the slide 27 claim, the cover, slide 11 and the green VPC borders kept as built (VPC-D22); loops on every possible slide (VPC-D23).
+- After the presenter's feedback: the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` on the measured holds; then the live check (VPC-P5). After every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
 ## VPC-P1: Phase 1 - Discover and pick the angle
@@ -69,6 +68,15 @@ code_ref: "99e88ac"
 - Full deck after the last commit, 2026-12-10: 29 slides, 254.4 s; `check --json` ok, deck-exempt warnings only; layout audit with no title or head-gap finding and one footer finding (VPC-Q5); live probe with steps moving at 0.12 s and the hub ping rings running.
 - Not verified: the whole deck clicked through live after the rebuild; going backwards; the ping rings on slides 22-24 live.
 - Acceptance: the presenter reviews the rebuilt deck.
+
+## VPC-P8: Phase 8 - Ambient loops on every slide
+
+- Deliver: VPC-D23, loops in `slide/src/NN.live.js` for 28 slides; the deck's isometric kit replaced by the skill's theme-neutral copy with the FCAJ values in `scripts/iso-theme.mjs`.
+- Runs as: VPC-D14 - three Sonnet agents on slides 01-10, 11-20 and 21-29, each in its own preview; the orchestrator swapped the kit and re-ran the gates.
+- Status: complete 2026-12-10; waiting for the presenter's review.
+- Evidence, full deck 2026-12-10: `derive-holds.mjs` 0 holds changed (29 slides, 132.75 s, 84 holds); `timing-audit.mjs` no finding; `check --json` ok with the deck-exempt warnings only; `click-walk.mjs` 85 next and 29 prev presses resting, 0 failures, slowest 2.28 s, the same with `--audience`; `live-probe.mjs` saw every loop target change value; the ten generators with the new kit wrote byte-identical scenes; screenshots of the presented slides 1, 5, 11, 24 and 29 viewed by the orchestrator.
+- Not verified: the loops of the other slides by eye, notably whether the slide 4 and 5 loop packets crowd the timeline packet during its beat; a phone; the network off.
+- Acceptance: the presenter reviews the loops in the presented deck.
 
 ## VPC-P7: Phase 7 - Click timing rework
 

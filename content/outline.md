@@ -214,7 +214,7 @@ Shared figures keep their colour, size and place between neighbouring slides: VP
 |---|---|---|
 | 1 | First full outline, 29 slides | Yes, 2026-12-09 |
 | 3 | Titles shortened to one line or two even lines after the presenter asked that no title leave a word alone on its last line; each keeps its claim (slides 3, 4, 5, 8, 9, 13, 14, 15, 16, 22, 23, 24, 25) and the five recaps get a claim instead of "Part N in three tiles" (slides 6, 12, 17, 20, 26) | Yes, 2026-12-10 |
-| 2 | Slide 27 claim changed: Singapore prices show peering cheaper than Transit Gateway at 3 and at 10 VPCs (1,000 GB a month), so "the hub pays for itself" was false on the bill | Pending, shown to the presenter with the built deck |
+| 2 | Slide 27 claim changed: Singapore prices show peering cheaper than Transit Gateway at 3 and at 10 VPCs (1,000 GB a month), so "the hub pays for itself" was false on the bill | Yes, 2026-12-10 |
 
 ## Verified figures
 

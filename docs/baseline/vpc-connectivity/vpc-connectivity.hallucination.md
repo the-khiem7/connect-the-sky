@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-10"
-code_ref: "99e88ac"
+code_ref: "45e02e6"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -34,7 +34,8 @@ code_ref: "99e88ac"
 | VPC-D19 | Layout and alignment check as its own stage after every build | decided | VPC-D17 |
 | VPC-D20 | Holds measured from beats; timing audit after every build, click walk before review | decided | VPC-D14, VPC-D18, VPC-D19 |
 | VPC-D21 | Slide 18 Nitro scene keeps its reach into the footer band | decided | VPC-Q5, VPC-D15, VPC-D17 |
-| VPC-Q1 | AWS Console walkthrough mocked with Cloudscape inside the deck | open | VPC-D2 |
+| VPC-D22 | Slide 27 claim, cover, slide 11 and VPC border colour kept as built | decided | VPC-Q1, VPC-D2, VPC-D3 |
+| VPC-D23 | Ambient loop on every slide that has something to move | decided | VPC-D18, VPC-D20 |
 
 ## Closed decisions
 
@@ -173,9 +174,19 @@ code_ref: "99e88ac"
 - Rejected: shrink or lift the scene to clear the footer - the agent's recommendation, the presenter kept the bleed [user].
 - Closes VPC-Q5.
 
+### VPC-D22: Built deck kept as is on the slide 27 claim, the cover, slide 11 and the VPC border colour
+
+- Decision: keep the slide 27 claim "Peering costs less in dollars; the hub pays back in effort as VPCs grow" (outline round 2 accepted); keep the cover's presenter name and event line as built; keep slide 11, the console walkthrough of request, accept and route as a static HTML and CSS mock styled after Cloudscape, animated with GSAP; keep VPC borders green `#7aa116` beside the purple official VPC group icon. Decided by the presenter, 2026-12-10.
+- Why: the presenter accepted the agent's recommendation to keep all four as built [user]. The slide 27 claim changed because Singapore prices show peering cheaper than Transit Gateway at 3 and at 10 VPCs (1,000 GB a month), so "the hub pays for itself" was false on the bill [agent]. The mock stays HTML and CSS because the deck must stay a HyperFrames composition, not a running React app [agent].
+- Closes VPC-Q1.
+
+### VPC-D23: An ambient loop on every slide that has something to move
+
+- Decision: every slide with a visual that can carry motion gets an ambient loop in `NN.live.js` (28 of 29 slides; slide 16, a quote card and two chips, has none); the loops removed when the beats split slides 4, 5, 9, 11, 21 and 25 come back as loops; recaps, the cover, the cost and decision slides and the closing get one slow loop on their main visual; no text moves. Decided by the presenter, 2026-12-10.
+- Why: the presenter wants the deck to keep moving while a slide is held [user].
+- Rejected: bring back only the loops of slides 5 and 21 - the agent's recommendation; the presenter asked for loops on all possible slides [user].
+- What breaks if ignored: a loop that shows before its line or panel is drawn, or that moves a property the slide timeline tweens, makes a hold flicker; each loop sits inside a group the timeline reveals, or a `gsap.ticker` copies the opacity of the element it rides on.
+
 ## Open questions
 
-### VPC-Q1: AWS Console walkthrough mocked with Cloudscape inside the deck
-
-- Question: the presenter raised a walkthrough part that mimics the AWS Console with the Cloudscape UI library inside the slides, if time allows. Does the talk get it, and where?
-- Recommendation [agent]: slide 11 of the accepted outline holds the walkthrough as optional; decide it at the storyboard; if kept, one or two slides showing the console screens for creating a peering connection and a Transit Gateway attachment, as static mock screens animated with GSAP, placed after the mechanism slides. The deck must stay a HyperFrames composition, so the mock is HTML and CSS styled after Cloudscape, not a running React app.
+None open.

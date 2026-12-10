@@ -20,12 +20,14 @@ code_ref: "45e02e6"
 | VPC-P6 | Presenter feedback round 2 | VPC-P4 | in progress |
 | VPC-P7 | Click timing rework | VPC-P6 | complete |
 | VPC-P8 | Ambient loops on every slide | VPC-P7 | complete |
-| VPC-P5 | Live check | VPC-P8 | planned |
+| VPC-P9 | Storyline round 4: SkyBank team accounts | VPC-P8 | in progress |
+| VPC-P5 | Live check | VPC-P9 | planned |
 
 ## Next action
 
-- Show the presenter the deck with the ambient loops (`npm run present`) and collect feedback on the loops and the click timing (VPC-P8, VPC-P7). Open with the presenter: VPC-Q6 (slide 21 trains), VPC-Q7 (slide 4 and 5 packets). Ruled 2026-12-10: the slide 27 claim, the cover, slide 11 and the green VPC borders kept as built (VPC-D22); loops on every possible slide (VPC-D23).
-- After the presenter's feedback: the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` on the measured holds; then the live check (VPC-P5). After every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
+- The presenter reviews outline round 4 in `content/outline.md` (VPC-P9, VPC-D24): the story table, the word outline of 37 slides and the visual outline; open with the presenter: VPC-Q8 (RAM share on the hub opener), VPC-Q7 (loop packets, now slides 6 and 7).
+- After acceptance: add the AWS icons the build guideline lists, rebuild the deck in the round 4 order with Sonnet workers per part (VPC-D14), renumbering `slide/src/NN.*`; after every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20); an ambient loop on every slide that can move (VPC-D23).
+- Then the presenter clicks through the rebuilt deck; the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` come after that feedback, on the measured holds; then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
 ## VPC-P1: Phase 1 - Discover and pick the angle
@@ -77,6 +79,13 @@ code_ref: "45e02e6"
 - Evidence, full deck 2026-12-10: `derive-holds.mjs` 0 holds changed (29 slides, 132.75 s, 84 holds); `timing-audit.mjs` no finding; `check --json` ok with the deck-exempt warnings only; `click-walk.mjs` 85 next and 29 prev presses resting, 0 failures, slowest 2.28 s, the same with `--audience`; `live-probe.mjs` saw every loop target change value; the ten generators with the new kit wrote byte-identical scenes; screenshots of the presented slides 1, 5, 11, 24 and 29 viewed by the orchestrator.
 - Not verified: the loops of the other slides by eye, notably whether the slide 4 and 5 loop packets crowd the timeline packet during its beat; a phone; the network off.
 - Acceptance: the presenter reviews the loops in the presented deck.
+
+## VPC-P9: Phase 9 - Storyline round 4: SkyBank team accounts
+
+- Deliver: outline round 4 in `content/outline.md` (VPC-D24 to VPC-D29): a bank whose teams each own an account; new slides 2, 5, 11, 12, 16, 29, 30, 31, 36; Nitro inside the peering part (VPC-D25); about 40 minutes, 37 slides (VPC-D26); egress and hybrid at the hub (VPC-D27); Q&A slide (VPC-D28); the facts for the new slides in `content/research/storyline-round4.md`; then the rebuilt deck.
+- Input: the presenter's requirement on story telling with screenshots of slides 3, 4, 5, 8 and 9, and the answers of 2026-12-10.
+- Status: outline round 4 written 2026-12-10; waiting for the presenter's acceptance; deck not rebuilt.
+- Acceptance: the presenter accepts round 4; the rebuilt deck passes every gate of VPC-D20 and the presenter clicks through it.
 
 ## VPC-P7: Phase 7 - Click timing rework
 

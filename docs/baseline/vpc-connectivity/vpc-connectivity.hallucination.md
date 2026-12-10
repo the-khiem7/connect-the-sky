@@ -19,12 +19,12 @@ code_ref: "45e02e6"
 | VPC-D4 | Every file in the repository is written in English | decided | VPC-D1, VPC-Q3 |
 | VPC-D5 | Talk order: basics, then VPC Peering, then Transit Gateway | decided | - |
 | VPC-D6 | Script in English in the content file, speaker script kept out of git | decided | VPC-D1, VPC-D4, VPC-Q3 |
-| VPC-D7 | Visual direction: everyday examples to open, AWS architecture diagrams for the technical parts | decided; diagram style changed by VPC-D15 | VPC-D5, VPC-D15 |
-| VPC-D8 | A small part on the Nitro card | decided | VPC-D7 |
+| VPC-D7 | Visual direction: everyday examples to open, AWS architecture diagrams for the technical parts | decided; diagram style changed by VPC-D15; everyday openers reversed by VPC-D24 | VPC-D5, VPC-D15 |
+| VPC-D8 | A small part on the Nitro card | decided; placement changed by VPC-D25 | VPC-D7, VPC-D25 |
 | VPC-D9 | Part recap slides of rounded tiles, Apple keynote style | decided; three-tile form reversed by VPC-D16 | VPC-D7, VPC-D16 |
 | VPC-D10 | Official HyperFrames skills installed project-scoped, `.claude/` ignored by git | decided | - |
 | VPC-D11 | Speaker script in Vietnamese at `speaker/script.vi.md`, ignored by git | decided | VPC-D6, VPC-Q4 |
-| VPC-D12 | Section title and merged story angle | decided | VPC-D5, VPC-D7 |
+| VPC-D12 | Section title and merged story angle | decided; opening hook and arc changed by VPC-D24 | VPC-D5, VPC-D7, VPC-D24 |
 | VPC-D13 | Commit continuously as checkpoints | decided | - |
 | VPC-D14 | Build the deck with an orchestrator and Sonnet subagents | decided | VPC-D13, VPC-Q1 |
 | VPC-D15 | Technical diagrams as isometric scenes with a camera zoom-in | decided | VPC-D7, VPC-D8 |
@@ -36,8 +36,14 @@ code_ref: "45e02e6"
 | VPC-D21 | Slide 18 Nitro scene keeps its reach into the footer band | decided | VPC-Q5, VPC-D15, VPC-D17 |
 | VPC-D22 | Slide 27 claim, cover, slide 11 and VPC border colour kept as built | decided | VPC-Q1, VPC-D2, VPC-D3 |
 | VPC-D23 | Ambient loop on every slide that has something to move | decided | VPC-D18, VPC-D20 |
-| VPC-Q6 | Remove the slide 21 timeline trains beside the loop | open | VPC-D23 |
+| VPC-D24 | Storyline round 4: a bank whose teams each own an AWS account | decided | VPC-D7, VPC-D12, VPC-Q6 |
+| VPC-D25 | Nitro part moved into VPC Peering, opened by a zoom from the data center | decided | VPC-D8, VPC-D24 |
+| VPC-D26 | Talk raised to about 40 minutes, no slide cut | decided | VPC-D2, VPC-D24 |
+| VPC-D27 | Transit Gateway part adds centralized egress and the hybrid link | decided | VPC-D24, VPC-Q8 |
+| VPC-D28 | A Q&A slide with visuals before the closing slide | decided | VPC-D24 |
+| VPC-D29 | Security group references across a transit gateway: round 1 claim disproven | decided | VPC-D3 |
 | VPC-Q7 | Delay the slide 4 and 5 loop packets past the timeline packet | open | VPC-D23 |
+| VPC-Q8 | Keep the AWS RAM share on the hub opener slide | open | VPC-D27 |
 
 ## Closed decisions
 
@@ -189,14 +195,53 @@ code_ref: "45e02e6"
 - Rejected: bring back only the loops of slides 5 and 21 - the agent's recommendation; the presenter asked for loops on all possible slides [user].
 - What breaks if ignored: a loop that shows before its line or panel is drawn, or that moves a property the slide timeline tweens, makes a hold flicker; each loop sits inside a group the timeline reveals, or a `gsap.ticker` copies the opacity of the element it rides on.
 
+### VPC-D24: Storyline round 4 - SkyBank, a bank whose engineering teams each own an AWS account
+
+- Decision: every example in the talk is one team of a fictional bank (Mobile App, Payments, Fraud, Lending, Data, a Network team, core banking on premises); the talk opens with the students' one-account lab against the bank's account per team; the everyday openers (two offices, skybridge, city with a central station) are dropped; new slides for CIDR, why not the public internet, security groups; the word and visual outline are rewritten as round 4 in `content/outline.md` and accepted before any slide is rebuilt. Decided by the presenter, 2026-12-10.
+- Why: the two-building example felt forced, and "connect dev and prod" does not show why VPCs in different accounts exist; a company splits accounts by team so teams ship independently without conflicts [user]. A bank separates accounts for isolation and keeps a core system on premises, which motivates the hybrid part [user].
+- Rejected: an online shop (Orders, Payment, Delivery) and a food delivery app - their services could live in one EKS cluster, so separate accounts look unmotivated [user]; keep the everyday openers - the presenter found them forced [user]; build straight from the agent's slide table without an outline round - the presenter chose the outline first [user].
+- What breaks if ignored: a rebuild before the outline is accepted renumbers about 20 slides twice.
+- Closes VPC-Q6: the slide 21 timeline trains go with the city opener.
+
+### VPC-D25: The Nitro part sits inside VPC Peering, after "why not the public internet"
+
+- Decision: the Nitro slides follow the slide on going over the internet, opened by an isometric zoom from an AWS data center to a hall, a row of racks, one rack and one server, then the Nitro Card for VPC; the Nitro recap folds into the peering recap. Decided by the presenter, 2026-12-10.
+- Why: after the peering part, a jump to AWS server hardware broke the flow [user]; the question "how is the bridge private without a cable?" leads into the hardware [agent].
+- Rejected: keep it after the limits of peering - where the jump was felt [user]; at the end of the basics - the presenter chose after the internet slide [user].
+
+### VPC-D26: The talk runs about 40 minutes and keeps every slide
+
+- Decision: 37 slides, about 40 minutes before questions; the Console walkthrough (slide 18) stays. Decided by the presenter, 2026-12-10.
+- Why: the presenter chose the longer talk over cuts [user].
+- Rejected: keep 30 minutes by cutting the walkthrough and folding slides - the presenter chose 40 minutes [user].
+
+### VPC-D27: Transit Gateway part adds centralized egress and the hybrid link to the bank's data center
+
+- Decision: one slide on centralized egress (one egress VPC with NAT gateways and AWS Network Firewall at the hub) and two on the hybrid link (one VPN or Direct Connect attachment on the hub for every VPC; VPN against Direct Connect, Direct Connect primary with VPN backup). Decided by the presenter, 2026-12-10.
+- Why: the hybrid link opens the hybrid cloud aspect of the topic [user]; centralized egress answers the "no shared way out" limit of peering [agent].
+- Rejected: Payments isolated by route tables in place of dev and prod, a slide on security group referencing across the hub, inter-Region peering, Flow Logs and Network Manager - the presenter approved only egress and hybrid [user].
+
+### VPC-D28: A Q&A slide with visuals before the closing slide
+
+- Decision: slide 36 shows "Questions?" with the talk's icons on slow orbits and rising question bubbles; the closing slide with the QR codes stays last. Decided by the presenter, 2026-12-10.
+- Rejected: Q&A merged into the closing slide so the QR codes stay visible - the presenter chose a separate slide [user].
+
+### VPC-D29: Lesson - security group references do work across a transit gateway
+
+- Decision: slides state that security group references work across a transit gateway for VPC attachments in the same Region when the option is on at the gateway and at the attachment, not across Transit Gateway peering and not through Network Firewall inspection. Recorded 2026-12-10 from AWS documentation.
+- Why: the feature exists in the current Transit Gateway guide, so the old wording is false [agent].
+- Believed: rounds 1 to 3 stated "Transit Gateway does not support security group cross-referencing" (facts list, slide 25 beat F3), taken from older comparisons of peering against Transit Gateway.
+- Disproven by: AWS Networking blog "Introducing security group referencing for AWS Transit Gateway" and the Transit Gateway VPC attachment guide, read through AWS Knowledge on 2026-12-10.
+- What breaks if ignored: a false limitation on a slide in front of students; a later edit copying the comparison tables restores it.
+
 ## Open questions
-
-### VPC-Q6: Remove the one-pass timeline trains on slide 21 now that the trains loop
-
-- Question: at the third hold of slide 21 the timeline's own trains run once while the ambient trains (VPC-D23) run beside them, so trains overlap during that beat. Remove the timeline trains?
-- Recommendation [agent]: remove them, re-measure the slide's holds with `derive-holds.mjs` and re-run every gate; keeping them changes nothing but leaves the overlap.
 
 ### VPC-Q7: Start the slide 4 and 5 loop packets only after the timeline packet's beat
 
-- Question: on slides 4 and 5 the loop packet becomes visible as soon as its path shows, so it can run along the same path as the timeline's own packet during that beat; not checked by eye. Delay the loop until that beat ends?
+- Question: on slides 4 and 5 (slides 6 and 7 in outline round 4) the loop packet becomes visible as soon as its path shows, so it can run along the same path as the timeline's own packet during that beat; not checked by eye. Delay the loop until that beat ends?
 - Recommendation [agent]: decide after the presenter views the slides; if the two packets read as clutter, add the delay in `04.gen.mjs` and `05.gen.mjs`.
+
+### VPC-Q8: Keep the AWS RAM share on the hub opener slide
+
+- Question: AWS RAM sharing was not among the approved new Transit Gateway topics (VPC-D27), but the round 4 hub opener (slide 25) shows the Network account sharing the transit gateway through AWS RAM, because a VPC in another account cannot attach without that share. Keep the RAM card on slide 25, or show only the hub and the attachments?
+- Recommendation [agent]: keep it as one beat of the opener, no slide of its own; without it the story has team accounts attaching to a hub they cannot see.

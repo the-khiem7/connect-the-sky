@@ -1,94 +1,53 @@
-// Generates 04.html and 04.js (slide 04, route table in the same isometric world as slide 03). Run: node slide/src/04.gen.mjs
+// Generates 04.html and 04.js (slide 04, isometric VPC). Run: node slide/src/04.gen.mjs
+// Geometry lives in 04.world.mjs (shared with slide 06); edit the numbers there, then regenerate.
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import "../../scripts/iso-theme.mjs";
 import * as K from "../../scripts/iso-kit.mjs";
-import { W, H, CAM3, CAM4, SUBZ, TOPZ, APP, IGW, NET, SUB_A, SUB_B, scene } from "./03.world.mjs";
+import { W, H, CAM3, SUBZ, APP, scene } from "./04.world.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const g = scene("s04");
-const PZ = SUBZ + 14; // packet height above the ground
-const pA = [APP.x, APP.y, PZ], pI = [IGW.x, IGW.y, PZ], pN = [NET.x, NET.y, PZ];
-const pL = [SUB_B.x + SUB_B.w / 2, APP.y, PZ]; // local route target: the private subnet tile
-const off = (a, b) => { const s = K.iso(...a), t = K.iso(...b); return [Math.round(t[0] - s[0]), Math.round(t[1] - s[1])]; };
+const CAM_FINAL = CAM3;
+// Ambient layer (class amb, shown only in the presented deck): two ping rings lying on the subnet under the app.
+const [px, py] = K.iso(APP.x, APP.y, SUBZ);
+const ring = (id) => `<ellipse id="s04-${id}" cx="${px}" cy="${py}" rx="64" ry="37" fill="none" stroke="#ff9900" stroke-width="4"/>`;
+const amb = `<g class="amb" id="s04-ambg" opacity="0">${ring("ping1")}${ring("ping2")}</g>`;
 
-const igw = K.billboard({ id: "s04-igw", ...IGW, z: TOPZ, icon: "res-internet-gateway", size: 96 });
-const igwlbl = K.label({ id: "s04-igwlbl", ...IGW, z: TOPZ, text: "igw", anchor: "end", dx: -60, dy: -34 });
-const [nx, ny] = K.iso(NET.x, NET.y, TOPZ);
-const net = `<g id="s04-net"><rect x="${nx - 120}" y="${ny - 34}" width="240" height="64" rx="32" fill="rgba(10,15,58,0.85)" stroke="#ff9900" stroke-width="3" stroke-dasharray="12 8"/><text x="${nx}" y="${ny + 14}" text-anchor="middle" font-family="Arimo, Arial, sans-serif" font-size="40" font-weight="700" fill="#ff9900">Internet</text></g>`;
-const outPath = `<path id="s04-outpath" d="${K.pathD([pA, pI, pN])}" fill="none" stroke="#ff9900" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.55"/>`;
-const localPath = `<path id="s04-localpath" d="${K.pathD([pA, pL])}" fill="none" stroke="#cbd5f5" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.7"/>`;
-const badgeA = K.billboard({ id: "s04-badgeA", x: 226, y: 236, z: SUBZ, icon: "res-router", size: 72 });
-const badgeB = K.billboard({ id: "s04-badgeB", x: 400, y: 252, z: SUBZ, icon: "res-router", size: 72 });
-const dot = K.packet({ id: "s04-dot", ...{ x: pA[0], y: pA[1], z: pA[2] } });
-// Ambient layer (class amb, presented deck only): one wrapper per path, shown with its path, carrying a packet that keeps travelling it.
-const ambL = `<g class="amb" id="s04-ambL" opacity="0">${K.packet({ id: "s04-pkL", x: pA[0], y: pA[1], z: pA[2] })}</g>`;
-const ambO = `<g class="amb" id="s04-ambO" opacity="0">${K.packet({ id: "s04-pkO", x: pA[0], y: pA[1], z: pA[2] })}</g>`;
+const html = K.svg("s04", W, H, K.defs("s04") + `<g id="s04-cam">` +
+  [g.cloud, g.cloudlbl, g.region, g.regionlbl, g.vpc, g.vpclbl, g.cidr, g.azA, g.azB, g.azAlbl, g.azBlbl, g.subA, g.subB, g.subAlbl, g.subBlbl, g.subBld, amb, g.app, g.applbl].join("\n") +
+  `</g>`) +
+  `<div id="s04-cap"><span class="cidr">10.0.0.0/16</span> is the VPC's address range</div>\n`;
+fs.writeFileSync(path.join(dir, "04.html"), html);
 
-const scn = `<g id="s04-cam">` +
-  `<g opacity="0.12">${g.cloud}</g><g opacity="0.12">${g.region}</g>` +
-  [g.vpc, g.vpclbl, g.cidr, g.azA, g.azB, g.azAlbl, g.azBlbl, g.subA, g.subB, localPath, outPath, g.app, g.applbl, badgeA, badgeB, net, igw, igwlbl, ambL, ambO, dot].join("\n") + `</g>`;
-
-const card = `<div id="s04-rt" class="sm-rt" style="left:1048px;top:150px;width:680px">
-  <div class="rt-head"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');"></span>Route table</div>
-  <table><thead><tr><th>Destination</th><th>Target</th></tr></thead><tbody>
-    <tr id="s04-row1"><td>10.0.0.0/16</td><td>local</td></tr>
-    <tr id="s04-row2"><td>0.0.0.0/0</td><td>igw</td></tr>
-  </tbody></table>
-  <p id="s04-igwnote" class="rt-note">igw = internet gateway</p>
-</div>
-<div id="s04-note" class="pill"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');"></span>One route table per subnet</div>
-`;
-fs.writeFileSync(path.join(dir, "04.html"), K.svg("s04", W, H, K.defs("s04") + scn) + card);
-
-const [a1x, a1y] = off(pA, pI), [a2x, a2y] = off(pA, pN), [lx, ly] = off(pA, pL);
-const o = "immediateRender: false";
-const run = (at) => `
-tl.fromTo(S + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.08, ${o} }, ${at});
-tl.fromTo(S + "-dot", { x: 0, y: 0 }, { x: ${a1x}, y: ${a1y}, duration: 0.55, ease: "none", ${o} }, ${at});
-tl.fromTo(S + "-dot", { x: ${a1x}, y: ${a1y} }, { x: ${a2x}, y: ${a2y}, duration: 0.3, ease: "none", ${o} }, ${at + 0.55});
-tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.08, ${o} }, ${at + 0.85});`;
-const runLocal = (at) => `
-tl.fromTo(S + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.08, ${o} }, ${at});
-tl.fromTo(S + "-dot", { x: 0, y: 0 }, { x: ${lx}, y: ${ly}, duration: 0.7, ease: "none", ${o} }, ${at});
-tl.fromTo(S + "-dot", { opacity: 1 }, { opacity: 0, duration: 0.08, ${o} }, ${at + 0.7});`;
-const c3 = CAM3, c4 = CAM4;
+const e = "ease: \"power2.out\"";
 const js = `// Generated by 04.gen.mjs; edit the generator, not this file.
-tl.set(S + "-dot", { x: 0, y: 0, opacity: 0 }, 0);
-// The camera starts where slide 03 ended and glides left and out to make room for the card
-tl.fromTo(S + "-cam", { x: ${c3.x}, y: ${c3.y}, scale: ${c3.scale}, svgOrigin: "0 0" }, { x: ${c4.x}, y: ${c4.y}, scale: ${c4.scale}, svgOrigin: "0 0", duration: 1.0, ease: "power2.inOut" }, 0.2);
-beat(2); // route table card with the local route; a packet takes the local route to the other subnet
-tl.fromTo(S + "-rt", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" }, 1.7);
-tl.fromTo(S + "-localpath", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.2);
-tl.fromTo(S + "-row1 td", { backgroundColor: "rgba(255,153,0,0)" }, { backgroundColor: "rgba(255,153,0,0.25)", duration: 0.5 }, 2.3);${runLocal(2.5)}
-beat(3); // 0.0.0.0/0 -> igw, the gateway stands on the VPC edge, the packet goes out
-tl.fromTo(S + "-row1 td", { backgroundColor: "rgba(255,153,0,0.25)" }, { backgroundColor: "rgba(255,153,0,0)", duration: 0.4, immediateRender: false }, 3.7);
-tl.fromTo(S + "-row2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 3.7);
-tl.fromTo(S + "-row2 td", { backgroundColor: "rgba(255,153,0,0)" }, { backgroundColor: "rgba(255,153,0,0.35)", duration: 0.5 }, 4.1);
-tl.fromTo(S + "-igwnote", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 4.3);
-tl.fromTo(S + "-igw", { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.5)" }, 3.8);
-tl.fromTo(S + "-igwlbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.3);
-tl.fromTo(S + "-net", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 4.0);
-tl.fromTo(S + "-outpath", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 4.0);${run(4.5)}
-beat(4); // one route table per subnet
-tl.fromTo(S + "-note", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 5.7);
-tl.fromTo(S + "-badgeA", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 6.4);
-tl.fromTo(S + "-badgeB", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 6.7);
+const rise = (id, at, dy = 40, dur = 0.7) => tl.fromTo(S + "-" + id, { opacity: 0, y: dy }, { opacity: 1, y: 0, duration: dur, ${e} }, at);
+const fade = (id, at, dur = 0.5) => tl.fromTo(S + "-" + id, { opacity: 0 }, { opacity: 1, duration: dur, ease: "power1.out" }, at);
+// Beat 1 (rest at F1 1.5): wide shot, AWS Cloud and the Region slab
+rise("cloud", 0.3, 40, 0.7); fade("cloudlbl", 0.8);
+rise("region", 0.7, 40, 0.7); fade("regionlbl", 1.1);
+beat(2); // the VPC slab rises, its label and CIDR appear
+rise("vpc", 1.7, 60, 0.8); fade("vpclbl", 2.4);
+tl.fromTo(S + "-cidr", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.6, ${e} }, 2.8);
+beat(3); // two AZ zones, a public and a private subnet tile
+fade("azA", 3.6, 0.6); fade("azB", 3.9, 0.6); fade("azAlbl", 4.2); fade("azBlbl", 4.4);
+rise("subA", 4.4, 30, 0.6); rise("subB", 4.7, 30, 0.6); fade("subAlbl", 5.0); fade("subBlbl", 5.2); fade("subBld", 5.2);
+beat(4); // the EC2 instance drops in, "your app"
+tl.fromTo(S + "-app", { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.7, ease: "back.out(1.6)" }, 5.7);
+fade("applbl", 6.5, 0.6);
+beat(5); // the camera zooms in on the VPC; the Cloud and Region step back
+tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: ${CAM_FINAL.x}, y: ${CAM_FINAL.y}, scale: ${CAM_FINAL.scale}, svgOrigin: "0 0", duration: 1.4, ease: "power3.inOut" }, 7.7);
+["cloud", "region"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0.12, duration: 0.9, immediateRender: false }, 7.8));
+["cloudlbl", "regionlbl", "subAlbl", "subBlbl", "subBld"].forEach((k) => tl.fromTo(S + "-" + k, { opacity: 1 }, { opacity: 0, duration: 0.6, immediateRender: false }, 7.8));
+tl.fromTo(S + "-cap", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ${e} }, 8.7);
 `;
 fs.writeFileSync(path.join(dir, "04.js"), js);
-const live = `// Generated by 04.gen.mjs; edit the generator, not this file. Packets keep taking the two routes: local to the other subnet, 0.0.0.0/0 out through the igw.
-const follow = (amb, src) => { const a = document.querySelector(S + amb), p = document.querySelector(S + src); gsap.ticker.add(() => { a.style.opacity = gsap.getProperty(p, "opacity"); }); };
-follow("-ambL", "-localpath"); follow("-ambO", "-outpath"); // a packet shows only once its path is drawn
-const loop = (id, legs, gap, delay) => {
-  const t = gsap.timeline({ repeat: forever, repeatDelay: gap, delay });
-  t.set(S + id, { x: 0, y: 0, opacity: 0 });
-  t.to(S + id, { opacity: 1, duration: 0.15, ease: "none" });
-  legs.forEach((l, i) => t.to(S + id, { x: l[0], y: l[1], duration: l[2], ease: "none" }, i ? ">" : "<"));
-  t.to(S + id, { opacity: 0, duration: 0.15, ease: "none" }, "-=0.15");
-};
-loop("-pkL", [[${lx}, ${ly}, 1.5]], 0.6, 0);
-loop("-pkO", [[${a1x}, ${a1y}, 1.1], [${a2x}, ${a2y}, 0.8]], 0.7, 1);
+const live = `// Generated by 04.gen.mjs; edit the generator, not this file. Ping rings spread from the app across its subnet.
+const ambg = document.querySelector(S + "-ambg"), app = document.querySelector(S + "-app");
+gsap.ticker.add(() => { ambg.style.opacity = gsap.getProperty(app, "opacity"); }); // rings appear with the app
+["ping1", "ping2"].forEach((k, i) => gsap.fromTo(S + "-" + k, { scale: 0.3, opacity: 0.85, transformOrigin: "50% 50%" }, { scale: 2, opacity: 0, transformOrigin: "50% 50%", duration: 2, ease: "power1.out", repeat: forever, delay: i * 1 }));
 `;
 fs.writeFileSync(path.join(dir, "04.live.js"), live);
-console.log("04: html + js written");
+console.log("03: html + js written");

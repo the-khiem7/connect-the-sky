@@ -1,17 +1,8 @@
-/* Recap bento board: one 6 x 3 grid in the 1728 x 760 body, 20 px gutters, shared by the five recap slides */
-#s06 .bento { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); gap: 20px; }
-#s06 .rt { border-radius: 28px; background: rgba(255, 255, 255, 0.075); border: 1px solid rgba(255, 255, 255, 0.12); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-width: 0; min-height: 0; }
-#s06 .rt.hero { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 153, 0, 0.55); padding: 20px 20px 24px; }
-#s06 .art { position: relative; width: 522px; height: 330px; margin-top: 12px; }
-#s06 .art svg { position: absolute; left: 0; top: 0; }
-#s06 .ico { display: block; flex: none; background-size: contain; background-repeat: no-repeat; background-position: center; }
-#s06 .fg { font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; padding-bottom: 4px; }
-#s06 .cp { font-size: 30px; line-height: 1.15; color: #cbd5f5; }
-#s06 .hero .cp { color: #fff; font-weight: 700; }
-#s06 .fg.c1 { background: linear-gradient(90deg, #ff9900, #f08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-#s06 .fg.c2 { background: linear-gradient(90deg, #8c4fff, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-#s06 .fg.c3 { background: linear-gradient(90deg, #3ddc84, #01a88d); -webkit-background-clip: text; background-clip: text; color: transparent; }
-#s06 .fg.c4 { background: linear-gradient(90deg, #01a88d, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-#s06 .fg.c5 { background: linear-gradient(90deg, #f08bff, #8c4fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-#s06 .fg.green { color: #3ddc84; }
-#s06 .fg.red { color: #ff5c5c; }
+#s06 #s06-svg text { font-family: "Arimo", Arial, sans-serif; }
+#s06 .sm-rt { padding: 20px 32px 24px; box-sizing: border-box; }
+#s06 .sm-rt th { font-size: 40px; padding: 0 40px 8px 12px; }
+#s06 .sm-rt td { padding: 8px 40px 8px 12px; }
+#s06 .rt-head { display: flex; align-items: center; gap: 12px; font-size: 40px; font-weight: 700; margin-bottom: 8px; }
+#s06 .rt-note { margin: 8px 0 0 12px; font-size: 40px; color: #cbd5f5; }
+#s06 .pill { position: absolute; left: 1048px; top: 560px; width: 680px; box-sizing: border-box; padding: 14px 28px; border: 2px solid rgba(255,255,255,0.18); border-radius: 16px; background: rgba(255,255,255,0.06); font-size: 40px; line-height: 1.2; display: flex; align-items: center; gap: 16px; }
+#s06 .ico { display: block; flex: none; width: 48px; height: 48px; background-size: contain; background-repeat: no-repeat; background-position: center; }

@@ -1,11 +1,11 @@
 {
-  "label": "CIDR overlap",
+  "label": "Peering",
   "layout": "content",
-  "title": "Overlapping address ranges make peering impossible, so plan CIDR blocks first",
+  "title": "A VPC peering joins two VPCs like one network",
+  "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "titleLines": 2,
-  "notes": "Two identical ranges cannot be peered. Re-address one side, then the line connects. Plan the CIDR blocks first.",
+  "notes": "A peering connection joins two VPCs over private IPs, in one or two accounts and Regions, and the traffic stays on the AWS backbone. Build the bridge, send packets across, then zoom to it.",
   "kicker": "VPC Peering"
 }

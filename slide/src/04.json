@@ -1,11 +1,11 @@
 {
-  "label": "Route table",
+  "label": "VPC",
   "layout": "content",
-  "title": "The route table decides where packets leave a subnet",
+  "title": "Your app already lives in a private network: a VPC",
   "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "notes": "The route table is the signpost: local keeps traffic inside the VPC, 0.0.0.0/0 to the internet gateway sends everything else out. Every subnet is tied to one route table.",
+  "notes": "Everything you deploy already sits inside a VPC: a private network with its own address range, split into subnets across Availability Zones. Zoom: the CIDR block is the VPC's address range.",
   "kicker": "Basics"
 }

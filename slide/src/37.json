@@ -1,0 +1,10 @@
+{
+  "label": "Closing",
+  "layout": "closing",
+  "title": "Start with a bridge, grow into a hub",
+  "background": {
+    "file": "light-sweep.svg"
+  },
+  "notes": "Thank the audience, repeat the takeaway, point to the QR codes for LinkedIn and GitHub.",
+  "freeLayout": true
+}

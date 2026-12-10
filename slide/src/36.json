@@ -1,0 +1,10 @@
+{
+  "label": "Q&A",
+  "layout": "opener",
+  "kicker": "Questions",
+  "title": "Questions?",
+  "background": {
+    "css": "bloom"
+  },
+  "freeLayout": true
+}

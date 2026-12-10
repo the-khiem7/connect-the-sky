@@ -1,11 +1,11 @@
 {
-  "label": "TGW route tables",
-  "layout": "content",
-  "title": "Route tables keep dev and prod apart on one hub",
+  "label": "Recap 3",
+  "layout": "recap",
+  "kicker": "Recap - limits",
+  "title": "Peering: not transitive, no shared way out",
+  "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "notes": "Association says which table a VPC uses; propagation says which routes a table learns. Dev and prod cannot reach each other but both reach shared services.",
-  "kicker": "Transit Gateway",
-  "titleLines": 1
+  "notes": "Recap: peering is not transitive, there is no shared way out, and a mesh grows as n(n-1)/2."
 }

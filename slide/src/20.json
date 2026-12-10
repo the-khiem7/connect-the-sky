@@ -1,11 +1,11 @@
 {
-  "label": "Recap 4",
-  "layout": "recap",
-  "kicker": "Recap - Nitro",
-  "title": "Nitro moves VPC networking onto a card",
+  "label": "Not transitive",
+  "layout": "content",
+  "title": "Peering is not transitive: A cannot reach C via B",
   "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "notes": "Recap of the Nitro part: networking runs on a dedicated card, the host CPU stays yours, and the card encrypts traffic within a VPC and between peered VPCs but not through a transit gateway."
+  "notes": "Peering is not transitive: A reaches B and B reaches C, but A cannot reach C through B; the packet stops on B. If A needs C, it needs its own peering.",
+  "kicker": "Limits"
 }

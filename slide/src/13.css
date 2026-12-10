@@ -1,4 +1,32 @@
-#s13 #s13-svg text { font-family: "Arimo", Arial, sans-serif; }
-#s13 .slot { position: absolute; left: 0; right: 0; top: 6px; z-index: 2; margin: 0; text-align: center; font-size: 52px; font-weight: 700; line-height: 62px; color: #fff; opacity: 0; }
-#s13 .slot.red { color: #ff5c5c; }
-#s13 #s13-svg { -webkit-mask-image: linear-gradient(to right, transparent, #000 90px, #000 calc(100% - 90px), transparent), linear-gradient(to bottom, transparent, #000 60px, #000 calc(100% - 60px), transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 90px, #000 calc(100% - 90px), transparent), linear-gradient(to bottom, transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-composite: intersect; }
+#s13 #s13-ena-box {
+  position: absolute;
+  left: 1250px;
+  top: 385px;
+  width: 440px;
+  height: 230px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 3px solid #3ddc84;
+  background: rgba(13, 19, 48, 0.92);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+}
+#s13 .s13-ena-text {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+#s13 .s13-ena {
+  color: #ff9900;
+}
+#s13 #s13-svg text {
+  font-family: "Arimo", Arial, sans-serif;
+}
+#s13 #s13-svg {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 36px);
+}

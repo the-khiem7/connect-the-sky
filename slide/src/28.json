@@ -1,11 +1,11 @@
 {
-  "label": "Decide",
+  "label": "TGW route tables",
   "layout": "content",
-  "title": "Count your VPCs, check whether traffic must pass through, then pick",
+  "title": "Route tables keep dev and prod apart on one hub",
   "background": {
-    "css": "navy"
+    "css": "slate"
   },
-  "titleLines": 2,
-  "notes": "Walk the table: few VPCs and no transit means peering; many VPCs or pass-through traffic means Transit Gateway; dev/prod separation uses Transit Gateway route tables.",
-  "kicker": "Choosing"
+  "notes": "Association says which table a VPC uses; propagation says which routes a table learns. Dev and prod cannot reach each other but both reach shared services.",
+  "kicker": "Transit Gateway",
+  "titleLines": 1
 }

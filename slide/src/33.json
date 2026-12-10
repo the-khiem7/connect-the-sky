@@ -1,0 +1,11 @@
+{
+  "label": "Recap 5",
+  "layout": "recap",
+  "kicker": "Recap - Transit Gateway",
+  "title": "Transit Gateway: one hub for every VPC",
+  "titleLines": 1,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "One hub with one attachment per VPC, transitive routing, and route tables that separate environments."
+}

@@ -1,11 +1,10 @@
 {
-  "label": "Recap 2",
-  "layout": "recap",
-  "kicker": "Recap - peering",
-  "title": "Peering: a bridge with routes on both sides",
-  "titleLines": 1,
+  "label": "Data center",
+  "layout": "content",
+  "kicker": "Under the hood",
+  "title": "The bridge is not a cable: it lives in AWS hardware",
   "background": {
-    "css": "slate"
-  },
-  "notes": "Three takeaways of part 2: a private bridge, routes on both sides, no overlapping ranges."
+    "css": "violet",
+    "overlay": "cubes.svg"
+  }
 }

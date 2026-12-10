@@ -1,11 +1,11 @@
 {
-  "label": "Mesh to hub",
+  "label": "Mesh",
   "layout": "content",
-  "title": "Transit Gateway: one hub, one attachment per VPC",
+  "title": "Each new VPC needs a peering to every other VPC",
   "background": {
-    "css": "slate"
+    "css": "sweep"
   },
-  "notes": "10 VPCs need 45 peering links but only 10 attachments to a Transit Gateway. Up to 5,000 attachments per Region.",
-  "kicker": "Transit Gateway",
+  "notes": "Without transit, every VPC needs a peering to every other VPC: 4 VPCs need 6, 10 need 45, 20 need 190. The count grows as n(n-1)/2, and every route table is edited by hand.",
+  "kicker": "Limits",
   "titleLines": 1
 }

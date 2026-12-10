@@ -1,11 +1,9 @@
 {
-  "label": "Anti-pattern",
+  "label": "Security group",
   "layout": "content",
-  "title": "AWS calls multi-VPC peering an anti-pattern",
+  "kicker": "VPC Peering",
+  "title": "A route opens the road; the security group decides who gets in",
   "background": {
-    "css": "navy"
-  },
-  "titleLines": 1,
-  "notes": "AWS Well-Architected REL02-BP04 treats peering more than two VPCs as an anti-pattern. Quota: 50 peerings per VPC, adjustable up to 125.",
-  "kicker": "Limits"
+    "css": "slate"
+  }
 }

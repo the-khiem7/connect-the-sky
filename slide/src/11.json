@@ -1,11 +1,9 @@
 {
-  "label": "Console",
+  "label": "Over the internet",
   "layout": "content",
-  "title": "Creating a peering takes three steps in the console: request, accept, route",
+  "kicker": "VPC Peering",
+  "title": "Going over the internet works, but opens Payments to the world",
   "background": {
-    "css": "slate"
-  },
-  "titleLines": 2,
-  "notes": "Optional console walkthrough on mock screens: create the request, accept it, add the route. Skip when short on time.",
-  "kicker": "VPC Peering"
+    "css": "sweep"
+  }
 }

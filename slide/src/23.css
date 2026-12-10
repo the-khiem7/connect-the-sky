@@ -1,7 +1,7 @@
-#s23 #s23-svg text { font-family: "Arimo", Arial, sans-serif; }
-#s23 #s23-rt { left: 820px; top: 50px; width: 860px; box-sizing: border-box; padding: 28px 40px 32px; border-color: #8c4fff; border-width: 3px; opacity: 0; }
-#s23 .s23-rt-title { display: flex; align-items: center; gap: 16px; font-size: 48px; font-weight: 700; margin-bottom: 18px; }
-#s23 .s23-rt-title .ico { display: block; flex: none; width: 64px; height: 64px; background: url('assets/aws-icons/res-router.svg') center / contain no-repeat; }
-#s23 .s23-row { display: flex; gap: 40px; font-family: "Consolas", "Courier New", monospace; font-size: 44px; line-height: 68px; }
-#s23 .s23-row span:first-child { width: 330px; color: #ff9900; }
-#s23 .s23-cap { margin-top: 18px; font-size: 40px; line-height: 1.2; color: #cbd5f5; }
+#s23 .s23-stage { position: absolute; inset: 0; }
+#s23 .s23-card { position: absolute; left: 64px; top: 10px; width: 1600px; height: 520px; box-sizing: border-box; border-radius: 48px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)); border: 1px solid rgba(255, 255, 255, 0.2); }
+#s23 .s23-tag { position: absolute; left: 80px; top: 96px; margin: 0; font-size: 44px; font-weight: 700; color: #ff9900; }
+#s23 .s23-quote { position: absolute; left: 80px; top: 192px; width: 1440px; margin: 0; font-size: 100px; line-height: 1.1; font-weight: 700; color: #fff; }
+#s23 .s23-chips { position: absolute; left: 64px; top: 580px; width: 1600px; display: flex; gap: 40px; }
+#s23 .s23-chip { margin: 0; padding: 18px 44px; border-radius: 80px; border: 3px solid #7aa116; background: rgba(122, 161, 22, 0.18); font-size: 48px; color: #fff; }
+#s23 .s23-big { font-size: 64px; font-weight: 700; color: #ff9900; }

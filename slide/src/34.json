@@ -1,0 +1,11 @@
+{
+  "label": "Cost",
+  "layout": "content",
+  "title": "Peering costs less in dollars; the hub pays back in effort as VPCs grow",
+  "background": {
+    "css": "navy"
+  },
+  "titleLines": 2,
+  "notes": "Same traffic, different cost shape. Peering: $10 at 3 or 10 VPCs, but 3 then 45 links to manage. Transit Gateway: $183 then $541, but 3 then 10 attachments. Close on: pay in dollars, or pay in effort.",
+  "kicker": "Choosing"
+}

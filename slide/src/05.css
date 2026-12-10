@@ -1,6 +1,0 @@
-#s05 #s05-svg text { font-family: "Arimo", Arial, sans-serif; }
-#s05 .rt { box-sizing: border-box; padding: 12px 24px 14px; width: 584px; opacity: 0; }
-#s05 .rt-head { display: flex; align-items: center; gap: 12px; font-size: 40px; font-weight: 700; margin-bottom: 6px; }
-#s05 .rt-row { display: flex; gap: 40px; font-family: "Consolas", "Courier New", monospace; font-size: 40px; line-height: 52px; }
-#s05 .nort { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 56px; font-weight: 700; line-height: 1.2; color: #ff5c5c; opacity: 0; }
-#s05 .ico { display: block; flex: none; width: 48px; height: 48px; background-size: contain; background-repeat: no-repeat; background-position: center; }

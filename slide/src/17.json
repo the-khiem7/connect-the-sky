@@ -1,11 +1,11 @@
 {
-  "label": "Recap 3",
-  "layout": "recap",
-  "kicker": "Recap - limits",
-  "title": "Peering: not transitive, no shared way out",
-  "titleLines": 1,
+  "label": "CIDR overlap",
+  "layout": "content",
+  "title": "Overlapping address ranges make peering impossible, so plan CIDR blocks first",
   "background": {
     "css": "slate"
   },
-  "notes": "Recap: peering is not transitive, there is no shared way out, and a mesh grows as n(n-1)/2."
+  "titleLines": 2,
+  "notes": "Two identical ranges cannot be peered. Re-address one side, then the line connects. Plan the CIDR blocks first.",
+  "kicker": "VPC Peering"
 }

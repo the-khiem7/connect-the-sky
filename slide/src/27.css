@@ -1,17 +1,7 @@
-#s27 .s27-col{position:absolute;top:0;width:840px;height:440px;border:2px solid rgba(255,255,255,.18);border-radius:24px;background:rgba(255,255,255,.06);box-sizing:border-box;padding:24px 32px}
-#s27 .s27-head{margin:0 0 16px;font-size:52px;font-weight:700;color:#fff}
-#s27 .s27-row{display:flex;align-items:center;height:96px}
-#s27 .s27-lab{width:190px;font-size:40px;color:#cbd5f5}
-#s27 .s27-track{width:440px;height:44px;display:block}
-#s27 .s27-bar{display:block;height:44px;border-radius:6px;transform-origin:0 50%}
-#s27 .s27-peer{background:#7aa116}
-#s27 .s27-tgw{background:#8c4fff}
-#s27 .s27-val{margin-left:16px;font-size:44px;font-weight:700;color:#fff}
-#s27 .s27-conn{margin-top:36px;display:flex;gap:20px}
-#s27 .s27-chip{font-size:40px;font-weight:700;color:#fff;padding:10px 22px;border-radius:14px;border:3px solid}
-#s27 .s27-peer-c{border-color:#7aa116}
-#s27 .s27-tgw-c{border-color:#8c4fff}
-#s27 #s27-take{position:absolute;left:0;right:0;top:492px;margin:0;font-size:56px;font-weight:700;color:#ff9900;text-align:center}
-#s27 #s27-cap{position:absolute;left:0;right:0;top:590px;margin:0;font-size:32px;color:#cbd5f5;text-align:center}
-#s27 .s27-track{position:relative}
-#s27 .s27-glint{position:absolute;left:0;top:0;width:40px;height:44px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none}
+#s27 #s27-svg text { font-family: "Arimo", Arial, sans-serif; }
+#s27 #s27-rt { left: 820px; top: 50px; width: 860px; box-sizing: border-box; padding: 28px 40px 32px; border-color: #8c4fff; border-width: 3px; opacity: 0; }
+#s27 .s27-rt-title { display: flex; align-items: center; gap: 16px; font-size: 48px; font-weight: 700; margin-bottom: 18px; }
+#s27 .s27-rt-title .ico { display: block; flex: none; width: 64px; height: 64px; background: url('assets/aws-icons/res-router.svg') center / contain no-repeat; }
+#s27 .s27-row { display: flex; gap: 40px; font-family: "Consolas", "Courier New", monospace; font-size: 44px; line-height: 68px; }
+#s27 .s27-row span:first-child { width: 330px; color: #ff9900; }
+#s27 .s27-cap { margin-top: 18px; font-size: 40px; line-height: 1.2; color: #cbd5f5; }

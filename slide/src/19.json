@@ -1,11 +1,11 @@
 {
-  "label": "Encryption",
-  "layout": "content",
-  "title": "The Nitro card encrypts traffic between peered VPCs, but not through a transit gateway",
+  "label": "Recap 2",
+  "layout": "recap",
+  "kicker": "Recap - peering",
+  "title": "Peering: a bridge with routes on both sides",
+  "titleLines": 1,
   "background": {
-    "css": "violet"
+    "css": "slate"
   },
-  "titleLines": 2,
-  "notes": "AES-256-GCM in transit applies within the same VPC and between peered VPCs on supported instance types. Traffic that passes through a transit gateway (or a load balancer) is not encrypted by the card.",
-  "kicker": "Under the hood"
+  "notes": "Three takeaways of part 2: a private bridge, routes on both sides, no overlapping ranges."
 }

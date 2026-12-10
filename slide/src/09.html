@@ -1,40 +1,38 @@
-<div id="s09-fig" style="position:absolute;left:0;top:14px;width:1728px;height:700px">
-  <svg width="528" height="16" viewBox="0 0 528 16" style="position:absolute;left:600px;top:168px">
-    <line id="s09-pend" x1="0" y1="8" x2="528" y2="8" pathLength="1" stroke="#cbd5f5" stroke-width="6" stroke-dasharray="0.025 0.02" opacity="0"/>
-    <line id="s09-line" x1="0" y1="8" x2="528" y2="8" pathLength="1" stroke="#fff" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
-  </svg>
-  <div class="sm-group" id="s09-vpcA" style="left:40px;top:0;width:560px;height:352px">
-    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>dev</span></div>
-    <div class="cidr" style="top:92px">10.0.0.0/16</div>
-    <div class="itile" style="left:232px;top:196px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
-  </div>
-  <div class="sm-group" id="s09-vpcB" style="left:1128px;top:0;width:560px;height:352px">
-    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>prod</span></div>
-    <div class="cidr" style="top:92px">10.1.0.0/16</div>
-    <div class="itile" style="left:232px;top:196px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
-  </div>
-  <div class="itile" id="s09-tile" style="left:808px;top:120px;width:112px;height:112px"><img src="assets/aws-icons/res-vpc-peering.svg" width="84" height="84" alt="VPC peering connection"></div>
-  <div class="sm-rt" id="s09-rtA" style="left:40px;top:392px">
-    <div class="rt-title">Route table</div>
-    <table><tbody>
-      <tr><td>10.0.0.0/16</td><td class="tg">local</td></tr>
-      <tr class="new" id="s09-rowA"><td>10.1.0.0/16</td><td class="tg">pcx-1a2b</td></tr>
-    </tbody></table>
-  </div>
-  <div class="sm-rt" id="s09-rtB" style="left:1128px;top:392px">
-    <div class="rt-title">Route table</div>
-    <table><tbody>
-      <tr><td>10.1.0.0/16</td><td class="tg">local</td></tr>
-      <tr class="new" id="s09-rowB"><td>10.0.0.0/16</td><td class="tg">pcx-1a2b</td></tr>
-    </tbody></table>
-  </div>
-  <div class="badge b-req" id="s09-b1" style="left:660px;top:264px">Request sent</div>
-  <div class="badge b-req" id="s09-b2" style="left:660px;top:336px">Accepted</div>
-  <div class="badge b-ok" id="s09-b3" style="left:660px;top:408px">Round trip works</div>
-  <svg class="xmark" id="s09-x1" width="56" height="56" viewBox="0 0 64 64" style="left:632px;top:148px"><path d="M10 10L54 54M54 10L10 54" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
-  <svg class="xmark" id="s09-x2" width="56" height="56" viewBox="0 0 64 64" style="left:1040px;top:148px"><path d="M10 10L54 54M54 10L10 54" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
-  <div class="sm-packet pkt" id="s09-pk" style="left:0;top:158px"></div>
-  <div class="amb" id="s09-ambAB" style="opacity:0"><div class="sm-packet pkt" id="s09-pkAB" style="left:0;top:158px"></div></div>
-  <div class="amb" id="s09-ambBA" style="opacity:0"><div class="sm-packet pkt" id="s09-pkBA" style="left:0;top:158px"></div></div>
-  <div class="note" id="s09-note"><span>Security groups still apply</span></div>
-</div>
+<div id="s09-kicker" style="position:absolute;left:120px;top:400px;font-size:44px;font-weight:700;color:#ff9900;letter-spacing:2px">VPC PEERING</div>
+<div id="s09-claim" style="position:absolute;left:120px;top:480px;width:880px;font-size:64px;font-weight:700;line-height:1.15;color:#fff;text-wrap:balance">A private bridge between two buildings beats going out through the street</div>
+<svg id="s09-art" viewBox="0 0 840 720" width="840" height="720" style="position:absolute;left:1020px;top:170px" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="s09-street" opacity="0.35">
+    <path d="M0 640 H840" stroke="#cbd5f5" stroke-width="4"/>
+    <path d="M0 700 H840" stroke="#cbd5f5" stroke-width="4"/>
+    <path d="M0 670 H840" stroke="#cbd5f5" stroke-width="3" stroke-dasharray="30 24"/>
+    <rect x="80" y="650" width="90" height="34" rx="12" stroke="#cbd5f5" stroke-width="4"/>
+    <rect x="360" y="650" width="90" height="34" rx="12" stroke="#cbd5f5" stroke-width="4"/>
+    <rect x="640" y="650" width="90" height="34" rx="12" stroke="#cbd5f5" stroke-width="4"/>
+  </g>
+  <rect id="s09-bldL" x="40" y="140" width="240" height="480" pathLength="1" stroke="#fff" stroke-width="5" fill="rgba(255,255,255,0.05)" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <rect id="s09-bldR" x="560" y="220" width="240" height="400" pathLength="1" stroke="#fff" stroke-width="5" fill="rgba(255,255,255,0.05)" stroke-dasharray="1" stroke-dashoffset="1"/>
+  <g id="s09-wins" stroke="#cbd5f5" stroke-width="4" opacity="0">
+    <rect x="80" y="190" width="50" height="50"/><rect x="190" y="190" width="50" height="50"/>
+    <rect x="80" y="430" width="50" height="50"/><rect x="190" y="430" width="50" height="50"/>
+    <rect x="80" y="530" width="50" height="50"/><rect x="190" y="530" width="50" height="50"/>
+    <rect x="600" y="270" width="50" height="50"/><rect x="710" y="270" width="50" height="50"/>
+    <rect x="600" y="440" width="50" height="50"/><rect x="710" y="440" width="50" height="50"/>
+    <rect x="600" y="530" width="50" height="50"/><rect x="710" y="530" width="50" height="50"/>
+  </g>
+  <g id="s09-bridge">
+    <rect id="s09-tubefill" x="280" y="300" width="280" height="80" rx="14" fill="rgba(255,153,0,0.12)" stroke="none" opacity="0"/>
+    <rect id="s09-tube" x="280" y="300" width="280" height="80" rx="14" pathLength="1" stroke="#ff9900" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <g id="s09-mull" stroke="#ff9900" stroke-width="3" opacity="0">
+      <path d="M350 300 V380"/><path d="M420 300 V380"/><path d="M490 300 V380"/>
+      <circle class="amb" id="s09-pkR" cx="296" cy="322" r="8" fill="#ff9900" stroke="none"/><circle class="amb" id="s09-pkL" cx="544" cy="358" r="8" fill="#ff9900" stroke="none"/>
+    </g>
+  </g>
+  <g id="s09-walker" transform="translate(0 0)" opacity="0">
+    <g id="s09-walkerbody" stroke="#fff" stroke-width="5">
+      <circle cx="0" cy="-60" r="10" fill="#fff"/>
+      <path d="M0 -48 V-24"/>
+      <path d="M0 -42 L-12 -30"/><path d="M0 -42 L12 -30"/>
+      <path d="M0 -24 L-10 -4"/><path d="M0 -24 L10 -4"/>
+    </g>
+  </g>
+</svg>

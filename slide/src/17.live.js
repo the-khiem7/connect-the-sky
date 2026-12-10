@@ -1,2 +1,12 @@
-// One slow packet climbs the dashed A-to-C arc, turns red and fades before it reaches C: not transitive.
-gsap.fromTo(S + "-amb", { x: 0, y: 0, opacity: 0, fill: "#ff9900" }, { keyframes: [{ opacity: 1, duration: 0.3, ease: "none" }, { x: 39, y: -23, duration: 0.5, ease: "none" }, { x: 78, y: -42, duration: 0.5, ease: "none" }, { x: 116, y: -55, duration: 0.5, ease: "none" }, { x: 155, y: -62, duration: 0.5, ease: "none" }, { x: 194, y: -65, duration: 0.5, ease: "none" }, { fill: "#ff5c5c", duration: 0.2, ease: "none" }, { opacity: 0, duration: 0.3, ease: "none" }], repeat: forever, repeatDelay: 1.4 });
+// Once the ranges are fixed and the line is solid, packets flow both ways over the peering line, in two lanes.
+var ambg = document.querySelector(S + "-ambg"), tile = document.querySelector(S + "-tile");
+gsap.ticker.add(function () { ambg.style.opacity = Math.max(0, (gsap.getProperty(tile, "opacity") - 0.35) / 0.65); }); // tile goes 0.35 -> 1 when the line connects
+var lane = function (id, x0, x1, delay) {
+  var t = gsap.timeline({ repeat: forever, repeatDelay: 0.5, delay: delay });
+  t.set(S + id, { x: x0, opacity: 0 });
+  t.to(S + id, { opacity: 1, duration: 0.2, ease: "none" });
+  t.to(S + id, { x: x1, duration: 1.6, ease: "none" }, "<");
+  t.to(S + id, { opacity: 0, duration: 0.2, ease: "none" }, "-=0.2");
+};
+lane("-pkAB", 582, 1110, 0);
+lane("-pkBA", 1110, 582, 0.9);

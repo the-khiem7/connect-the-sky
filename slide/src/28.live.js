@@ -1,2 +1,2 @@
-// A slow ping ring on each pick's icon, the answer the row gives. Rows reveal first, so a ring never shows before its row.
-gsap.fromTo(S + " .s28-ping", { scale: 1, opacity: 0.8 }, { scale: 1.35, opacity: 0, duration: 2.4, ease: "power1.out", repeat: forever });
+// A ping ring on the ground around the Transit Gateway platform: one hub for both tables (ry = 0.58 rx, the iso ground plane).
+gsap.fromTo(S + "-ping", { attr: { rx: 177, ry: 102 }, opacity: 0.7 }, { attr: { rx: 330, ry: 190 }, opacity: 0, duration: 1.8, ease: "power1.out", repeat: forever });

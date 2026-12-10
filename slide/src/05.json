@@ -1,11 +1,9 @@
 {
-  "label": "Isolated",
+  "label": "CIDR",
   "layout": "content",
-  "title": "Two VPCs cannot talk by default, even in one account",
-  "titleLines": 1,
+  "kicker": "Basics",
+  "title": "The number after the slash says how many addresses you get",
   "background": {
     "css": "slate"
-  },
-  "notes": "Out of the box a VPC is an island: the packet from A has no route to B, so it never leaves A. Both route tables know only their own range. Something must connect them.",
-  "kicker": "Basics"
+  }
 }

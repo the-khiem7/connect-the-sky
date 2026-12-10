@@ -1,11 +1,11 @@
 {
-  "label": "No edge routing",
+  "label": "Encryption",
   "layout": "content",
-  "title": "A peer cannot borrow your NAT or internet gateway",
-  "titleLines": 1,
+  "title": "The Nitro card encrypts traffic between peered VPCs, but not through a transit gateway",
   "background": {
-    "css": "slate"
+    "css": "violet"
   },
-  "notes": "A peering carries traffic only between the two VPCs. B cannot borrow the way out of A (its NAT or internet gateway): no edge-to-edge routing, also not through a VPN or Direct Connect.",
-  "kicker": "Limits"
+  "titleLines": 2,
+  "notes": "AES-256-GCM in transit applies within the same VPC and between peered VPCs on supported instance types. Traffic that passes through a transit gateway (or a load balancer) is not encrypted by the card.",
+  "kicker": "Under the hood"
 }

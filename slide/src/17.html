@@ -1,19 +1,24 @@
-<div class="bento">
-  <div id="s17-t1" class="rt hero" style="grid-column:1 / span 2;grid-row:1 / span 2"><div class="art"><svg width="522" height="330" viewBox="0 0 522 330" aria-hidden="true">
-<rect x="2" y="150" width="130" height="150" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/><rect x="196" y="150" width="130" height="150" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/><rect x="390" y="150" width="130" height="150" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/>
-<text x="48" y="244" font-size="64" fill="#fff" font-weight="700">A</text><text x="242" y="244" font-size="64" fill="#fff" font-weight="700">B</text><text x="436" y="244" font-size="64" fill="#fff" font-weight="700">C</text>
-<path d="M67 150 Q261 20 455 150" fill="none" stroke="#ff5c5c" stroke-width="5" stroke-dasharray="12 10"/>
-<circle class="amb" id="s17-amb" cx="67" cy="150" r="9" fill="#ff9900" opacity="0"/>
-<path d="M233 68 L289 124 M289 68 L233 124" stroke="#ff5c5c" stroke-width="9" stroke-linecap="round" transform="translate(-28 -26)"/>
-</svg><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-vpc-peering.svg');width:60px;height:60px;position:absolute;left:135px;top:195px"></span><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-vpc-peering.svg');width:60px;height:60px;position:absolute;left:329px;top:195px"></span></div><div class="cp">A-B and B-C, but not A-C</div></div>
-  <div id="s17-t2" class="rt" style="grid-column:3 / span 2;grid-row:1 / span 1"><div class="fg c1" style="font-size:72px">Not transitive</div><div class="cp">A to B, B to C, still no A to C</div></div>
-  <div id="s17-t3" class="rt" style="grid-column:5 / span 1;grid-row:1 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-nat-gateway.svg');width:96px;height:96px;"></span><div class="cp">NAT gateway</div></div>
-  <div id="s17-t4" class="rt" style="grid-column:6 / span 1;grid-row:1 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-internet-gateway.svg');width:96px;height:96px;"></span><div class="cp">Internet gateway</div></div>
-  <div id="s17-t5" class="rt" style="grid-column:3 / span 2;grid-row:2 / span 1"><div class="fg red" style="font-size:96px">Blocked</div><div class="cp">B cannot use A's NAT or internet gateway</div></div>
-  <div id="s17-t6" class="rt" style="grid-column:5 / span 1;grid-row:2 / span 1"><div class="fg c2" style="font-size:120px">6</div><div class="cp">peerings<br>for 4 VPCs</div></div>
-  <div id="s17-t7" class="rt" style="grid-column:6 / span 1;grid-row:2 / span 1"><div class="fg c3" style="font-size:120px">45</div><div class="cp">peerings<br>for 10 VPCs</div></div>
-  <div id="s17-t8" class="rt" style="grid-column:1 / span 1;grid-row:3 / span 1"><div class="fg c4" style="font-size:120px">190</div><div class="cp">peerings<br>for 20 VPCs</div></div>
-  <div id="s17-t9" class="rt" style="grid-column:2 / span 2;grid-row:3 / span 1"><div class="fg c5" style="font-size:80px">n(n-1)/2</div><div class="cp">peerings for n VPCs</div></div>
-  <div id="s17-t10" class="rt" style="grid-column:4 / span 2;grid-row:3 / span 1"><div class="fg c1" style="font-size:64px">Anti-pattern</div><div class="cp">AWS REL02-BP04: peering more than two VPCs</div></div>
-  <div id="s17-t11" class="rt" style="grid-column:6 / span 1;grid-row:3 / span 1"><div class="fg c2" style="font-size:120px">50</div><div class="cp">peerings per VPC, up to 125</div></div>
+<div id="s17-fig" style="position:absolute;left:0;top:0;width:1728px;height:700px">
+  <svg width="528" height="16" viewBox="0 0 528 16" style="position:absolute;left:600px;top:228px">
+    <line id="s17-try" x1="0" y1="8" x2="528" y2="8" pathLength="1" stroke="#ff9900" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line id="s17-line" x1="0" y1="8" x2="528" y2="8" pathLength="1" stroke="#fff" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <div class="sm-group" id="s17-vpcA" style="left:40px;top:16px;width:560px;height:440px">
+    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>dev</span></div>
+    <div class="cidr" id="s17-ca" style="top:140px">10.0.0.0/16</div>
+    <div class="itile" style="left:232px;top:248px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+  </div>
+  <div class="sm-group" id="s17-vpcB" style="left:1128px;top:16px;width:560px;height:440px">
+    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>prod</span></div>
+    <div class="cidr" id="s17-cb-old" style="top:140px">10.0.0.0/16</div>
+    <div class="cidr" id="s17-cb-new" style="top:140px">10.1.0.0/16</div>
+    <div class="itile" style="left:232px;top:248px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+  </div>
+  <div class="eq" id="s17-eq">=</div>
+  <div class="itile" id="s17-tile" style="left:808px;top:180px;width:112px;height:112px"><img src="assets/aws-icons/res-vpc-peering.svg" width="84" height="84" alt="VPC peering connection"></div>
+  <svg class="xmark" id="s17-x" width="72" height="72" viewBox="0 0 64 64" style="left:828px;top:200px"><path d="M10 10L54 54M54 10L10 54" stroke="#ff5c5c" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+  <div class="badge b-bad" id="s17-rej" style="left:654px;top:308px">Rejected: overlap</div>
+  <div class="badge b-ok" id="s17-con" style="left:654px;top:308px">Connected</div>
+  <div class="amb" id="s17-ambg" style="opacity:0"><div class="sm-packet pkt" id="s17-pkAB" style="left:0;top:206px"></div><div class="sm-packet pkt" id="s17-pkBA" style="left:0;top:230px"></div></div>
+  <div class="rule" id="s17-rule"><b>Plan CIDR blocks first</b><span>An overlap with a secondary block also blocks it</span></div>
 </div>

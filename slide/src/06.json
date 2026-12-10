@@ -1,11 +1,11 @@
 {
-  "label": "Recap 1",
-  "layout": "recap",
-  "kicker": "Recap - basics",
-  "title": "A VPC is private and isolated by default",
+  "label": "Route table",
+  "layout": "content",
+  "title": "The route table decides where packets leave a subnet",
   "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "notes": "Three things to keep: a VPC is your private network, the route table is the signpost, and isolation is the default."
+  "notes": "The route table is the signpost: local keeps traffic inside the VPC, 0.0.0.0/0 to the internet gateway sends everything else out. Every subnet is tied to one route table.",
+  "kicker": "Basics"
 }

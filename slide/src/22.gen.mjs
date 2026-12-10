@@ -1,82 +1,100 @@
-// Generates 22.html and 22.js (slide 22, the 10-VPC mesh retracts and a Transit Gateway station rises, isometric).
-// Run: node slide/src/22.gen.mjs. Geometry helpers live in 15.world.mjs; the ring matches slide 15's second ring.
+// Generates 22.html and 22.js (slide 22, full mesh of peering bridges on a ring of VPC slabs, isometric).
+// Run: node slide/src/22.gen.mjs. Geometry helpers live in 22.world.mjs.
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import "../../scripts/iso-theme.mjs";
 import * as K from "../../scripts/iso-kit.mjs";
-import { W, H, TEAL, PURPLE, ring, disc, vpcSlab, trim, ribbon } from "./15.world.mjs";
+import { W, H, TEAL, ring, disc, vpcSlab, trim, ribbon, off } from "./22.world.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-K.view({ ox: 600, oy: 400, s: 1.22 });
-const N = 10, R = 290, SIZE = 92, PLAT = 380, TOPZ = 32;
-const HUB_R = 78, HUB_Z = 20, HUB_H = 30, HUB_TOP = HUB_Z + HUB_H;
-const pts = ring(N, R, Math.PI / 4);
-const depth = (p) => p[0] + p[1];
-const order = pts.map((p, i) => i).sort((i, j) => depth(pts[i]) - depth(pts[j]));
+K.view({ ox: 0, oy: 0, s: 1 });
+const TOPZ = 32; // top of a VPC slab
+const CENTRE = [600, 380]; // where the ring centre sits on screen (body-relative); the counters take the right column
 
-const base = disc({ id: "s22-plat", cx: 0, cy: 0, r: PLAT, z: 0, h: 14, edge: TEAL, top: "#0f2f55" });
-const slabs = order.map((i) => `<g class="s22-n">` + vpcSlab({ cx: pts[i][0], cy: pts[i][1], size: SIZE, sw: 2 }) + `</g>`).join("");
-const pairs = [];
-for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) pairs.push([i, j]);
-pairs.sort((p, q) => depth(pts[p[0]]) + depth(pts[p[1]]) - depth(pts[q[0]]) - depth(pts[q[1]]));
-const mesh = pairs.map(([i, j]) => {
-  const [a, b] = trim(pts[i], pts[j], SIZE / 2, SIZE / 2);
-  return `<g class="s22-mesh">` + ribbon({ a, b, z: TOPZ, h: 6, width: 12, sw: 2 }) + `</g>`;
-}).join("");
-// Spokes: one purple deck from the hub edge to each VPC, and a small purple pad (the attachment) where it lands.
-const spokes = order.map((i) => {
-  const [a, b] = trim([0, 0], pts[i], HUB_R - 6, SIZE / 2 - 4);
-  return `<g class="s22-spoke">` + ribbon({ a, b, z: TOPZ, h: 6, width: 16, color: PURPLE, top: "#1f1240", sw: 2.5 }) + `</g>`;
-}).join("");
-const pads = order.map((i) => {
-  const [, b] = trim([0, 0], pts[i], 0, SIZE / 2 - 18);
-  return `<g class="s22-spoke">` + K.slab({ x: b[0] - 13, y: b[1] - 13, w: 26, d: 26, z: TOPZ, h: 8, edge: PURPLE, top: "#3a1f7a", sw: 2 }) + `</g>`;
-}).join("");
-const icons = order.map((i) => `<g class="s22-n">` + K.billboard({ x: pts[i][0], y: pts[i][1], z: TOPZ, icon: "res-vpc", size: 76, lift: 6 }) + `</g>`).join("");
+// One entry per beat: VPC count, ring radius, slab size, icon px, platform radius, camera scale, bridge width, edge width, phase.
+const RINGS = [
+  { n: 4, R: 170, size: 112, icon: 60, plat: 270, cam: 1.7, bw: 18, sw: 2.5, phase: Math.PI / 4 },
+  { n: 10, R: 290, size: 92, icon: 64, plat: 380, cam: 1.22, bw: 12, sw: 2, phase: Math.PI / 4 },
+  { n: 20, R: 385, size: 76, icon: 68, plat: 450, cam: 1.0, bw: 9, sw: 1.5, phase: Math.PI / 4 },
+];
 
-// Station: a tall purple platform with the Transit Gateway icon standing on it.
-const [hx, hy] = K.iso(0, 0, HUB_TOP);
-const ping = `<ellipse class="amb" id="s22-ping" cx="${hx}" cy="${hy}" rx="${HUB_R * 1.2 * 1.22}" ry="${HUB_R * 0.7 * 1.22}" fill="none" stroke="${PURPLE}" stroke-width="5" opacity="0"/>`;
-const hub = `<g id="s22-hub">` +
-  disc({ cx: 0, cy: 0, r: HUB_R, z: HUB_Z, h: HUB_H, edge: PURPLE, top: "#2a1766", sw: 3.5 }) + ping +
-  K.billboard({ x: 0, y: 0, z: HUB_TOP, icon: "service-transit-gateway", size: 120, lift: 8, glow: PURPLE }) +
-  K.label({ x: 0, y: 0, z: HUB_TOP, text: "Transit Gateway", anchor: "middle", dy: 62 }) +
-  `</g>`;
+// Ambient packets: a few bridges per ring carry a packet that rides inside that bridge's own group, so it appears with the bridge.
+const AMB = { 4: { count: 3, r: 8 }, 10: { count: 4, r: 6 }, 20: { count: 6, r: 5 } };
+const ambJobs = [];
+const build = ({ n, R, size, icon, plat, bw, sw, phase }) => {
+  const pts = ring(n, R, phase);
+  const order = pts.map((p, i) => i).sort((i, j) => pts[i][0] + pts[i][1] - (pts[j][0] + pts[j][1]));
+  const slabs = order.map((i) => `<g class="s22-n${n}">` + vpcSlab({ cx: pts[i][0], cy: pts[i][1], size, z: 20, h: 12, sw }) + `</g>`).join("");
+  const pairs = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) pairs.push([i, j]);
+  pairs.sort((p, q) => pts[p[0]][0] + pts[p[0]][1] + pts[p[1]][0] + pts[p[1]][1] - (pts[q[0]][0] + pts[q[0]][1] + pts[q[1]][0] + pts[q[1]][1]));
+  const step = Math.floor(pairs.length / AMB[n].count);
+  const bridges = pairs.map(([i, j], k) => {
+    const [a, b] = trim(pts[i], pts[j], size / 2, size / 2);
+    let amb = "";
+    if (k % step === Math.floor(step / 2) && ambJobs.filter((x) => x.n === n).length < AMB[n].count) {
+      const m = ambJobs.filter((x) => x.n === n).length, id = `s22-amb${n}-${m}`;
+      const fwd = m % 2 === 0, from = fwd ? a : b, to = fwd ? b : a;
+      const [dx, dy] = off(from, to);
+      ambJobs.push({ n, id, dx, dy, m });
+      amb = `<g class="amb">${K.packet({ id, x: from[0], y: from[1], z: TOPZ + 10, r: AMB[n].r })}</g>`;
+    }
+    return `<g class="s22-l${n}">` + ribbon({ a, b, z: TOPZ, h: 6, width: bw, sw }) + amb + `</g>`;
+  }).join("");
+  const icons = order.map((i) => `<g class="s22-n${n}">` + K.billboard({ x: pts[i][0], y: pts[i][1], z: TOPZ, icon: "res-vpc", size: icon, lift: 6 }) + `</g>`).join("");
+  const base = `<g class="s22-p${n}">` + disc({ cx: 0, cy: 0, r: plat, z: 0, h: 14, edge: TEAL, top: "#0f2f55" }) + `</g>`;
+  return `<g id="s22-r${n}">${base}${slabs}${bridges}${icons}</g>`;
+};
 
-const scene = `<g id="s22-cam">${base}${slabs}${mesh}${spokes}${pads}${icons}${hub}</g>`;
+// GSAP rescales an unchanged x with the scale when svgOrigin is used, so the ring centre sits in a static wrapper and only the scale animates.
+const scene = `<g transform="translate(${CENTRE[0]} ${CENTRE[1]})"><g id="s22-cam">` + RINGS.map(build).join("\n") + `</g></g>`;
 const html = K.svg("s22", W, H, K.defs("s22") + scene) +
-  `<p class="s22-t" id="s22-t">10 VPCs</p>\n` +
-  `<p class="s22-num" id="s22-c45">45</p><p class="s22-num s22-b" id="s22-c10">10</p>\n` +
-  `<p class="s22-unit" id="s22-u45">peering connections</p><p class="s22-unit" id="s22-u10">attachments</p>\n` +
-  `<div id="s22-chip">Up to 5,000 attachments per Region</div>\n`;
+  `<p class="s22-n" id="s22-t4">4 VPCs</p><p class="s22-n" id="s22-t10">10 VPCs</p><p class="s22-n" id="s22-t20">20 VPCs</p>\n` +
+  `<p class="s22-num" id="s22-c4">6</p><p class="s22-num" id="s22-c10">45</p><p class="s22-num" id="s22-c20">190</p>\n` +
+  `<p class="s22-unit" id="s22-unit">peering connections</p>\n` +
+  `<div class="s22-formula" id="s22-f"><p class="s22-fm sm-mono">n(n-1)/2</p><p class="s22-fs">n = number of VPCs</p></div>\n`;
 fs.writeFileSync(path.join(dir, "22.html"), html);
 
+const cams = RINGS.map((r) => ({ x: 0, y: 0, scale: r.cam }));
+const camSet = (c) => `{ x: ${c.x}, y: ${c.y}, scale: ${c.scale}, svgOrigin: "0 0" }`;
 const js = `// Generated by 22.gen.mjs; edit the generator, not this file.
 const q = (id) => S + "-" + id;
+const cam = q("cam");
+const out = (sel, at, dur = 0.4) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: dur, immediateRender: false }, at);
 const swap = (outId, inId, at) => {
-  tl.fromTo(q(outId), { opacity: 1 }, { opacity: 0, y: -20, duration: 0.3, immediateRender: false }, at);
-  tl.fromTo(q(inId), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at + 0.25);
+  out(q(outId), at, 0.25);
+  tl.fromTo(q(inId), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, at + 0.2);
 };
-// Beat 1 (F1 1.5): the 10-VPC mesh, counter 45
-tl.fromTo(S + " #s22-plat", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.2);
-tl.fromTo(S + " .s22-n", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.02 }, 0.35);
-tl.fromTo(S + " .s22-mesh", { opacity: 0, y: -22 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", stagger: 0.012 }, 0.7);
-tl.fromTo(q("t"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.4);
-tl.fromTo(q("c45"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
-tl.fromTo(q("u45"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
-tl.fromTo([q("c10"), q("u10"), q("chip")], { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
-tl.fromTo(S + " .s22-spoke", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
-tl.fromTo(q("hub"), { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
-beat(2); // F2: the mesh retracts, the station rises, one spoke per VPC, counter 10
-tl.fromTo(S + " .s22-mesh", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.3, ease: "power1.in", stagger: 0.008, immediateRender: false }, 1.8);
-tl.fromTo(q("hub"), { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.4)", immediateRender: false }, 2.3);
-tl.fromTo(S + " .s22-spoke", { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", stagger: 0.03, immediateRender: false }, 2.75);
-tl.fromTo(q("u45"), { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 2.2);
-swap("c45", "c10", 2.2);
-tl.fromTo(q("u10"), { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 2.5);
-beat(3); // F3: the capacity chip
-tl.fromTo(q("chip"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 3.7);
+const ring = (n, at, bridgeAt, each, drop = -26) => {
+  tl.fromTo(S + " .s22-p" + n, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+  tl.fromTo(S + " .s22-n" + n, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: each * 2 }, at + 0.2);
+  tl.fromTo(S + " .s22-l" + n, { opacity: 0, y: drop }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", stagger: each }, bridgeAt);
+};
+tl.set(cam, ${camSet(cams[0])}, 0);
+// Beat 1 (F1 1.5): 4 VPCs, 6 peerings, counter 6
+tl.fromTo(q("t4"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.4);
+tl.fromTo(q("c4"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.8);
+tl.fromTo(q("unit"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.8);
+ring(4, 0.2, 0.7, 0.12);
+beat(2);
+// Beat 2 (F2 3.5): zoom out, 10 VPCs, 45 peerings
+tl.fromTo(cam, ${camSet(cams[0])}, { ...${camSet(cams[1])}, duration: 1.3, ease: "power2.inOut", immediateRender: false }, 1.8);
+out(q("r4"), 2.0, 0.5);
+swap("c4", "c10", 1.9); swap("t4", "t10", 1.9);
+ring(10, 2.1, 2.5, 0.013);
+beat(3);
+// Beat 3 (F3 5.5): zoom out again, 20 VPCs, 190 peerings, formula
+tl.fromTo(cam, ${camSet(cams[1])}, { ...${camSet(cams[2])}, duration: 1.3, ease: "power2.inOut", immediateRender: false }, 3.8);
+out(q("r10"), 4.0, 0.5);
+swap("c10", "c20", 3.9); swap("t10", "t20", 3.9);
+ring(20, 4.1, 4.5, 0.0045, -18);
+tl.fromTo(q("f"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.0);
 `;
 fs.writeFileSync(path.join(dir, "22.js"), js);
-console.log("22: html + js written");
+const live = `// Generated by 22.gen.mjs; edit the generator, not this file. Packets keep crossing a few peering bridges of each ring, in both directions.
+const run = (id, dx, dy, delay, dur) => gsap.fromTo(S + "-" + id, { x: 0, y: 0, opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.2, ease: "none" }, { x: dx, y: dy, duration: dur, ease: "none" }, { opacity: 0, duration: 0.2, ease: "none" }], repeat: forever, repeatDelay: 0.7, delay });
+${ambJobs.map((j) => `run("amb${j.n}-${j.m}", ${j.dx}, ${j.dy}, ${(j.m * 0.5).toFixed(1)}, ${j.n === 4 ? 1.6 : 1.3});`).join("\n")}
+`;
+fs.writeFileSync(path.join(dir, "22.live.js"), live);
+console.log("15: html + js written");

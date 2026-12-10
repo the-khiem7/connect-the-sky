@@ -1,11 +1,11 @@
 {
-  "label": "Peering",
-  "layout": "content",
-  "title": "A VPC peering joins two VPCs like one network",
+  "label": "Recap 1",
+  "layout": "recap",
+  "kicker": "Recap - basics",
+  "title": "A VPC is private and isolated by default",
   "titleLines": 1,
   "background": {
     "css": "slate"
   },
-  "notes": "A peering connection joins two VPCs over private IPs, in one or two accounts and Regions, and the traffic stays on the AWS backbone. Build the bridge, send packets across, then zoom to it.",
-  "kicker": "VPC Peering"
+  "notes": "Three things to keep: a VPC is your private network, the route table is the signpost, and isolation is the default."
 }

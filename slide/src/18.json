@@ -1,12 +1,11 @@
 {
-  "label": "Nitro card",
+  "label": "Console",
   "layout": "content",
-  "title": "VPC networking does not run on your server's CPU: it runs on a dedicated Nitro card",
+  "title": "Creating a peering takes three steps in the console: request, accept, route",
   "background": {
-    "css": "violet",
-    "overlay": "cubes.svg"
+    "css": "slate"
   },
   "titleLines": 2,
-  "notes": "Four steps: the server, its parts, the zoom into the Nitro Card for VPC (the VPC data plane runs on the card, not on the host CPU), then ENA as the interface the instance sees.",
-  "kicker": "Under the hood"
+  "notes": "Optional console walkthrough on mock screens: create the request, accept it, add the route. Skip when short on time.",
+  "kicker": "VPC Peering"
 }

@@ -1,11 +1,11 @@
 {
-  "label": "VPC",
-  "layout": "content",
-  "title": "Your app already lives in a private network: a VPC",
-  "titleLines": 1,
+  "label": "Hook",
+  "layout": "opener",
+  "title": "Two offices of one company cannot call each other until someone builds the line",
   "background": {
-    "css": "slate"
+    "css": "bloom"
   },
-  "notes": "Everything you deploy already sits inside a VPC: a private network with its own address range, split into subnets across Availability Zones. Zoom: the CIDR block is the VPC's address range.",
-  "kicker": "Basics"
+  "notes": "Same company, two offices, no phone line: they are separate networks until someone builds the line. Today: how AWS builds it.",
+  "kicker": "Opening",
+  "freeLayout": true
 }

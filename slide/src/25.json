@@ -1,11 +1,11 @@
 {
-  "label": "Hub cost",
-  "layout": "content",
-  "title": "The hub costs one extra hop and a charge per hour and per gigabyte",
+  "label": "Hub",
+  "layout": "opener",
+  "title": "A city that outgrows its bridges builds a central station",
   "background": {
-    "css": "sweep"
+    "css": "bloom"
   },
-  "titleLines": 2,
-  "notes": "The hub adds one hop and bills per attachment hour and per GB processed (Singapore). Security groups cannot reference each other across the hub.",
-  "kicker": "Transit Gateway"
+  "notes": "A city with many bridges ends up with a tangle. A central station gives every building one straight line.",
+  "kicker": "Transit Gateway",
+  "freeLayout": true
 }

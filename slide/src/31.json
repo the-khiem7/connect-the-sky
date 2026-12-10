@@ -1,0 +1,9 @@
+{
+  "label": "VPN or Direct Connect",
+  "layout": "content",
+  "kicker": "Hybrid",
+  "title": "VPN connects in hours; Direct Connect gives a private line",
+  "background": {
+    "css": "sweep"
+  }
+}

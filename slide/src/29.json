@@ -1,10 +1,9 @@
 {
-  "label": "Closing",
-  "layout": "closing",
-  "title": "Start with a bridge, grow into a hub",
+  "label": "Egress",
+  "layout": "content",
+  "kicker": "Transit Gateway",
+  "title": "One egress VPC gives every team the way out peering could not share",
   "background": {
-    "file": "light-sweep.svg"
-  },
-  "notes": "Thank the audience, repeat the takeaway, point to the QR codes for LinkedIn and GitHub.",
-  "freeLayout": true
+    "css": "slate"
+  }
 }

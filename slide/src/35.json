@@ -1,0 +1,11 @@
+{
+  "label": "Decide",
+  "layout": "content",
+  "title": "Count your VPCs, check whether traffic must pass through, then pick",
+  "background": {
+    "css": "navy"
+  },
+  "titleLines": 2,
+  "notes": "Walk the table: few VPCs and no transit means peering; many VPCs or pass-through traffic means Transit Gateway; dev/prod separation uses Transit Gateway route tables.",
+  "kicker": "Choosing"
+}

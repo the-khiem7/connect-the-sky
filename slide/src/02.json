@@ -1,11 +1,10 @@
 {
-  "label": "Hook",
+  "label": "Lab",
   "layout": "opener",
-  "title": "Two offices of one company cannot call each other until someone builds the line",
+  "kicker": "Opening",
+  "title": "In your labs, everything lives in one account and one VPC",
   "background": {
     "css": "bloom"
   },
-  "notes": "Same company, two offices, no phone line: they are separate networks until someone builds the line. Today: how AWS builds it.",
-  "kicker": "Opening",
   "freeLayout": true
 }

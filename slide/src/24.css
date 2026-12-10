@@ -1,6 +1,17 @@
-#s24 #s24-svg text { font-family: "Arimo", Arial, sans-serif; }
-#s24 .s24-rt { left: 800px; top: 190px; width: 880px; box-sizing: border-box; padding: 28px 40px 32px; border-width: 3px; opacity: 0; }
-#s24 .s24-rt-title { display: flex; align-items: center; gap: 16px; font-size: 52px; font-weight: 700; margin-bottom: 16px; }
-#s24 .s24-rt-title .ico { display: block; flex: none; width: 64px; height: 64px; background: url('assets/aws-icons/res-router.svg') center / contain no-repeat; }
-#s24 .s24-line { font-size: 44px; line-height: 70px; color: #fff; }
-#s24 .s24-line b { color: #cbd5f5; font-weight: 400; }
+/* Recap bento board: one 6 x 3 grid in the 1728 x 760 body, 20 px gutters, shared by the five recap slides */
+#s24 .bento { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(3, 1fr); gap: 20px; }
+#s24 .rt { border-radius: 28px; background: rgba(255, 255, 255, 0.075); border: 1px solid rgba(255, 255, 255, 0.12); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-width: 0; min-height: 0; }
+#s24 .rt.hero { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 153, 0, 0.55); padding: 20px 20px 24px; }
+#s24 .art { position: relative; width: 522px; height: 330px; margin-top: 12px; }
+#s24 .art svg { position: absolute; left: 0; top: 0; }
+#s24 .ico { display: block; flex: none; background-size: contain; background-repeat: no-repeat; background-position: center; }
+#s24 .fg { font-weight: 700; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; padding-bottom: 4px; }
+#s24 .cp { font-size: 30px; line-height: 1.15; color: #cbd5f5; }
+#s24 .hero .cp { color: #fff; font-weight: 700; }
+#s24 .fg.c1 { background: linear-gradient(90deg, #ff9900, #f08bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s24 .fg.c2 { background: linear-gradient(90deg, #8c4fff, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s24 .fg.c3 { background: linear-gradient(90deg, #3ddc84, #01a88d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s24 .fg.c4 { background: linear-gradient(90deg, #01a88d, #4f8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s24 .fg.c5 { background: linear-gradient(90deg, #f08bff, #8c4fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#s24 .fg.green { color: #3ddc84; }
+#s24 .fg.red { color: #ff5c5c; }

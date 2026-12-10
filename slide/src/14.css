@@ -1,6 +1,57 @@
-#s14 #s14-svg text { font-family: "Arimo", Arial, sans-serif; }
-#s14 #s14-rule { position: absolute; left: 0; right: 0; top: 10px; z-index: 2; margin: 0 auto; width: max-content; padding: 10px 34px 12px; border-radius: 16px; background: rgba(10,15,58,0.85); text-align: center; opacity: 0; }
-#s14 #s14-rule p { margin: 0; }
-#s14 #s14-rule .head { font-size: 52px; font-weight: 700; line-height: 62px; color: #ff9900; }
-#s14 #s14-rule .sub { font-size: 40px; line-height: 50px; color: #fff; }
-#s14 #s14-svg { -webkit-mask-image: linear-gradient(to right, transparent, #000 90px, #000 calc(100% - 90px), transparent), linear-gradient(to bottom, transparent, #000 60px, #000 calc(100% - 60px), transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 90px, #000 calc(100% - 90px), transparent), linear-gradient(to bottom, transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-composite: intersect; }
+#s14 .s14-label {
+  position: absolute;
+  left: 290px;
+  font-size: 44px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  opacity: 0;
+}
+#s14 .s14-label.s14-grey {
+  color: #cbd5f5;
+}
+#s14 .s14-vpc {
+  position: absolute;
+  background: url("assets/aws-icons/res-vpc.svg") center / contain no-repeat;
+  left: 1220px;
+  width: 96px;
+  height: 96px;
+  opacity: 0;
+}
+#s14 .s14-verdict {
+  position: absolute;
+  left: 1336px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 50px;
+  opacity: 0;
+}
+#s14 .s14-yes {
+  color: #3ddc84;
+}
+#s14 .s14-no {
+  color: #cbd5f5;
+}
+#s14 #s14-tgw {
+  position: absolute;
+  left: 940px;
+  top: 492px;
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  background: rgba(13, 19, 48, 0.95);
+  opacity: 0;
+}
+#s14 #s14-caption {
+  position: absolute;
+  left: 290px;
+  top: 622px;
+  font-size: 44px;
+  font-weight: 700;
+  color: #ff9900;
+  opacity: 0;
+}
+#s14 #s14-svg text {
+  font-family: "Arimo", Arial, sans-serif;
+}
+#s14 #s14-amb3 { position: absolute; left: -692px; top: 18px; width: 60px; height: 60px; border-radius: 50%; background: #ff9900; opacity: 0; }

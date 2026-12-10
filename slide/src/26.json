@@ -1,11 +1,11 @@
 {
-  "label": "Recap 5",
-  "layout": "recap",
-  "kicker": "Recap - Transit Gateway",
-  "title": "Transit Gateway: one hub for every VPC",
-  "titleLines": 1,
+  "label": "Mesh to hub",
+  "layout": "content",
+  "title": "Transit Gateway: one hub, one attachment per VPC",
   "background": {
     "css": "slate"
   },
-  "notes": "One hub with one attachment per VPC, transitive routing, and route tables that separate environments."
+  "notes": "10 VPCs need 45 peering links but only 10 attachments to a Transit Gateway. Up to 5,000 attachments per Region.",
+  "kicker": "Transit Gateway",
+  "titleLines": 1
 }

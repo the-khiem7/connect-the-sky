@@ -1,11 +1,11 @@
 {
-  "label": "Transitive",
+  "label": "Anti-pattern",
   "layout": "content",
-  "title": "Transit Gateway routes A to C through the hub",
+  "title": "AWS calls multi-VPC peering an anti-pattern",
   "background": {
-    "css": "slate"
+    "css": "navy"
   },
-  "notes": "Transit Gateway routes transitively: A reaches C through the hub. All routes live in the hub route table.",
-  "kicker": "Transit Gateway",
-  "titleLines": 1
+  "titleLines": 1,
+  "notes": "AWS Well-Architected REL02-BP04 treats peering more than two VPCs as an anti-pattern. Quota: 50 peerings per VPC, adjustable up to 125.",
+  "kicker": "Limits"
 }

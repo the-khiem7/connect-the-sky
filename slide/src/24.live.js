@@ -1,2 +1,2 @@
-// A ping ring on the ground around the Transit Gateway platform: one hub for both tables (ry = 0.58 rx, the iso ground plane).
-gsap.fromTo(S + "-ping", { attr: { rx: 177, ry: 102 }, opacity: 0.7 }, { attr: { rx: 330, ry: 190 }, opacity: 0, duration: 1.8, ease: "power1.out", repeat: forever });
+// One slow packet climbs the dashed A-to-C arc, turns red and fades before it reaches C: not transitive.
+gsap.fromTo(S + "-amb", { x: 0, y: 0, opacity: 0, fill: "#ff9900" }, { keyframes: [{ opacity: 1, duration: 0.3, ease: "none" }, { x: 39, y: -23, duration: 0.5, ease: "none" }, { x: 78, y: -42, duration: 0.5, ease: "none" }, { x: 116, y: -55, duration: 0.5, ease: "none" }, { x: 155, y: -62, duration: 0.5, ease: "none" }, { x: 194, y: -65, duration: 0.5, ease: "none" }, { fill: "#ff5c5c", duration: 0.2, ease: "none" }, { opacity: 0, duration: 0.3, ease: "none" }], repeat: forever, repeatDelay: 1.4 });

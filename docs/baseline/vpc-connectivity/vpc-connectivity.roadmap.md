@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-10"
-code_ref: "45e02e6"
+code_ref: "6320349"
 ---
 
 # vpc-connectivity - Roadmap
@@ -20,14 +20,14 @@ code_ref: "45e02e6"
 | VPC-P6 | Presenter feedback round 2 | VPC-P4 | in progress |
 | VPC-P7 | Click timing rework | VPC-P6 | complete |
 | VPC-P8 | Ambient loops on every slide | VPC-P7 | complete |
-| VPC-P9 | Storyline round 4: SkyBank team accounts | VPC-P8 | in progress |
+| VPC-P9 | Storyline round 4: SkyBank team accounts | VPC-P8 | built; waiting for the presenter review |
 | VPC-P5 | Live check | VPC-P9 | planned |
 
 ## Next action
 
 - Outline round 4 accepted 2026-12-10 (VPC-P9, VPC-D24, VPC-D30). Open with the presenter: VPC-Q7 (loop packets, now slides 6 and 7).
-- Now: add the AWS icons the build guideline lists, rebuild the deck in the round 4 order with Sonnet workers per part (VPC-D14), renumbering `slide/src/NN.*`; after every slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`; before review: `node scripts/click-walk.mjs` and with `--audience` (VPC-D20); an ambient loop on every slide that can move (VPC-D23).
-- Then the presenter clicks through the rebuilt deck; the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` come after that feedback, on the measured holds; then the live check (VPC-P5).
+- Now: the presenter clicks through the rebuilt deck (`npm run present`); after every slide edit from that feedback: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, and before the next review `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
+- Then copy the shortened slide titles into `content/outline.md`; the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` come after that feedback, on the measured holds; then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
 ## VPC-P1: Phase 1 - Discover and pick the angle
@@ -84,7 +84,9 @@ code_ref: "45e02e6"
 
 - Deliver: outline round 4 in `content/outline.md` (VPC-D24 to VPC-D29): a bank whose teams each own an account; new slides 2, 5, 11, 12, 16, 29, 30, 31, 36; Nitro inside the peering part (VPC-D25); about 40 minutes, 37 slides (VPC-D26); egress and hybrid at the hub (VPC-D27); Q&A slide (VPC-D28); the facts for the new slides in `content/research/storyline-round4.md`; then the rebuilt deck.
 - Input: the presenter's requirement on story telling with screenshots of slides 3, 4, 5, 8 and 9, and the answers of 2026-12-10.
-- Status: outline round 4 accepted by the presenter 2026-12-10, with the RAM share as one beat (VPC-D30); deck rebuild in progress.
+- Status: outline round 4 accepted by the presenter 2026-12-10, with the RAM share as one beat (VPC-D30); deck rebuilt 2026-12-10, waiting for the presenter to click through.
+- Evidence, full deck 2026-12-10: 37 slides, 174.25 s, 115 holds; every slide generator reproduces its committed output; `derive-holds.mjs` 0 changed; `timing-audit.mjs` no finding (after fixing a long entry on slide 22 and a near-empty entry on slide 25); `check --json` ok with the deck-exempt warnings only; layout audit with one head-gap on the last hold of slide 12, kept because the server must match slide 13, plus near-miss alignments; `click-walk.mjs --budget 5` every hold reached with no replay on both tabs; a screenshot of the iframe at every hold looked at.
+- Not verified: `click-walk.mjs` at the default 3 s budget, which failed on different slides in each of three runs while other processes loaded the machine; the titles of slides 5, 7, 11, 13, 16, 18, 29, 31, 33 and 35 shortened to fit one line and not yet copied into `content/outline.md`; the speaker scripts; a phone; the network off.
 - Acceptance: the presenter accepts round 4; the rebuilt deck passes every gate of VPC-D20 and the presenter clicks through it.
 
 ## VPC-P7: Phase 7 - Click timing rework

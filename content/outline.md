@@ -4,11 +4,11 @@
 |---|---|
 | Event | FCAJ x FPT University Cloud Mastery, event day "CloudOps - Enterprise In Action" |
 | Audience | Bootcamp students learning AWS |
-| Duration | About 30 minutes |
+| Duration | About 40 minutes, then questions |
 | Presenters | 1 (the author) |
-| Slide count | 29 in round 1 (28 without the optional walkthrough) |
+| Slide count | 37 in round 4 |
 | Theme | FCAJ |
-| Accepted outline round | 1 |
+| Accepted outline round | 3; round 4 proposed 2026-12-10, waiting for the presenter |
 
 ## Discovery
 
@@ -17,33 +17,56 @@
 | Question | Answer |
 |---|---|
 | Slide and script language | Slides in English, keeping the AWS terms as the console names them; the script in this file is English; a separate speaker script stays out of git |
-| Duration | About 30 minutes |
+| Duration | About 40 minutes (raised from 30 in round 4, so no slide is cut) |
 | Presenters | 1, the author presents and speaks alone |
 | Audience level | Knows VPC, subnet and route table from a developer's side - deploying an app onto AWS infrastructure someone else built - not from building the infrastructure as DevOps |
-| What they have done | Created a VPC; never created a VPC peering connection or a Transit Gateway |
+| What they have done | Created a VPC, usually one VPC in one account for a lab; never created a VPC peering connection or a Transit Gateway |
 | Event and other sessions | No agenda; focus on this section only |
 | The one change after the talk | Look at a diagram of N VPCs, pick VPC Peering or Transit Gateway, and explain why: connection count, transitive routing, cost |
-| Presenter's stories | An illustrative scenario, possibly placed in a case study part of the section |
-| Demo | No live demo, time is short. If time allows: a walkthrough that mimics the AWS Console with the Cloudscape UI library inside the slides |
-| Order of the talk | Basics first, then VPC Peering, then Transit Gateway; jumping straight to Transit Gateway would lose this audience |
-| Visual direction | Everyday examples only for the opening, the story lead-in and the section openers; the technical parts use AWS architecture diagrams with the official AWS service icons, drawn and then zoomed into to reveal the text, like a tech product introduction video; an isometric hardware illustration for the Nitro card |
-| Nitro | A small part on how AWS moved virtualization and VPC networking off the host software onto dedicated hardware, the Nitro card |
+| Presenter's stories | One running story from round 4: a bank whose engineering teams each own an AWS account; every example in the talk is one of its teams |
+| Demo | No live demo. A walkthrough that mimics the AWS Console with the Cloudscape UI library inside the slides (slide 18) |
+| Order of the talk | The students' single-account habit, then why a company splits accounts, then basics, VPC Peering with what runs underneath, the limits, Transit Gateway with shared egress and the link to the bank's own data center, how to choose |
+| Visual direction | No everyday analogy (buildings, bridges, cities); the opening and the part openers are frames of the bank story drawn with AWS account boxes and team labels; the technical parts use AWS architecture diagrams with the official AWS service icons, drawn and then zoomed into, like a tech product introduction video; an isometric zoom from an AWS data center down to the Nitro card |
+| Nitro | Placed inside the peering part, after "why not the public internet": a zoom from the data center building to the hall, a row of racks, one rack, one server, then the Nitro Card for VPC |
 | Part recaps | Each part ends with a recap slide of rounded tiles holding an illustration and a few words, in the style of an Apple keynote |
+| Questions | A Q&A slide with visuals around it before the closing slide |
 | Closing QR | The author's GitHub and LinkedIn (URLs at build) |
+
+### The story
+
+SkyBank is a fictional bank. Its engineering department is split into teams, each responsible for one part of the business, and each team owns one AWS account with its own VPC and its own CI/CD pipeline. The core banking system still runs in the bank's own data center.
+
+| Account | Team | VPC CIDR | Appears on |
+|---|---|---|---|
+| Mobile App | The customer app and its API | `10.0.0.0/16` | 3, 7, 9-11, 15-16, 20 |
+| Payments | Transfers and cards | `10.1.0.0/16` | 3, 7, 9-11, 15-17, 20, 30 |
+| Fraud | Scores every payment | `10.2.0.0/16` | 3, 20, 27, 29 |
+| Lending | Loans; picked the same range as Payments first | `10.1.0.0/16`, then `10.3.0.0/16` | 17 |
+| Data | Reports and analytics | `10.4.0.0/16` | 3, 22 |
+| Network | The platform team that owns the hub, the egress VPC and the link home | egress `10.100.0.0/16` | 25, 29-31 |
+| On premises | Core banking in the bank's own data center | `172.16.0.0/16` | 21, 30, 31 |
+
+Why a bank and not an online shop or a food delivery app: the services of a shop could all run in one EKS cluster, so separate accounts look like a choice nobody needs; a bank separates accounts for isolation and audit, and keeps a core system on premises, which gives the hybrid part a reason (VPC-D24).
 
 ### Facts the slides will state
 
-Every number has a source in "Verified figures". A price is valid only for the region printed next to it; slides quote Asia Pacific (Singapore).
+Every number has a source in "Verified figures" or in `content/research/storyline-round4.md`. A price is valid only for the region printed next to it; slides quote Asia Pacific (Singapore).
 
+- An IPv4 address has 32 bits; the number after the slash is how many leading bits are fixed, so `/16` leaves 16 bits free: 65,536 addresses; `/24` leaves 256; a VPC block is between `/16` and `/28`; AWS keeps 5 addresses of every subnet.
+- `0.0.0.0/0` fixes no bit, so it matches every IPv4 address; the most specific route wins, so traffic to `10.0.0.0/16` still stays `local`.
 - Peering is not transitive: A peered with B and B peered with C does not let A reach C through B. For every VPC to reach every other over peering, each pair needs its own 1:1 connection.
 - Peering does not share the other VPC's way out: no internet gateway, NAT device, VPN or Direct Connect of the peer VPC (no edge-to-edge routing).
+- Peering traffic uses private IP addresses and needs no internet gateway; across Regions it stays on the AWS global backbone and is encrypted.
+- A security group is stateful, holds allow rules only and lets no inbound traffic in by default; a rule can name a security group of a peered VPC.
 - Two VPCs whose primary IPv4 CIDR blocks overlap cannot be peered.
 - Peering quota: 50 active peering connections per VPC by default, adjustable up to 125.
 - A full mesh needs n(n-1)/2 connections: 4 VPCs need 6, 10 need 45, 20 need 190. A Transit Gateway needs n attachments.
-- Transit Gateway: attachment-based hub and spoke, up to 5000 attachments per Region, up to 100 Gbps each direction per VPC attachment per Availability Zone.
+- Transit Gateway: attachment-based hub and spoke, up to 5000 attachments per Region, up to 100 Gbps each direction per VPC attachment per Availability Zone; shared with other accounts through AWS Resource Access Manager.
 - Peering cost: no charge to create a peering connection; data within one Availability Zone is free; data across Availability Zones and Regions is charged.
-- Transit Gateway cost: an hourly charge per attachment and a charge per GB sent into the gateway. Singapore prices to be read before the build.
-- Peering has the lowest latency and supports security group cross-referencing; Transit Gateway adds a hop and does not support security group cross-referencing.
+- Transit Gateway cost: 0.07 USD per attachment per hour and 0.02 USD per GB sent into the gateway, Singapore.
+- Peering has the lowest latency; Transit Gateway adds a hop. Security group references work across a transit gateway for VPC attachments in the same Region when the option is on (round 1 said they did not; corrected in round 4).
+- Centralized egress: the team VPCs send `0.0.0.0/0` through the hub to one egress VPC with NAT gateways, optionally inspected by AWS Network Firewall; fewer NAT gateways against a processing charge on every GB through the hub.
+- Hybrid: one Site-to-Site VPN or Direct Connect attachment on the hub reaches every attached VPC; VPN runs encrypted over the internet, Direct Connect is a dedicated line.
 - The Nitro System has three parts: Nitro cards, the Nitro security chip and the Nitro hypervisor. Nitro cards run the VPC data plane, EBS access and local NVMe storage, so the host processor does not spend cycles on them; the Nitro Card for VPC is the one that carries VPC networking, exposed to the instance as the Elastic Network Adapter (ENA).
 - Recent Nitro Cards for VPC encrypt VPC traffic between supported instances automatically (AES-256-GCM) with no performance impact, when the instances are in the same VPC or in peered VPCs; the traffic must not pass through a virtual network device or service such as a load balancer or a transit gateway.
 - AWS Well-Architected (REL02-BP04) lists "using VPC peering to connect more than two VPCs" as an anti-pattern and recommends hub and spoke.
@@ -52,17 +75,13 @@ Every number has a source in "Verified figures". A price is valid only for the r
 
 | Belief | Correction |
 |---|---|
+| One account and one VPC is how real projects run | It is how labs run; a company gives each team its own account |
+| The VPCs could just call each other over the internet | They could, but every service then has a public address and an open door; peering keeps the call on private addresses |
+| Peering plus a route means traffic flows | The security group of the target still has to allow it |
 | A-B and B-C are peered, so A reaches C | Peering is not transitive; A-C needs its own peering or a hub |
-| Peered VPCs can use each other's NAT or internet gateway | No; peering has no edge-to-edge routing |
+| Peered VPCs can use each other's NAT, internet gateway, VPN or Direct Connect | No; peering has no edge-to-edge routing |
 | Transit Gateway is always better than peering | For 2 or 3 VPCs peering is free to create, has the lowest latency and costs nothing for same-AZ data; Transit Gateway charges per hour and per GB |
 | Any two VPCs can be peered | Overlapping primary CIDR blocks cannot, so CIDR planning comes first |
-
-### Scenarios
-
-1. A startup with 2 VPCs (dev and prod) shares one database: one peering connection is enough and cheapest.
-2. A shared-services VPC (logging, CI) is added: a 3-VPC mesh needs 3 peerings; the first mistake is expecting traffic to pass through shared-services.
-3. The company grows to 10 VPCs across teams and accounts: 45 peerings, every route table edited by hand; VPC number 11 means 10 more peerings.
-4. Move to Transit Gateway: 10 attachments, routing held at the hub, environments separated by Transit Gateway route tables.
 
 ### When to pick which
 
@@ -70,141 +89,169 @@ Every number has a source in "Verified figures". A price is valid only for the r
 |---|---|
 | 2 VPCs, or a few fixed pairs, low latency and low cost needed | VPC Peering |
 | About 3 VPCs or more and still growing, many accounts, routing managed in one place | Transit Gateway |
-| Traffic leaves through one central VPC (central egress, VPN, Direct Connect) | Transit Gateway |
+| Every team needs the same way out, or the bank's own data center | Transit Gateway (centralized egress, VPN, Direct Connect) |
 
 ## Angle
 
-Chosen 2026-12-09, merged from the three proposed angles.
+Chosen 2026-12-09, merged from the three proposed angles; story changed in round 4 (VPC-D24).
 
 | Field | Value |
 |---|---|
 | Section title | VPC Peering & Transit Gateway: Connecting the Sky |
 | Promise | Look at a diagram of N VPCs, pick VPC Peering or Transit Gateway, and explain why |
-| Arc | Basics, VPC Peering, the limits of peering, the Nitro card underneath, Transit Gateway, how to choose |
-| Opening hook | Two offices of one company that cannot call each other until someone builds the line |
+| Arc | Your lab in one account, a bank in many; basics; VPC Peering and what runs underneath; the limits of peering; Transit Gateway, shared egress and the link home; how to choose |
+| Opening hook | In your labs everything lives in one account; at a bank every team owns its own, and their networks must still talk |
 | Closing takeaway | Start with a bridge, grow into a hub |
-| Visual register | Everyday examples only in the opening and the openers of each part; AWS architecture diagrams with the official icons for the technical parts, drawn and then zoomed into; an isometric server for the Nitro card; a recap slide of rounded tiles after each part |
-| Leaves out | AWS Cloud WAN, AWS PrivateLink, multi-region designs, BGP |
-| Fit | Starts from what a developer who deploys onto AWS already knows (VPC, subnet, route table) and moves one step at a time |
+| Visual register | Story frames drawn as AWS account boxes with team labels in the opening and the part openers; AWS architecture diagrams with the official icons for the technical parts, drawn and then zoomed into; an isometric zoom from a data center to the Nitro card; a recap slide of rounded tiles after each part |
+| Leaves out | AWS Cloud WAN, AWS PrivateLink, inter-Region Transit Gateway peering, BGP |
+| Fit | Starts from what a student who deploys onto AWS already knows (VPC, subnet, route table) and moves one step at a time |
 
 Not taken:
 
 - Angle A alone, "Peering works until your fourth VPC" (scale pain, then the right tool), Angle B alone, "Three things VPC peering will never do for you" (myth and correction), and Angle C alone, "From 2 VPCs to 20" (case study): the author liked all three and asked for one talk running from the basics into VPC Peering and then Transit Gateway; A's counting, B's myths and C's growing company are folded into the merged arc.
 - One everyday metaphor carried through the whole talk (islands, bridges and a central harbour): the author asked for AWS architecture diagrams in the technical parts.
+- Everyday openers of rounds 1 to 3 (two offices with no phone line, a skybridge between two buildings, a city that builds a central station): the presenter found them forced; replaced by the bank story in round 4.
+- An online shop (Orders, Payment, Delivery) or a food delivery app as the story: its services could live in one EKS cluster, so separate accounts look unmotivated; the presenter chose the bank.
 
 ## Key messages
 
 A VPC peering connection is a private bridge between two VPCs; a Transit Gateway is a hub for many.
 
-1. Peering is cheap, fast and simple, but it is not transitive and it shares no way out.
+1. Peering is cheap, fast, private and simple, but it is not transitive and it shares no way out.
 2. A full mesh of peerings grows as n(n-1)/2, a hub grows as n.
-3. Transit Gateway routes through the hub and separates environments, at the price of one hop and a charge per hour and per GB.
+3. Transit Gateway routes through the hub, separates environments, shares one way out and one line home, at the price of one hop and a charge per hour and per GB.
 
 ## Audience rules
 
 | Term | Everyday name on first use |
 |---|---|
+| AWS account | A team's own space on AWS, with its own bill and permissions |
 | CIDR block | The VPC's address range |
+| Prefix length (`/16`) | How many leading bits are fixed |
 | Route table | The signpost that tells a packet where to go next |
+| Security group | The door guard of each instance |
 | VPC peering connection | A private bridge between two VPCs |
 | Transitive routing | Passing through one network to reach another |
 | Edge-to-edge routing | Borrowing the other VPC's way out (its NAT or internet gateway) |
 | Transit Gateway attachment | A VPC's connection to the hub |
+| NAT gateway | The shared way out to the internet for private instances |
+| Site-to-Site VPN | An encrypted tunnel over the internet to your own data center |
+| Direct Connect | A private line from your data center into AWS |
 | Data plane | The part that actually moves the packets |
 
 Words left out of the talk: BGP, ECMP, SR-IOV, Cloud WAN, PrivateLink.
 
 ## Word outline
 
-Round 1. Cover and closing carry the section title and the takeaway; every other title is a claim.
+Round 4. Cover and closing carry the section title and the takeaway, the Q&A slide carries "Questions?"; every other title is a claim on one line or two even lines (VPC-D17). "Was" names the slide of round 3 it comes from.
 
-| Slide | Beat | Title | Points | Evidence | Time |
-|---|---|---|---|---|---|
-| 1 | Cover | VPC Peering & Transit Gateway: Connecting the Sky | Speaker, event, FCAJ | - | 0 |
-| 2 | Opening hook | Two offices of one company cannot call each other until someone builds the line | Same company, separate networks; a line has to be built; today: how AWS builds it | Everyday illustration | 1 |
-| 3 | Basics | Your app already lives in a private network: a VPC | Address range; subnets in Availability Zones; your EC2 or container inside | Architecture diagram: VPC, 2 subnets, instance | 1.5 |
-| 4 | Basics | The route table decides where packets leave a subnet | `local` route; `0.0.0.0/0` to the internet gateway; one table per subnet | Diagram, zoom into the route table | 1.5 |
-| 5 | Basics | Two VPCs cannot talk by default, even in one account | Isolation is the default; no route between them; something must connect them | Diagram: two VPCs, blocked packet | 1 |
-| 6 | Recap 1 | A VPC is private and isolated by default | VPC = private network; route table = signpost; isolated by default | Rounded tiles | 0.5 |
-| 7 | Peering opener | A private bridge between two buildings beats going out through the street | Everyday image of a skybridge | Everyday illustration | 0.5 |
-| 8 | Peering | A VPC peering joins two VPCs like one network | Private IPs; same or other account; same or other Region; stays on the AWS backbone | Diagram: dev VPC, prod VPC, peering | 1.5 |
-| 9 | Peering | Peering works only once both sides add a route | Request and accept; route in both tables; security groups still apply | Diagram, zoom into both route tables | 1.5 |
-| 10 | Peering | Overlapping address ranges make peering impossible, so plan CIDR blocks first | `10.0.0.0/16` against `10.0.0.0/16` is rejected; overlap blocks even with secondary blocks | AWS whitepaper | 1 |
-| 11 | Peering, optional | Creating a peering takes three steps in the console: request, accept, route | Mock AWS Console screens in Cloudscape style | Walkthrough, kept only if time allows | 1.5 |
-| 12 | Recap 2 | Peering: a bridge with routes on both sides | Bridge between two VPCs; routes on both sides; no overlapping ranges | Rounded tiles | 0.5 |
-| 13 | Limits | Peering is not transitive: A cannot reach C via B | The quiz first; the packet stops at B; A-C needs its own peering | Diagram: 3 VPCs, animated packet | 1.5 |
-| 14 | Limits | A peer cannot borrow your NAT or internet gateway | No edge-to-edge routing; also VPN and Direct Connect | re:Post article | 1 |
-| 15 | Limits | Each new VPC needs a peering to every other VPC | 4 VPCs = 6, 10 = 45, 20 = 190; every route table edited by hand | Mesh drawn line by line | 1.5 |
-| 16 | Limits | AWS calls multi-VPC peering an anti-pattern | Well-Architected REL02-BP04; 50 peerings per VPC, up to 125 | Well-Architected, quotas page | 0.5 |
-| 17 | Recap 3 | Peering: not transitive, no shared way out | Not transitive; no shared way out; mesh grows as n(n-1)/2 | Rounded tiles | 0.5 |
-| 18 | Nitro | VPC networking does not run on your server's CPU: it runs on a dedicated Nitro card | Nitro card, security chip, hypervisor; the VPC data plane offloaded; ENA is what your instance sees | Isometric server, zoom into the Nitro Card for VPC | 1.5 |
-| 19 | Nitro | The Nitro card encrypts traffic between peered VPCs, but not through a transit gateway | AES-256-GCM on supported instances; same or peered VPC; not through a load balancer or transit gateway | Nitro security whitepaper | 1 |
-| 20 | Recap 4 | Nitro moves VPC networking onto a card | Networking on hardware; host CPU left to you; encryption in VPC and peering | Rounded tiles | 0.5 |
-| 21 | Hub opener | A city that outgrows its bridges builds a central station | Everyday image of a transit hub | Everyday illustration | 0.5 |
-| 22 | Transit Gateway | Transit Gateway: one hub, one attachment per VPC | 10 VPCs = 10 attachments instead of 45 peerings; up to 5000 attachments per Region | Diagram: mesh morphs into hub and spoke | 1.5 |
-| 23 | Transit Gateway | Transit Gateway routes A to C through the hub | Packet passes through the hub; routing held in one place | Diagram, animated packet through the hub | 1 |
-| 24 | Transit Gateway | Route tables keep dev and prod apart on one hub | Association and propagation; dev cannot reach prod; shared services reach both | Diagram, zoom into two TGW route tables | 1.5 |
-| 25 | Transit Gateway | The hub costs one extra hop and a charge per hour and per gigabyte | Added latency; per-attachment hourly charge and per-GB processing, Singapore prices; no security group cross-reference | Pricing page, whitepaper comparison | 1 |
-| 26 | Recap 5 | Transit Gateway: one hub for every VPC | One hub, n attachments; transitive routing; route tables for separation | Rounded tiles | 0.5 |
-| 27 | Choose | Peering costs less in dollars; the hub pays back in effort as VPCs grow | Monthly bill of 3 and 10 VPCs with each option, Singapore prices; connections to manage: 3 against 3, 45 against 10 | `content/research/pricing-singapore.md` | 1.5 |
-| 28 | Choose | Count your VPCs, check whether traffic must pass through, then pick | Decision table: VPC count, transit need, cost | When-to-pick table | 1.5 |
-| 29 | Closing | Start with a bridge, grow into a hub | Takeaway; GitHub and LinkedIn QR codes | FCAJ closing slide | 1 |
+| Slide | Was | Beat | Title | Points | Evidence | Time |
+|---|---|---|---|---|---|---|
+| 1 | 1 | Cover | VPC Peering & Transit Gateway: Connecting the Sky | Speaker, event, FCAJ | - | 0 |
+| 2 | new | Opening | In your labs, everything lives in one account and one VPC | One account, one VPC, the app and its database together; normal while learning | Story frame | 1 |
+| 3 | 2 | Opening | A bank gives every team its own AWS account | Teams own a part of the business; own account, own pipeline; teams ship on their own; one shared account breeds conflicts; today: how their networks talk | AWS multi-account whitepaper | 1.5 |
+| 4 | 3 | Basics | Your app already lives in a private network: a VPC | Address range; subnets in Availability Zones; your EC2 or container inside | Architecture diagram, zoom into the CIDR | 1.5 |
+| 5 | new | Basics | The number after the slash says how many addresses you get | 32 bits; `/16` fixes 16, leaves 65,536; `/24` leaves 256; VPC from `/16` to `/28`; 5 kept per subnet | VPC CIDR docs | 1.5 |
+| 6 | 4 | Basics | The route table decides where packets leave a subnet | `local` route; `0.0.0.0/0` fixes no bit, so it matches everything, to the internet gateway; the most specific route wins | Diagram, zoom into the route table | 1.5 |
+| 7 | 5 | Basics | Two team accounts, two VPCs: they cannot talk by default | Mobile App and Payments accounts; isolation is the default; no route between them | Diagram: two accounts, blocked packet | 1 |
+| 8 | 6 | Recap 1 | A VPC is private and isolated by default | Private network with a range; route table = signpost; isolated by default | Rounded tiles | 0.5 |
+| 9 | 7 | Peering opener | The mobile app must call Payments to move money | The app's API in one account, Payments in another; two ways to connect them | Story frame | 0.5 |
+| 10 | 8 | Peering | A VPC peering joins two VPCs like one network | Private IPs; same or other account; same or other Region; stays on the AWS backbone | Diagram: Mobile App VPC, Payments VPC, peering | 1.5 |
+| 11 | new | Peering | Going over the internet works, but opens Payments to the world | Public address, internet gateway and an open door on both sides, paid per GB; peering keeps private addresses and never touches the internet | Peering docs, Singapore prices | 1.5 |
+| 12 | new | Under the hood | The bridge is not a cable: it lives in AWS hardware | Data center, hall, row of racks, one rack, one server | Isometric zoom chain | 1 |
+| 13 | 18 | Under the hood | VPC networking runs on a dedicated Nitro card, not your CPU | Nitro card, security chip, hypervisor; the VPC data plane offloaded; ENA is what your instance sees | Isometric server, zoom into the Nitro Card for VPC | 1.5 |
+| 14 | 19 | Under the hood | The Nitro card encrypts traffic between peered VPCs, but not through a transit gateway | AES-256-GCM on supported instances; same or peered VPC; not through a load balancer or transit gateway | Nitro security whitepaper | 1 |
+| 15 | 9 | Peering | Peering works only once both sides add a route | Mobile App requests, Payments accepts; route in both tables | Diagram, zoom into both route tables | 1.5 |
+| 16 | new | Peering | A route opens the road; the security group decides who gets in | Stateful, allow rules only, nothing in by default; Payments allows 443 from the app's security group; the reporting job on 5432 is refused | Security group docs | 1.5 |
+| 17 | 10 | Peering | Overlapping address ranges make peering impossible | Lending took `10.1.0.0/16` like Payments: rejected; plan ranges for every team first | AWS whitepaper | 1 |
+| 18 | 11 | Peering | Creating a peering takes three steps: request, accept, route | Mock AWS Console screens in Cloudscape style | Walkthrough | 1.5 |
+| 19 | 12 + 20 | Recap 2 | Peering: a private bridge with routes on both sides | Private bridge, no internet; runs on the Nitro card; routes on both sides and the security group at the door; no overlapping ranges | Rounded tiles | 0.5 |
+| 20 | 13 | Limits | Peering is not transitive: the app cannot reach Fraud through Payments | The quiz first; the packet stops at Payments; app-Fraud needs its own peering | Diagram: 3 accounts, animated packet | 1.5 |
+| 21 | 14 | Limits | A peer cannot borrow your NAT, VPN or Direct Connect | No edge-to-edge routing; Payments' link to core banking is not Mobile App's | re:Post article | 1 |
+| 22 | 15 | Limits | Each new team VPC needs a peering to every other | 4 VPCs = 6, 10 = 45, 20 = 190; every route table edited by hand | Mesh drawn line by line | 1.5 |
+| 23 | 16 | Limits | AWS calls multi-VPC peering an anti-pattern | Well-Architected REL02-BP04; 50 peerings per VPC, up to 125 | Well-Architected, quotas page | 0.5 |
+| 24 | 17 | Recap 3 | Peering: not transitive, no shared way out | Not transitive; no shared way out; mesh grows as n(n-1)/2 | Rounded tiles | 0.5 |
+| 25 | 21 | Hub opener | The network team builds one hub and shares it with every team | Network account owns the transit gateway; shared to the organization through AWS RAM; each team attaches its VPC | Story frame, RAM docs | 1 |
+| 26 | 22 | Transit Gateway | Transit Gateway: one hub, one attachment per VPC | 10 VPCs = 10 attachments instead of 45 peerings; up to 5000 attachments per Region | Diagram: mesh morphs into hub and spoke | 1.5 |
+| 27 | 23 | Transit Gateway | Transit Gateway routes the app to Fraud through the hub | Packet passes through the hub; routing held in one place | Diagram, animated packet through the hub | 1 |
+| 28 | 24 | Transit Gateway | Route tables keep dev and prod apart on one hub | Association and propagation; dev cannot reach prod; shared services reach both | Diagram, zoom into two TGW route tables | 1.5 |
+| 29 | new | Transit Gateway | One egress VPC gives every team the way out peering could not share | Every team VPC sends `0.0.0.0/0` to the hub; NAT gateways and Network Firewall in one egress VPC; fewer NAT gateways against 0.02 USD per GB through the hub | Multi-VPC whitepaper, Singapore prices | 1.5 |
+| 30 | new | Hybrid | One VPN or Direct Connect on the hub links core banking to every team | Core banking on premises; one attachment on the hub reaches every VPC; with peering every VPC needs its own link | TGW docs | 1.5 |
+| 31 | new | Hybrid | VPN connects in hours; Direct Connect gives a private line | VPN encrypted over the internet, per-tunnel limit; Direct Connect dedicated port speeds, steady latency, weeks to deliver; Direct Connect first, VPN as backup | VPN and Direct Connect docs | 1 |
+| 32 | 25 | Transit Gateway | The hub costs one extra hop and a charge per hour and per gigabyte | Added latency; 0.07 USD per attachment per hour, 0.02 USD per GB, Singapore; security group references still work in the same Region | Pricing, TGW docs | 1 |
+| 33 | 26 | Recap 4 | Transit Gateway: one hub for every VPC and the way home | One hub, n attachments; transitive routing with route tables; one way out and one line to the data center | Rounded tiles | 0.5 |
+| 34 | 27 | Choose | Peering costs less in dollars; the hub pays back in effort as VPCs grow | Monthly bill of 3 and 10 VPCs with each option, Singapore prices; connections to manage: 3 against 3, 45 against 10 | `content/research/pricing-singapore.md` | 1.5 |
+| 35 | 28 | Choose | Count your VPCs, check what must pass through, then pick | Decision table: VPC count, transit need, shared egress or on premises, cost | When-to-pick table | 1.5 |
+| 36 | new | Q&A | Questions? | The talk's icons around the word | - | 0 |
+| 37 | 29 | Closing | Start with a bridge, grow into a hub | Takeaway; GitHub and LinkedIn QR codes | FCAJ closing slide | 1 |
 
-Total: 30 minutes with slide 11, 28.5 without.
+Total: 40 minutes before questions.
 
-## Metaphor table
+## Story frames
 
-Everyday images open the talk and each part only; the technical slides speak in AWS architecture diagrams.
+The opening and the part openers show the bank, never an everyday analogy; the technical slides speak in AWS architecture diagrams.
 
-| Everyday image | Technical meaning | Slides |
+| Frame | Technical meaning | Slides |
 |---|---|---|
-| Two offices of one company with no phone line between them | Two VPCs, isolated by default | 2 |
-| A private skybridge between two buildings, instead of going down to the street | VPC peering: private path, no internet | 7 |
-| A city that outgrows its bridges builds a central station | Transit Gateway: one hub, one line per VPC | 21 |
-| Signpost | Route table | 4, 9, 24 (spoken only) |
+| A student's lab: one account box holding one VPC | The single-account habit | 2 |
+| SkyBank's account boxes, one per team, each with its pipeline | Multi-account organization | 3 |
+| The app's account calling the Payments account | Two VPCs in two accounts that must talk | 9 |
+| The network team's account holding one hub, shared to every team | Transit Gateway shared through AWS RAM | 25 |
+| Signpost | Route table | 6, 15, 28 (spoken only) |
+| Door guard | Security group | 16 (spoken only) |
 
 ## Visual outline
 
-Shared figures keep their colour, size and place between neighbouring slides: VPC A (left, green border), VPC B (right), VPC C (bottom) from slide 5 to slide 15; the mesh of slide 15 is the figure that morphs into the hub on slide 22. Beats are the fragments, in order; F1 is the opening rest state.
+Round 4. Shared figures keep their colour, size and place between neighbouring slides: the account boxes of slide 3 return as the account labels on every diagram; Mobile App (left, green VPC border) and Payments (right) keep their places from slide 7 to slide 17; Fraud joins at the bottom on slide 20; the mesh of slide 22 is the figure that morphs into the hub on slide 26; the hub of slide 26 is the figure slides 27 to 30 build on. Beats are the fragments, in order; F1 is the opening rest state.
 
-| Slide | Visual | Metaphor | Beats | Ambient | Background |
+| Slide | Visual | Story | Beats | Ambient | Background |
 |---|---|---|---|---|---|
 | 1 | Cover: title, presenter name and role, event line | none | none | background arc settles | `arc-glow.svg` |
-| 2 | Two office buildings drawn in flat line art, a dashed phone line between them that is missing; claim as a big statement on the left | Two offices | F1 buildings and claim; F2 the missing line drawn in, then a red cross on it; F3 "Today: how AWS builds the line" | none | bloom |
-| 3 | AWS diagram built up: AWS Cloud, Region, VPC `10.0.0.0/16`, two AZ boxes, one subnet each, an EC2 instance labelled "your app"; camera zooms into the VPC label to reveal "private network" | none | F1 AWS Cloud and Region; F2 VPC box draws its border, CIDR appears; F3 subnets in two AZs; F4 the instance enters, labelled "your app"; F5 zoom to the CIDR: "the VPC's address range" | none | slate |
-| 4 | Same diagram as slide 3, moved left; a route table card slides in on the right; zoom into its rows | Signpost (spoken) | F1 diagram from slide 3; F2 route table card with `10.0.0.0/16 -> local`; F3 row `0.0.0.0/0 -> igw` highlighted, internet gateway icon enters and a packet goes out; F4 "one route table per subnet" note | packet loop out to the internet gateway | slate |
-| 5 | Two VPCs side by side (A `10.0.0.0/16`, B `10.1.0.0/16`), a packet leaves A towards B and stops at A's border with a red block | none | F1 both VPCs; F2 packet travels and bounces at the border; F3 "no route between them" with both route tables showing only `local` | packet bounce loop | slate |
-| 6 | Recap: three rounded tiles - VPC icon "VPC = your private network", router icon "Route table = signpost", lock drawn on two boxes "Isolated by default" | none | F1 tiles rise in one by one at rest | none | `aurora-teal.svg` |
-| 7 | Two buildings with a glass skybridge between them, a person walking across; below, a faint street with traffic | Skybridge | F1 buildings; F2 skybridge draws across; F3 claim line | person walks the bridge | bloom |
-| 8 | Slide 5 figure reused: VPC A "dev" and VPC B "prod"; a peering connection icon in the middle, a line draws between the VPCs; labels "private IPs", "same or other account", "same or other Region", "stays on the AWS backbone" | none | F1 two VPCs; F2 peering line draws with the peering icon; F3 the four properties enter one by one as chips | packets flow both ways along the peering line | slate |
-| 9 | Same figure; both route tables zoom in under their VPC; the row `10.1.0.0/16 -> pcx-1a2b` appears in A, `10.0.0.0/16 -> pcx-1a2b` in B; packet crosses only after both rows exist | Signpost (spoken) | F1 figure with peering line, packet stuck; F2 request then accept badges; F3 route added in A, packet still returns blocked; F4 route added in B, packet makes the round trip; F5 note "security groups still apply" | round trip loop after F4 | slate |
-| 10 | Two VPC labels with the same CIDR `10.0.0.0/16`; the peering line tries to draw and snaps with a red "rejected"; then B re-labels to `10.1.0.0/16` and the line connects | none | F1 two identical CIDRs; F2 line snaps, "overlap"; F3 rule: plan CIDR blocks first, B re-labelled, line connects | none | slate |
-| 11 | Optional walkthrough: three mock console panels in Cloudscape style (Create peering connection form, Accept request dialog, Edit routes table), one after another; a cursor clicks the primary button | none | F1 panel 1 "Request"; F2 panel 2 "Accept"; F3 panel 3 "Route" | cursor moves between fields | slate |
-| 12 | Recap: three tiles - peering icon "Private bridge between two VPCs", two route rows "Routes on both sides", two overlapping circles "No overlapping ranges" | none | F1 tiles at rest | none | `aurora-green.svg` |
-| 13 | Three VPCs A, B, C in a line, peerings A-B and B-C; question "Can A reach C?"; a packet from A arrives at B and stops; a dashed A-C peering appears as the answer | none | F1 three VPCs and two peerings, question on screen; F2 packet A to B, stops at B with "not transitive"; F3 dashed A-C peering: "needs its own peering" | none | slate |
-| 14 | VPC A with a NAT gateway and an internet gateway, peered VPC B; B's packet aims for A's internet gateway and is blocked at A's edge | none | F1 A with NAT and IGW, B peered; F2 packet from B blocked; F3 "no edge-to-edge routing: no NAT, no IGW, no VPN, no Direct Connect" | none | slate |
-| 15 | Full mesh drawn line by line: 4 VPCs (6 lines), then 10 (45 lines), then 20 (190 lines) with a big counter | none | F1 4 VPCs, 6 lines, counter 6; F2 10 VPCs, counter 45; F3 20 VPCs, counter 190, formula `n(n-1)/2` | none | sweep |
-| 16 | One big quote card: "Well-Architected REL02-BP04: peering more than two VPCs is an anti-pattern", with quota chips "50 per VPC, up to 125" | none | F1 quote; F2 quota chips | none | navy |
-| 17 | Recap: three tiles - three VPCs with a broken middle "Not transitive", blocked gateway "No shared way out", tangle of lines "Mesh grows as n(n-1)/2" | none | F1 tiles at rest | none | `aurora-magenta.svg` |
-| 18 | Isometric server drawn in SVG: chassis, CPU and memory, three Nitro cards, the security chip; camera zooms into the Nitro Card for VPC; label "VPC data plane runs here"; ENA arrow to the instance | none | F1 isometric server; F2 parts labelled: host CPU "yours", Nitro cards, security chip; F3 zoom into the Nitro Card for VPC, "VPC data plane"; F4 ENA arrow: "what your instance sees" | slow light pulse along the card traces | violet with `cubes.svg` |
-| 19 | Three paths from the same Nitro card: same VPC (lock, green), peered VPC (lock, green), through a transit gateway (no lock, grey) | none | F1 same VPC encrypted; F2 peered VPC encrypted; F3 through the transit gateway: not encrypted by the card | packets with a lock on the green paths | violet |
-| 20 | Recap: three tiles - card icon "Networking on hardware", CPU "Host CPU left for you", lock "Encrypted within VPC and peering" | none | F1 tiles at rest | none | `aurora-gold.svg` |
-| 21 | City skyline with tangled bridges, then a central station drawn in the middle with straight lines to each building | Central station | F1 tangled bridges; F2 station and straight lines; F3 claim line | trains move along the lines | bloom |
-| 22 | The 10-VPC mesh of slide 15 morphs: the 45 lines collapse into 10 spokes to a Transit Gateway icon in the centre; counter 45 to 10 | none | F1 mesh of 10 VPCs, counter 45; F2 morph to hub and spoke, counter 10 attachments; F3 chip "up to 5000 attachments per Region" | none | slate |
-| 23 | Hub figure with three VPCs A, B, C; a packet from A goes into the hub and out to C; one route table at the hub highlighted | none | F1 hub with A, B, C; F2 packet A to hub to C, "transitive"; F3 hub route table zooms in: routes held in one place | packet loop A to C | slate |
-| 24 | Hub with dev VPCs, prod VPCs and a shared-services VPC; two TGW route tables (dev, prod); association and propagation lines; dev packet to prod blocked, both reach shared | none | F1 hub with three groups; F2 dev route table zooms in; F3 prod route table; F4 dev to prod blocked, both reach shared services | none | slate |
-| 25 | Split: left the extra hop (A to hub to B against A to B), right the price card "0.07 USD per attachment per hour, 0.02 USD per GB, Singapore" | none | F1 hop comparison; F2 price card; F3 note "no security group reference across the hub" | none | sweep |
-| 26 | Recap: three tiles - hub icon "One hub, one attachment per VPC", arrow through hub "Transitive routing", two tables "Route tables separate environments" | none | F1 tiles at rest | none | `aurora-teal.svg` |
-| 27 | Two-column comparison for 3 and 10 VPCs: monthly bill (peering 10 USD, hub 183 USD; peering 10 USD, hub 541 USD) and connections to manage (3 against 3; 45 against 10) | none | F1 3 VPCs: bill and connections; F2 10 VPCs: bill and connections; F3 takeaway "pay in dollars or pay in effort" | none | navy |
-| 28 | Decision table: rows "2 or 3 VPCs, no transit" -> peering; "many VPCs or transit needed" -> Transit Gateway; "separate dev and prod" -> Transit Gateway route tables | none | F1 table header; F2 row 1; F3 row 2; F4 row 3 | none | navy |
-| 29 | Closing: white "Thank you!", takeaway line "Start with a bridge, grow into a hub", QR codes for LinkedIn and GitHub | none | none | background sweep settles | `light-sweep.svg` |
+| 2 | One AWS account box, one VPC inside, an EC2 "app" and an RDS "database" side by side; a laptop labelled "your lab" | Lab | F1 account box and VPC; F2 app and database enter; F3 line "Normal while learning" | packet between app and database | bloom |
+| 3 | The lab box of slide 2 shrinks to the corner; five account boxes appear in a row (Mobile App, Payments, Fraud, Lending, Data), each with its team icon and a small pipeline strip under it; a single crowded "shared account" with crossed pipelines fades in and out as the counter-example | SkyBank | F1 five team accounts; F2 each pipeline lights and ships on its own; F3 the shared account: two pipelines collide, "conflicts"; F4 "Today: how their networks talk" | pipelines pulse in turn | bloom |
+| 4 | AWS diagram built up: AWS Cloud, Region, VPC `10.0.0.0/16`, two AZ boxes, one subnet each, an EC2 instance labelled "your app"; the camera zooms into the CIDR label itself, no separate line of text | none | F1 AWS Cloud and Region; F2 VPC box draws its border, CIDR appears; F3 subnets in two AZs; F4 the instance enters, labelled "your app"; F5 zoom into `10.0.0.0/16`, it glows | none | slate |
+| 5 | Continues from the zoomed CIDR: `10.0.0.0/16` splits into four octets, then into 32 bit cells; the first 16 cells lock (orange), the last 16 stay free; a counter counts 2^16 = 65,536; a table of `/16`, `/20`, `/24`, `/28` with their counts; a subnet `10.0.1.0/24` with 5 cells struck "kept by AWS" | none | F1 the address in four octets; F2 the 32 bits, 16 locked, counter 65,536; F3 table of prefix lengths; F4 subnet with 5 kept addresses, "VPC: `/16` to `/28`" | free bits flicker | slate |
+| 6 | Same diagram as slide 4, moved left; a route table card slides in on the right; zoom into its rows; `0.0.0.0/0` shows its 32 cells all free | Signpost (spoken) | F1 diagram from slide 4; F2 route table card with `10.0.0.0/16 -> local`; F3 row `0.0.0.0/0 -> igw` highlighted, its bit strip shows no locked bit: "matches everything", internet gateway icon enters and a packet goes out; F4 "the most specific route wins" | packet loop out to the internet gateway | slate |
+| 7 | Two account boxes (Mobile App, Payments), a VPC in each (`10.0.0.0/16`, `10.1.0.0/16`); a packet leaves the app towards Payments and stops at the account border with a red block | Mobile App, Payments | F1 both accounts and VPCs; F2 packet travels and bounces at the border; F3 "no route between them" with both route tables showing only `local` | packet bounce loop | slate |
+| 8 | Recap: three rounded tiles - VPC icon with `/16` "Your private network", router icon "Route table = signpost", lock on two boxes "Isolated by default" | none | F1 tiles rise in one by one at rest | none | `aurora-teal.svg` |
+| 9 | Story frame: phone with the bank app, a "Transfer" button pressed; an arrow from the Mobile App account to the Payments account with a question mark; two faint candidate paths, one over a cloud labelled "internet", one straight and private | Mobile App, Payments | F1 phone and the two accounts; F2 the call arrow with "?"; F3 the two candidate paths | the transfer button pulses | bloom |
+| 10 | Slide 7 figure reused: Mobile App VPC and Payments VPC; a peering connection icon in the middle, a line draws between the VPCs; chips "private IPs", "same or other account", "same or other Region", "stays on the AWS backbone" | Mobile App, Payments | F1 two VPCs; F2 peering line draws with the peering icon; F3 the four chips enter one by one | packets flow both ways along the peering line | slate |
+| 11 | Split: left the internet path - each VPC gains an internet gateway, a public IP and a security group open to the internet; the packet leaves through the internet cloud and comes back in; warning chips "public address", "door open to the world", "paid per GB"; right the peering path - private IPs, no gateway, a short line | Mobile App, Payments | F1 internet path drawn; F2 the warning chips, a stranger's packet knocks at Payments' public door; F3 peering path with "private, never on the internet" | stranger packets knock on the left | sweep |
+| 12 | Isometric zoom chain, one continuous camera: an AWS data center building on a campus; the roof lifts into a hall of rack rows; the camera flies down one row; stops at one rack with blinking units; one server slides out of the rack | none | F1 the data center building; F2 the hall of rack rows; F3 one row; F4 one rack; F5 one server slides out | rack LEDs blink, cool air lines drift | violet with `cubes.svg` |
+| 13 | The server of slide 12, lid open, isometric: chassis, CPU and memory, three Nitro cards, the security chip; camera zooms into the Nitro Card for VPC; label "VPC data plane runs here"; ENA arrow to the instance | none | F1 isometric server; F2 parts labelled: host CPU "yours", Nitro cards, security chip; F3 zoom into the Nitro Card for VPC, "VPC data plane"; F4 ENA arrow: "what your instance sees" | slow light pulse along the card traces | violet |
+| 14 | Three paths from the same Nitro card: same VPC (lock, green), peered VPC (lock, green), through a transit gateway (no lock, grey) | none | F1 same VPC encrypted; F2 peered VPC encrypted; F3 through the transit gateway: not encrypted by the card | packets with a lock on the green paths | violet |
+| 15 | Slide 10 figure; both route tables zoom in under their VPC; the row `10.1.0.0/16 -> pcx-1a2b` appears in Mobile App, `10.0.0.0/16 -> pcx-1a2b` in Payments; packet crosses only after both rows exist | Signpost (spoken) | F1 figure with peering line, packet stuck; F2 request from Mobile App, accept by Payments; F3 route added in Mobile App, packet still returns blocked; F4 route added in Payments, packet makes the round trip | round trip loop after F4 | slate |
+| 16 | Slide 15 figure, zoom into Payments: a security group box (red dashed, as AWS draws it) around the Payments API and its database; inbound rules card: `443 from sg-mobile-api`; two packets from Mobile App: the API call on 443 passes, the reporting job on 5432 is stopped at the security group line | Door guard (spoken) | F1 security group box drawn around Payments; F2 rules card, "allow rules only, nothing in by default"; F3 API call on 443 passes; F4 reporting job on 5432 refused, "peering and routes were not enough" | API call loop through the open rule | slate |
+| 17 | Lending account joins with `10.1.0.0/16`, the same label as Payments; the peering line tries to draw and snaps with a red "rejected"; Lending re-labels to `10.3.0.0/16` and the line connects; a small plan table of every team's range appears | Lending, Payments | F1 two identical CIDRs; F2 line snaps, "overlap"; F3 Lending re-labelled, line connects, team range table: "plan ranges first" | none | slate |
+| 18 | Walkthrough: three mock console panels in Cloudscape style (Create peering connection form, Accept request dialog, Edit routes table), one after another; a cursor clicks the primary button | none | F1 panel 1 "Request"; F2 panel 2 "Accept"; F3 panel 3 "Route" | cursor moves between fields | slate |
+| 19 | Recap: four tiles - peering icon "Private bridge, no internet", card "Runs on the Nitro card", route rows and a shield "Routes both sides, security group at the door", two overlapping circles "No overlapping ranges" | none | F1 tiles at rest | none | `aurora-green.svg` |
+| 20 | Three accounts: Mobile App, Payments, Fraud; peerings app-Payments and Payments-Fraud; question "Can the app reach Fraud?"; a packet from the app arrives at Payments and stops; a dashed app-Fraud peering appears as the answer | Mobile App, Payments, Fraud | F1 three VPCs and two peerings, question on screen; F2 packet stops at Payments with "not transitive"; F3 dashed app-Fraud peering: "needs its own peering" | none | slate |
+| 21 | Payments VPC with a NAT gateway, an internet gateway and a VPN to the core banking data center; peered Mobile App VPC; the app's packet aims for each way out in turn and is blocked at Payments' edge | Payments, core banking | F1 Payments with NAT, IGW and VPN, app peered; F2 packet to the internet blocked; F3 packet to core banking blocked, "no edge-to-edge routing: no NAT, no IGW, no VPN, no Direct Connect" | none | slate |
+| 22 | Full mesh drawn line by line with team labels: 4 VPCs (6 lines), then 10 (45 lines), then 20 (190 lines) with a big counter | SkyBank grows | F1 4 VPCs, 6 lines, counter 6; F2 10 VPCs, counter 45; F3 20 VPCs, counter 190, formula `n(n-1)/2` | none | sweep |
+| 23 | One big quote card: "Well-Architected REL02-BP04: peering more than two VPCs is an anti-pattern", with quota chips "50 per VPC, up to 125" | none | F1 quote; F2 quota chips | none | navy |
+| 24 | Recap: three tiles - three VPCs with a broken middle "Not transitive", blocked gateway "No shared way out", tangle of lines "Mesh grows as n(n-1)/2" | none | F1 tiles at rest | none | `aurora-magenta.svg` |
+| 25 | Story frame: the Network account in the centre holding a Transit Gateway icon; a RAM share card "shared with: SkyBank organization"; the team accounts around it each draw one attachment line to the hub | Network team | F1 Network account and the hub; F2 RAM share card; F3 each team attaches, one line each | attachment lines pulse | bloom |
+| 26 | The 10-VPC mesh of slide 22 morphs: the 45 lines collapse into 10 spokes to the Transit Gateway in the centre; counter 45 to 10 | none | F1 mesh of 10 VPCs, counter 45; F2 morph to hub and spoke, counter 10 attachments; F3 chip "up to 5000 attachments per Region" | none | slate |
+| 27 | Hub figure with Mobile App, Payments, Fraud; a packet from the app goes into the hub and out to Fraud; one route table at the hub highlighted | Mobile App, Fraud | F1 hub with three VPCs; F2 packet app to hub to Fraud, "transitive"; F3 hub route table zooms in: routes held in one place | packet loop app to Fraud | slate |
+| 28 | Hub with dev VPCs, prod VPCs and a shared-services VPC; two TGW route tables (dev, prod); association and propagation lines; dev packet to prod blocked, both reach shared | none | F1 hub with three groups; F2 dev route table zooms in; F3 prod route table; F4 dev to prod blocked, both reach shared services | none | slate |
+| 29 | Five team VPCs, each with its own NAT gateway and a NAT counter; the NATs fade, one egress VPC (Network account) appears at the hub with two NAT gateways, an AWS Network Firewall and the internet gateway; a packet from Fraud goes hub, firewall, NAT, internet | Network team, Fraud | F1 every team with its own NAT, counter; F2 NATs removed, egress VPC appears, every team's `0.0.0.0/0 -> hub`; F3 packet through the firewall and out; F4 trade-off chip: "fewer NAT gateways, 0.02 USD per GB through the hub" | packet loop out through the egress VPC | slate |
+| 30 | The hub figure; left, the bank's data center (corporate data center box) with core banking `172.16.0.0/16`; first the peering world: each team VPC would need its own link home (five dashed lines, crossed); then one attachment from the data center to the hub; Payments' packet reaches core banking; the hub route table shows `172.16.0.0/16 -> vpn` | Core banking | F1 the data center and core banking; F2 five per-VPC links, crossed: "peering cannot share one"; F3 one attachment on the hub; F4 Payments to core banking through the hub, route row zooms in | packet loop Payments to core banking | slate |
+| 31 | Two lanes from the data center to the hub: top a VPN tunnel over the internet cloud (lock, "encrypted, set up in hours", per-tunnel bandwidth chip); bottom a Direct Connect line through a colocation (dedicated port speed chips, "steady latency, weeks to deliver"); then both together: Direct Connect primary, VPN dashed as backup, label "hybrid cloud" | Core banking | F1 VPN lane; F2 Direct Connect lane; F3 primary and backup together | packets on the active lane | sweep |
+| 32 | Split: left the extra hop (app to hub to Payments against app to Payments), right the price card "0.07 USD per attachment per hour, 0.02 USD per GB, Singapore" | none | F1 hop comparison; F2 price card; F3 note "security group references still work, same Region" | none | sweep |
+| 33 | Recap: three tiles - hub icon "One hub, one attachment per VPC", arrow through hub with two tables "Transitive, separated by route tables", gateway and building "One way out, one line home" | none | F1 tiles at rest | none | `aurora-teal.svg` |
+| 34 | Two-column comparison for 3 and 10 VPCs: monthly bill (peering 10 USD, hub 183 USD; peering 10 USD, hub 541 USD) and connections to manage (3 against 3; 45 against 10) | none | F1 3 VPCs: bill and connections; F2 10 VPCs: bill and connections; F3 takeaway "pay in dollars or pay in effort" | none | navy |
+| 35 | Decision table: rows "2 or 3 VPCs, no transit" -> peering; "many VPCs or transit needed" -> Transit Gateway; "separate dev and prod" -> Transit Gateway route tables; "shared way out or your own data center" -> Transit Gateway | none | F1 table header; F2 row 1; F3 row 2; F4 row 3; F5 row 4 | none | navy |
+| 36 | "Questions?" large in the centre; the talk's icons (VPC, peering, Nitro card, security group, Transit Gateway, NAT gateway, VPN, Direct Connect) on two slow orbits around it; small question bubbles rise and fade between the orbits | none | none | orbits turn, bubbles rise | bloom |
+| 37 | Closing: white "Thank you!", takeaway line "Start with a bridge, grow into a hub", QR codes for LinkedIn and GitHub | none | none | background sweep settles | `light-sweep.svg` |
 
 ## Build guideline
 
-- Diagrams follow the AWS architecture style: group boxes with the official group icon in the top-left corner, service and resource icons from `slide/assets/aws-icons/` used unaltered, labels at least 40 px; Availability Zones are dashed boxes because AWS ships no AZ icon.
+- Diagrams follow the AWS architecture style: group boxes with the official group icon in the top-left corner, service and resource icons from `slide/assets/aws-icons/` used unaltered, labels at least 40 px; Availability Zones are dashed boxes because AWS ships no AZ icon; a security group is a red dashed box, as AWS draws it.
+- Icons to add from the official AWS Architecture Icons package before the build: AWS account group, corporate data center group, Site-to-Site VPN, customer gateway, Direct Connect, AWS Network Firewall, AWS Resource Access Manager, RDS.
 - Colours: VPC border `#7aa116`, Transit Gateway `#8c4fff`, packets AWS orange `#ff9900`, blocked red `#ff5c5c`, allowed green `#3ddc84`; text white on the FCAJ backgrounds.
 - Motion: draw, then zoom: a diagram enters part by part as the presenter names each part, then the camera scales into the part that carries the claim. A packet moves along the path in the flow direction. A figure reused on the next slide keeps its place and colour.
 - Every tween uses `fromTo` in the slide's registered timeline, so a seek lands on the same frame; fragment F<k> is the time beat k reaches rest. A slide script opens each click with `beat(k)`, and `scripts/derive-holds.mjs` measures F<k> from where that beat's last tween ends; no fragment time is typed (VPC-D20).
+- Every slide with something to move carries an ambient loop in `NN.live.js` (VPC-D23).
 - Recaps use the shared rounded tiles (`.sm-tiles`, `.sm-tile`): one drawing and one short line per tile.
 - Text the audience reads is at least 40 px; kicker, copyright and page number are brand chrome.
 
@@ -215,6 +262,7 @@ Shared figures keep their colour, size and place between neighbouring slides: VP
 | 1 | First full outline, 29 slides | Yes, 2026-12-09 |
 | 3 | Titles shortened to one line or two even lines after the presenter asked that no title leave a word alone on its last line; each keeps its claim (slides 3, 4, 5, 8, 9, 13, 14, 15, 16, 22, 23, 24, 25) and the five recaps get a claim instead of "Part N in three tiles" (slides 6, 12, 17, 20, 26) | Yes, 2026-12-10 |
 | 2 | Slide 27 claim changed: Singapore prices show peering cheaper than Transit Gateway at 3 and at 10 VPCs (1,000 GB a month), so "the hub pays for itself" was false on the bill | Yes, 2026-12-10 |
+| 4 | Story changed to SkyBank's team accounts (VPC-D24); everyday openers dropped; new slides 2, 5, 11, 12, 16, 29, 30, 31, 36; Nitro moved into the peering part after slide 11; the Nitro recap folded into recap 2; 40 minutes, 37 slides; the security group claim of round 3 slide 25 corrected | Proposed 2026-12-10 |
 
 ## Verified figures
 
@@ -227,8 +275,10 @@ Shared figures keep their colour, size and place between neighbouring slides: VP
 | 5000 attachments per Region, full mesh against hub and spoke | [AWS whitepaper, multi-VPC](https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/transit-vpc-solution.html#:~:text=5000%20attachments%20per%20Region) |
 | 100 Gbps per VPC attachment per AZ | [Transit Gateway quotas](https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-quotas.html#:~:text=Bandwidth%20per%20VPC%20attachment%20per%20Availability%20Zone) |
 | Peering free to create, same-AZ data free | [What is VPC peering](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html#:~:text=There%20is%20no%20charge%20to%20create%20a%20VPC%20peering%20connection) |
-| Transit Gateway charge model (per attachment hour, per GB); AWS example 0.05 USD per hour per VPC attachment, 0.02 USD per GB in US East (Ohio) | [Transit Gateway pricing](https://aws.amazon.com/transit-gateway/pricing/#:~:text=%240.05%20per%20VPC%20attachment) - Singapore price not yet read |
+| Transit Gateway charge model (per attachment hour, per GB); AWS example 0.05 USD per hour per VPC attachment, 0.02 USD per GB in US East (Ohio) | [Transit Gateway pricing](https://aws.amazon.com/transit-gateway/pricing/#:~:text=%240.05%20per%20VPC%20attachment) |
 | Nitro cards, security chip, hypervisor; Nitro cards run the VPC data plane | [AWS HPC blog, Nitro System](https://aws.amazon.com/blogs/hpc/bare-metal-performance-with-the-aws-nitro-system/#:~:text=Nitro%20cards%20provide%20controllers%20for%20the%20VPC%20data%20plane) |
 | Nitro Card for VPC, ENA interface, in-transit encryption only in the same or peered VPCs, not through a transit gateway | [Security design of the AWS Nitro System](https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-components-of-the-nitro-system.html#:~:text=The%20traffic%20must%20not%20pass%20through%20a%20virtual%20network%20device) |
 | Singapore: Transit Gateway 0.07 USD per attachment hour, 0.02 USD per GB processed; inter-AZ 0.01 USD per GB each direction; monthly totals for 3 and 10 VPCs | `content/research/pricing-singapore.md` (AWS Price List API, effective 2026-12-01, with SKUs) |
 | Peering for more than two VPCs is an anti-pattern | [Well-Architected REL02-BP04](https://docs.aws.amazon.com/wellarchitected/2023-10-03/framework/rel_planning_network_topology_prefer_hub_and_spoke.html#:~:text=Using%20VPC%20peering%20to%20connect%20more%20than%20two%20VPCs) |
+| Security group referencing across a transit gateway: on the gateway and on the VPC attachment, not across TGW peering, not through Network Firewall | [AWS blog, security group referencing for Transit Gateway](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-security-group-referencing-for-aws-transit-gateway/#:~:text=must%20be%20enabled%20on%20both%20the%20transit%20gateway%20and%20the%20Transit%20Gateway%20VPC%20attachment) |
+| CIDR sizes, reserved addresses, security groups, peering privacy, RAM sharing, centralized egress, VPN and Direct Connect, NAT, VPN and Direct Connect prices in Singapore, multi-account guidance | `content/research/storyline-round4.md` |

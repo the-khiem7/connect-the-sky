@@ -19,3 +19,4 @@
 #s11 .row { font-size: 40px; line-height: 1; white-space: nowrap; }
 #s11 .row span { position: static; margin-right: 48px; }
 #s11 .muted { color: #5f6b7a; }
+#s11 .pingrow { left: 36px; top: 270px; width: 1236px; height: 88px; box-sizing: border-box; border: 4px solid #0972d3; border-radius: 14px; pointer-events: none; }

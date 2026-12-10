@@ -9,3 +9,5 @@
 #s28 .s28-h .s28-a{color:#cbd5f5;font-weight:400;font-size:40px}
 #s28 .s28-a img{width:96px;height:96px}
 #s28 .s28-bgicon{display:block;width:96px;height:96px;background:url("assets/aws-icons/service-transit-gateway.svg") center/contain no-repeat}
+#s28 .s28-a{position:relative}
+#s28 .s28-ping{position:absolute;left:0;top:50%;width:96px;height:96px;margin-top:-48px;box-sizing:border-box;border:5px solid #8c4fff;border-radius:50%;pointer-events:none}

@@ -13,3 +13,5 @@
 #s27 .s27-tgw-c{border-color:#8c4fff}
 #s27 #s27-take{position:absolute;left:0;right:0;top:492px;margin:0;font-size:56px;font-weight:700;color:#ff9900;text-align:center}
 #s27 #s27-cap{position:absolute;left:0;right:0;top:590px;margin:0;font-size:32px;color:#cbd5f5;text-align:center}
+#s27 .s27-track{position:relative}
+#s27 .s27-glint{position:absolute;left:0;top:0;width:40px;height:44px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none}

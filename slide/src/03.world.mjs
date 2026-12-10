@@ -1,5 +1,6 @@
 // Shared isometric world for slides 03 and 04 (same camera space, so the hand-off between the slides reads as one camera).
 // World units, z up, origin at the AWS Cloud back corner; see scripts/iso-kit.mjs for the projection.
+import "../../scripts/iso-theme.mjs";
 import * as K from "../../scripts/iso-kit.mjs";
 
 export const W = 1728;

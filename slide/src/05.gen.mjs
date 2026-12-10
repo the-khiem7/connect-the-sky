@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import "../../scripts/iso-theme.mjs";
 import * as K from "../../scripts/iso-kit.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));

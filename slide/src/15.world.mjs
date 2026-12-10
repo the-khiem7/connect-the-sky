@@ -1,6 +1,7 @@
 // Shared helpers for the isometric slides 15, 22, 23 and 24 (ring of VPC slabs, hub platform, bridges at any angle).
 // Built on scripts/iso-kit.mjs. The kit's bridge() only draws axis-aligned runs; a mesh needs chords at any angle, so
 // ribbon() builds the same kind of deck from K.prism() over an oriented rectangle.
+import "../../scripts/iso-theme.mjs";
 import * as K from "../../scripts/iso-kit.mjs";
 
 export const W = 1728;

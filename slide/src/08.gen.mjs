@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import "../../scripts/iso-theme.mjs";
 import * as K from "../../scripts/iso-kit.mjs";
 import { W, GREEN, TEAL, fit, off, shift, bridge, HELPERS } from "./08.world.mjs";
 

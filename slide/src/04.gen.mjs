@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import "../../scripts/iso-theme.mjs";
 import * as K from "../../scripts/iso-kit.mjs";
 import { W, H, CAM3, CAM4, SUBZ, TOPZ, APP, IGW, NET, SUB_A, SUB_B, scene } from "./03.world.mjs";
 

@@ -1,4 +1,5 @@
 // Helpers shared by the isometric generators of slides 08, 13 and 14 (kit workarounds live here, not in iso-kit.mjs).
+import "../../scripts/iso-theme.mjs";
 import * as K from "../../scripts/iso-kit.mjs";
 
 export const W = 1728;

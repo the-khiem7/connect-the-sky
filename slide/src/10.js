@@ -3,10 +3,10 @@ const rise = (id, at, dy = 40, dur = 0.7) => tl.fromTo(S + "-" + id, { opacity: 
 const fade = (id, at, dur = 0.5) => tl.fromTo(S + "-" + id, { opacity: 0 }, { opacity: 1, duration: dur, ease: "power1.out" }, at);
 const gone = (id, at, dur = 0.4) => tl.fromTo(S + "-" + id, { opacity: 1 }, { opacity: 0, duration: dur, immediateRender: false }, at);
 tl.set([S + "-pk", S + "-pkr"], { x: 0, y: 0, opacity: 0 }, 0);
-// Beat 1 (F1 1.5): the Region with dev and prod, an app and its private IP in each
+// Beat 1 (F1 1.5): the Region with the Mobile App and Payments VPCs, an app and its private IP in each
 rise("region", 0.2, 40, 0.6); fade("regionlbl", 0.6, 0.4);
 rise("vpcA", 0.4, 50, 0.6); rise("vpcB", 0.6, 50, 0.6);
-fade("lblA", 0.9, 0.4); fade("cidrA", 0.95, 0.4); fade("lblB", 1.0, 0.4); fade("cidrB", 1.05, 0.4);
+fade("lblA", 0.9, 0.4); fade("acctA", 0.9, 0.4); fade("acctB", 1.0, 0.4); fade("cidrA", 0.95, 0.4); fade("lblB", 1.0, 0.4); fade("cidrB", 1.05, 0.4);
 tl.fromTo(S + "-appA", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.8);
 tl.fromTo(S + "-appB", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.95);
 fade("ipA", 1.1, 0.4); fade("ipB", 1.2, 0.4);
@@ -18,15 +18,9 @@ fade("pcxlbl", 2.8, 0.4);
 beat(3);
 // Beat 3 (F3 5.5): packets cross both ways on private IPs; the four properties enter
 tl.fromTo(S + "-pk", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 3.7);
-tl.fromTo(S + "-pk", { x: 0, y: 0 }, { x: 499, y: 0, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 3.8);
+tl.fromTo(S + "-pk", { x: 0, y: 0 }, { x: 462, y: 0, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 3.8);
 tl.fromTo(S + "-pk", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 5.0);
 tl.fromTo(S + "-pkr", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 3.9);
-tl.fromTo(S + "-pkr", { x: 0, y: 0 }, { x: -499, y: 0, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 4.0);
+tl.fromTo(S + "-pkr", { x: 0, y: 0 }, { x: -462, y: 0, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 4.0);
 tl.fromTo(S + "-pkr", { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 5.2);
 ["chip1", "chip2", "chip3", "chip4"].forEach((k, i) => tl.fromTo(S + "-" + k, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 4.2 + i * 0.25));
-beat(4);
-// Beat 4 (F4 7.5): the camera drops onto the bridge
-tl.fromTo(S + "-cam", { x: 0, y: 0, scale: 1, svgOrigin: "0 0" }, { x: -691.2, y: -139.6, scale: 1.8, svgOrigin: "0 0", duration: 1.2, ease: "power3.inOut" }, 5.7);
-["chip1", "chip2", "chip3", "chip4"].forEach((k) => gone(k, 5.7, 0.5));
-["regionlbl", "lblA", "cidrA", "lblB", "cidrB"].forEach((k) => gone(k, 5.7, 0.5));
-tl.fromTo(S + "-region", { opacity: 1 }, { opacity: 0.3, duration: 0.8, immediateRender: false }, 5.8);

@@ -1,0 +1,25 @@
+#s11 .hd { position: absolute; top: 0; height: 64px; font-size: 48px; line-height: 56px; font-weight: 700; color: #fff; border-bottom: 5px solid; opacity: 0; }
+#s11 .hd.bad { border-color: #ff5c5c; }
+#s11 .hd.good { border-color: #3ddc84; }
+#s11 #s11-divider { position: absolute; left: 970px; top: 8px; width: 0; height: 700px; border-left: 3px dashed rgba(203,213,245,0.4); }
+#s11 .vp { background: rgba(122,161,22,0.08); opacity: 0; }
+#s11 .vp > .sm-group-label { font-size: 40px; }
+#s11 .vp .sg { position: absolute; }
+#s11 .vp .ec2 { position: absolute; width: 96px; height: 96px; display: block; }
+#s11 .ipt { position: absolute; text-align: center; font-size: 40px; line-height: 44px; font-weight: 700; }
+#s11 .ipt.bad { color: #ff5c5c; font-family: "Consolas", "Courier New", monospace; }
+#s11 .ipt.mono { color: #ff9900; font-family: "Consolas", "Courier New", monospace; }
+#s11 .pub { position: absolute; text-align: center; font-size: 40px; line-height: 44px; color: #ffb43a; font-weight: 700; opacity: 0; }
+#s11 .gw { position: absolute; top: 170px; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 40px; line-height: 44px; color: #fff; opacity: 0; }
+#s11 .gw img { width: 96px; height: 96px; display: block; }
+#s11 .gw .tile { width: 96px; height: 96px; box-sizing: border-box; padding: 8px; border-radius: 22px; background: #fff; }
+#s11 .gw .tile img { width: 80px; height: 80px; }
+#s11 .gw span { white-space: nowrap; }
+#s11 .gw1 { position: absolute; top: 170px; width: 96px; height: 96px; opacity: 0; }
+#s11 .gw1 img { width: 96px; height: 96px; display: block; }
+#s11 .pkt { z-index: 3; opacity: 0; }
+#s11 .bad-pk { background: #ff5c5c; box-shadow: 0 0 24px 6px rgba(255,92,92,0.6); }
+#s11 .chip { position: absolute; display: inline-block; font-size: 40px; line-height: 1; padding: 8px 26px; border-radius: 999px; border: 2px solid #cbd5f5; background: rgba(10,15,58,0.78); color: #fff; white-space: nowrap; opacity: 0; }
+#s11 .chip.bad { border-color: #ff5c5c; color: #ff5c5c; font-weight: 700; }
+#s11 .chip.warn { border-color: #ff9900; }
+#s11 .box { position: absolute; left: 1000px; top: 450px; width: 728px; box-sizing: border-box; padding: 12px 24px; border-radius: 28px; border: 2px solid #3ddc84; background: rgba(61,220,132,0.12); color: #3ddc84; font-size: 44px; line-height: 1.2; font-weight: 700; text-align: center; opacity: 0; }

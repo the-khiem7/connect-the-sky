@@ -5,7 +5,7 @@
 #s15 .itile img { display: block; }
 #s15 .pkt { z-index: 2; opacity: 0; }
 #s15 .chip { display: inline-block; font-size: 40px; line-height: 1; padding: 6px 24px; border-radius: 999px; border: 2px solid #cbd5f5; background: rgba(255,255,255,0.08); color: #fff; white-space: nowrap; }
-#s15 .badge { position: absolute; box-sizing: border-box; width: 408px; height: 56px; font-size: 40px; line-height: 52px; padding: 0 24px; border-radius: 12px; white-space: nowrap; opacity: 0; text-align: center; }
+#s15 .badge { position: absolute; box-sizing: border-box; width: 480px; height: 56px; font-size: 40px; line-height: 52px; padding: 0 24px; border-radius: 12px; white-space: nowrap; opacity: 0; text-align: center; }
 #s15 .xmark { position: absolute; z-index: 4; opacity: 0; }
 #s15 .sm-rt { padding: 20px 32px; font-size: 40px; width: 560px; box-sizing: border-box; }
 #s15 .sm-rt .rt-title { font-size: 32px; color: #cbd5f5; margin-bottom: 8px; }
@@ -15,5 +15,3 @@
 #s15 .sm-rt tr.new td.tg { color: #ff9900; }
 #s15 .badge.b-req { border: 2px solid #cbd5f5; background: rgba(255,255,255,0.1); color: #fff; }
 #s15 .badge.b-ok { border: 2px solid #3ddc84; background: rgba(61,220,132,0.15); color: #3ddc84; }
-#s15 .note { position: absolute; left: 0; width: 1728px; top: 628px; text-align: center; }
-#s15 .note span { display: inline-block; font-size: 44px; line-height: 1; padding: 8px 28px; border-radius: 999px; border: 2px solid #ff9900; background: rgba(255,153,0,0.12); color: #fff; }

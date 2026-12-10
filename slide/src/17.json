@@ -1,11 +1,11 @@
 {
   "label": "CIDR overlap",
   "layout": "content",
-  "title": "Overlapping address ranges make peering impossible, so plan CIDR blocks first",
+  "title": "Overlapping address ranges make peering impossible",
   "background": {
     "css": "slate"
   },
-  "titleLines": 2,
-  "notes": "Two identical ranges cannot be peered. Re-address one side, then the line connects. Plan the CIDR blocks first.",
+  "titleLines": 1,
+  "notes": "The Lending account picked 10.1.0.0/16 like Payments, so the peering is rejected: two VPCs with overlapping primary CIDR blocks cannot be peered. Lending moves to 10.3.0.0/16 and the line connects. Plan the range of every team first.",
   "kicker": "VPC Peering"
 }

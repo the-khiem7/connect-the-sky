@@ -25,6 +25,3 @@ tl.fromTo(S + "-rowB", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power
 tl.fromTo(S + "-x2", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "none", immediateRender: false }, 5.8);
 tl.fromTo(S + "-pk", { x: 1110 }, { x: 582, duration: 0.5, ease: "none", immediateRender: false }, 5.9);
 tl.fromTo(S + "-b3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 6.4);
-beat(5);
-// beat 5: security groups note
-tl.fromTo(S + "-note", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 8.6);

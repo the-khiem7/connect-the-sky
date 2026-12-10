@@ -3,16 +3,16 @@
     <line id="s17-try" x1="0" y1="8" x2="528" y2="8" pathLength="1" stroke="#ff9900" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
     <line id="s17-line" x1="0" y1="8" x2="528" y2="8" pathLength="1" stroke="#fff" stroke-width="6" stroke-dasharray="1" stroke-dashoffset="1"/>
   </svg>
-  <div class="sm-group" id="s17-vpcA" style="left:40px;top:16px;width:560px;height:440px">
-    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>dev</span></div>
-    <div class="cidr" id="s17-ca" style="top:140px">10.0.0.0/16</div>
-    <div class="itile" style="left:232px;top:248px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+  <div class="sm-group" id="s17-vpcA" style="left:40px;top:16px;width:560px;height:400px">
+    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>Lending</span></div>
+    <div class="cidr" id="s17-ca" style="top:120px">10.1.0.0/16</div>
+    <div class="cidr" id="s17-ca-new" style="top:120px">10.3.0.0/16</div>
+    <div class="itile" style="left:232px;top:220px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
   </div>
-  <div class="sm-group" id="s17-vpcB" style="left:1128px;top:16px;width:560px;height:440px">
-    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>prod</span></div>
-    <div class="cidr" id="s17-cb-old" style="top:140px">10.0.0.0/16</div>
-    <div class="cidr" id="s17-cb-new" style="top:140px">10.1.0.0/16</div>
-    <div class="itile" style="left:232px;top:248px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
+  <div class="sm-group" id="s17-vpcB" style="left:1128px;top:16px;width:560px;height:400px">
+    <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>Payments</span></div>
+    <div class="cidr" id="s17-cb" style="top:120px">10.1.0.0/16</div>
+    <div class="itile" style="left:232px;top:220px;width:96px;height:96px"><img src="assets/aws-icons/res-ec2-instances.svg" width="72" height="72" alt=""></div>
   </div>
   <div class="eq" id="s17-eq">=</div>
   <div class="itile" id="s17-tile" style="left:808px;top:180px;width:112px;height:112px"><img src="assets/aws-icons/res-vpc-peering.svg" width="84" height="84" alt="VPC peering connection"></div>
@@ -20,5 +20,12 @@
   <div class="badge b-bad" id="s17-rej" style="left:654px;top:308px">Rejected: overlap</div>
   <div class="badge b-ok" id="s17-con" style="left:654px;top:308px">Connected</div>
   <div class="amb" id="s17-ambg" style="opacity:0"><div class="sm-packet pkt" id="s17-pkAB" style="left:0;top:206px"></div><div class="sm-packet pkt" id="s17-pkBA" style="left:0;top:230px"></div></div>
+  <div class="plan" id="s17-plan">
+    <div class="cell"><b>Mobile App</b><span>10.0.0.0/16</span></div>
+    <div class="cell"><b>Payments</b><span>10.1.0.0/16</span></div>
+    <div class="cell"><b>Fraud</b><span>10.2.0.0/16</span></div>
+    <div class="cell" id="s17-lcell"><b>Lending</b><span>10.3.0.0/16</span></div>
+    <div class="cell"><b>Data</b><span>10.4.0.0/16</span></div>
+  </div>
   <div class="rule" id="s17-rule"><b>Plan CIDR blocks first</b><span>An overlap with a secondary block also blocks it</span></div>
 </div>

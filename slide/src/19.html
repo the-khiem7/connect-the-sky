@@ -1,17 +1,39 @@
-<div class="bento">
-  <div id="s19-t1" class="rt hero" style="grid-column:1 / span 2;grid-row:1 / span 2"><div class="art"><svg width="522" height="330" viewBox="0 0 522 330" aria-hidden="true">
-<rect x="2" y="40" width="200" height="270" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/><rect x="320" y="40" width="200" height="270" fill="rgba(122,161,22,0.10)" stroke="#7aa116" stroke-width="4"/>
-<path d="M202 175 H320" stroke="#ff9900" stroke-width="5" stroke-dasharray="10 8"/>
-<circle class="amb" id="s19-amb" cx="202" cy="175" r="9" fill="#ff9900" opacity="0"/>
-<text x="66" y="98" font-size="40" fill="#fff" font-weight="700">dev</text><text x="384" y="98" font-size="40" fill="#fff" font-weight="700">prod</text>
-<text x="14" y="290" font-size="30" fill="#cbd5f5">10.0.0.0/16</text><text x="332" y="290" font-size="30" fill="#cbd5f5">10.1.0.0/16</text>
-</svg><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-vpc-peering.svg');width:96px;height:96px;position:absolute;left:213px;top:127px"></span><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-vpc.svg');width:48px;height:48px;position:absolute;left:8px;top:46px"></span><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/group-vpc.svg');width:48px;height:48px;position:absolute;left:326px;top:46px"></span><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-ec2-instances.svg');width:76px;height:76px;position:absolute;left:64px;top:150px"></span><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-ec2-instances.svg');width:76px;height:76px;position:absolute;left:382px;top:150px"></span></div><div class="cp">A bridge between two VPCs</div></div>
-  <div id="s19-t2" class="rt" style="grid-column:3 / span 2;grid-row:1 / span 1"><div class="fg c1" style="font-size:72px">Private IPs</div><div class="cp">over the AWS backbone</div></div>
-  <div id="s19-t3" class="rt" style="grid-column:5 / span 1;grid-row:1 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-vpc-peering.svg');width:96px;height:96px;"></span><div class="cp">Peering connection</div></div>
-  <div id="s19-t4" class="rt" style="grid-column:6 / span 1;grid-row:1 / span 1"><div class="fg c2" style="font-size:120px">3</div><div class="cp">console steps</div></div>
-  <div id="s19-t5" class="rt" style="grid-column:3 / span 2;grid-row:2 / span 1"><div class="fg c3" style="font-size:72px">Both sides</div><div class="cp">add a route to each other</div></div>
-  <div id="s19-t6" class="rt" style="grid-column:5 / span 1;grid-row:2 / span 1"><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-router.svg');width:96px;height:96px;"></span><div class="cp">Route tables</div></div>
-  <div id="s19-t7" class="rt" style="grid-column:6 / span 1;grid-row:2 / span 1"><div class="fg c4" style="font-size:80px">SG</div><div class="cp">security groups still apply</div></div>
-  <div id="s19-t8" class="rt" style="grid-column:1 / span 3;grid-row:3 / span 1"><div class="fg red" style="font-size:96px">Rejected</div><div class="cp">10.0.0.0/16 on both VPCs: overlap</div></div>
-  <div id="s19-t9" class="rt" style="grid-column:4 / span 3;grid-row:3 / span 1"><div class="fg c5" style="font-size:72px">Plan CIDR first</div><div class="cp">a secondary block overlap blocks it too</div></div>
+<div class="sm-tiles">
+  <div id="s19-t1" class="sm-tile">
+    <div class="sm-tile-art"><svg width="280" height="250" viewBox="0 0 280 250" aria-hidden="true">
+      <rect x="4" y="50" width="90" height="150" fill="rgba(122,161,22,0.12)" stroke="#7aa116" stroke-width="4"/><rect x="186" y="50" width="90" height="150" fill="rgba(122,161,22,0.12)" stroke="#7aa116" stroke-width="4"/>
+      <path d="M94 125 H186" stroke="#ff9900" stroke-width="5" stroke-dasharray="10 8"/>
+      <circle class="amb" id="s19-pk" cx="94" cy="125" r="9" fill="#ff9900"/>
+    </svg><span class="ico" role="img" aria-hidden="true" style="background-image:url('assets/aws-icons/res-vpc-peering.svg');width:84px;height:84px;position:absolute;left:98px;top:83px"></span></div>
+    <div class="txt"><div class="sm-tile-head">Private bridge</div><div class="sm-tile-sub">no internet in the path</div></div>
+  </div>
+  <div id="s19-t2" class="sm-tile">
+    <div class="sm-tile-art"><svg width="280" height="250" viewBox="0 0 280 250" aria-hidden="true">
+      <rect x="50" y="30" width="180" height="190" rx="16" fill="#1f2553" stroke="#8c4fff" stroke-width="4"/>
+      <rect x="100" y="80" width="80" height="90" rx="8" fill="rgba(140,79,255,0.3)" stroke="#c9a8ff" stroke-width="3"/>
+      <path d="M100 105 H50 M100 125 H50 M100 145 H50 M180 105 H230 M180 125 H230 M180 145 H230 M125 80 V30 M155 80 V30 M125 170 V220 M155 170 V220" stroke="#8c4fff" stroke-width="4" stroke-linecap="round"/>
+      <circle class="amb" id="s19-nv" cx="100" cy="125" r="8" fill="#ff9900"/>
+    </svg></div>
+    <div class="txt"><div class="sm-tile-head">Runs on the Nitro card</div><div class="sm-tile-sub">not on your CPU</div></div>
+  </div>
+  <div id="s19-t3" class="sm-tile">
+    <div class="sm-tile-art"><svg width="280" height="250" viewBox="0 0 280 250" aria-hidden="true">
+      <rect x="6" y="14" width="120" height="86" rx="10" fill="#0d1330" stroke="#cbd5f5" stroke-width="3"/><rect x="154" y="14" width="120" height="86" rx="10" fill="#0d1330" stroke="#cbd5f5" stroke-width="3"/>
+      <path d="M22 40 H60 M72 40 H110 M22 62 H60 M72 62 H110 M170 40 H208 M220 40 H258 M170 62 H208 M220 62 H258" stroke="#cbd5f5" stroke-width="5" stroke-linecap="round"/>
+      <path d="M22 84 H60 M72 84 H110 M170 84 H208 M220 84 H258" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/>
+      <path d="M140 120 L192 138 V180 C192 208 166 226 140 238 C114 226 88 208 88 180 V138 Z" fill="rgba(255,153,0,0.15)" stroke="#ff9900" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M118 176 L134 192 L164 158" fill="none" stroke="#ff9900" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="amb" id="s19-sh" d="M140 120 L192 138 V180 C192 208 166 226 140 238 C114 226 88 208 88 180 V138 Z" fill="none" stroke="#ff9900" stroke-width="4" stroke-linejoin="round"/>
+    </svg></div>
+    <div class="txt"><div class="sm-tile-head">Routes on both sides</div><div class="sm-tile-sub">and the security group at the door</div></div>
+  </div>
+  <div id="s19-t4" class="sm-tile">
+    <div class="sm-tile-art"><svg width="280" height="250" viewBox="0 0 280 250" aria-hidden="true">
+      <defs><clipPath id="s19-lens"><circle cx="175" cy="125" r="80"/></clipPath></defs>
+      <circle cx="105" cy="125" r="80" fill="rgba(255,153,0,0.10)" stroke="#ff9900" stroke-width="5"/><circle cx="175" cy="125" r="80" fill="rgba(79,140,255,0.10)" stroke="#4f8cff" stroke-width="5"/>
+      <circle cx="105" cy="125" r="80" fill="rgba(255,92,92,0.45)" clip-path="url(#s19-lens)"/>
+      <circle class="amb" id="s19-ov" cx="140" cy="125" r="10" fill="none" stroke="#ff5c5c" stroke-width="5"/>
+    </svg></div>
+    <div class="txt"><div class="sm-tile-head">No overlapping ranges</div><div class="sm-tile-sub">plan every team's CIDR first</div></div>
+  </div>
 </div>

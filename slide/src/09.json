@@ -1,11 +1,11 @@
 {
-  "label": "Bridge",
+  "label": "Payments call",
   "layout": "opener",
-  "title": "A private bridge between two buildings beats going out through the street",
+  "title": "The mobile app must call Payments to move money",
   "background": {
     "css": "bloom"
   },
-  "notes": "Opening image for part 2: two buildings joined by a private skybridge. Going out through the street is the public internet; the bridge is the peering.",
+  "notes": "Opening frame for part 2: a SkyBank customer presses Transfer, so the Mobile App account must call the Payments API in another account. Two ways exist: out over the internet, or a straight, private path, which is the peering.",
   "kicker": "VPC Peering",
   "freeLayout": true
 }

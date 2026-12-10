@@ -2,8 +2,10 @@
   "label": "Security group",
   "layout": "content",
   "kicker": "VPC Peering",
-  "title": "A route opens the road; the security group decides who gets in",
+  "title": "A route opens the road; the security group decides",
+  "titleLines": 1,
   "background": {
     "css": "slate"
-  }
+  },
+  "notes": "A security group is stateful, holds allow rules only and lets nothing in by default. Payments allows 443 from the app's security group; the account number comes first because the app lives in another account (same Region only). The API call passes; the reporting job on 5432 is refused even though peering and routes are in place."
 }

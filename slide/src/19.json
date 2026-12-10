@@ -2,10 +2,10 @@
   "label": "Recap 2",
   "layout": "recap",
   "kicker": "Recap - peering",
-  "title": "Peering: a bridge with routes on both sides",
+  "title": "Peering: a private bridge with routes on both sides",
   "titleLines": 1,
   "background": {
-    "css": "slate"
+    "file": "aurora-green.svg"
   },
-  "notes": "Three takeaways of part 2: a private bridge, routes on both sides, no overlapping ranges."
+  "notes": "Four things to keep from part 2: the peering is a private bridge with no internet, it runs on the Nitro card, routes on both sides and the security group at the door make it work, and ranges must not overlap."
 }

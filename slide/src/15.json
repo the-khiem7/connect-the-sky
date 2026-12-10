@@ -6,6 +6,6 @@
     "css": "slate"
   },
   "titleLines": 1,
-  "notes": "Request, accept, then a route in both tables. Show the packet failing until the second route exists. Security groups still apply.",
+  "notes": "The Mobile App account requests the peering, the Payments account accepts it, then each side adds a route to the other range. Show the packet failing until the second route exists. The security group at Payments is next.",
   "kicker": "VPC Peering"
 }

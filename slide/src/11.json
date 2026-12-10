@@ -2,8 +2,10 @@
   "label": "Over the internet",
   "layout": "content",
   "kicker": "VPC Peering",
-  "title": "Going over the internet works, but opens Payments to the world",
+  "title": "Going over the internet works, but exposes Payments",
+  "titleLines": 1,
   "background": {
     "css": "sweep"
-  }
+  },
+  "notes": "The call could go over the internet: each VPC then needs an internet gateway, a public IPv4 address and a security group open to the world, and Singapore bills 0.005 USD per public IPv4 per hour and 0.01 USD per GB each way. Peering keeps private addresses and never touches the internet."
 }

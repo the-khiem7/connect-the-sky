@@ -1,1 +1,49 @@
-<div class="sb-box" id="s11-todo">Going over the internet works, but opens Payments to the world</div>
+<div id="s11-fig" style="position:absolute;left:0;top:0;width:1728px;height:710px">
+<div class="hd bad" id="s11-hdL" style="left:0;width:940px">Over the internet</div>
+<div class="hd good" id="s11-hdR" style="left:1000px;width:728px">Peering</div>
+<div id="s11-divider"></div>
+<svg id="s11-ipath" width="940" height="40" viewBox="0 0 940 40" style="position:absolute;left:0;top:198px"><path d="M187 20 H759" stroke="#cbd5f5" stroke-width="5" stroke-dasharray="14 12" fill="none" opacity="0.7"/></svg>
+<div id="s11-left">
+<div class="sm-group vp" id="s11-vA" style="left:0px;top:83px;width:320px;height:340px">
+  <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>Mobile App</span></div>
+  <svg id="s11-vA-sg" class="sg" width="240" height="170" viewBox="0 0 240 170" style="left:16px;top:70px"><rect x="2" y="2" width="236" height="166" fill="none" stroke="#dd344c" stroke-width="3" stroke-dasharray="8 6"/></svg>
+  <img class="ec2" src="assets/aws-icons/res-ec2-instance.svg" alt="" style="left:88px;top:84px">
+  <div class="ipt bad" style="left:16px;top:186px;width:240px">0.0.0.0/0</div>
+</div>
+<div class="sm-group vp" id="s11-vB" style="left:620px;top:83px;width:320px;height:340px">
+  <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>Payments</span></div>
+  <svg id="s11-vB-sg" class="sg" width="240" height="170" viewBox="0 0 240 170" style="left:64px;top:70px"><rect x="2" y="2" width="236" height="166" fill="none" stroke="#dd344c" stroke-width="3" stroke-dasharray="8 6"/></svg>
+  <img class="ec2" src="assets/aws-icons/res-ec2-instance.svg" alt="" style="left:136px;top:84px">
+  <div class="ipt bad" style="left:64px;top:186px;width:240px">0.0.0.0/0</div>
+</div>
+<div class="pub" style="left:19px;top:350px;width:240px">Public IP</div>
+<div class="pub" style="left:687px;top:350px;width:240px">Public IP</div>
+<div class="gw" id="s11-igwA" style="left:272px"><img src="assets/aws-icons/res-internet-gateway.svg" alt=""></div>
+<div class="gw" id="s11-cloud" style="left:422px"><div class="tile"><img src="assets/aws-icons/res-internet.svg" alt=""></div><span>Internet</span></div>
+<div class="gw" id="s11-igwB" style="left:572px"><img src="assets/aws-icons/res-internet-gateway.svg" alt=""></div>
+<div id="s11-igpk"><div class="sm-packet pkt amb" id="s11-pkA" style="left:169px;top:200px"></div></div>
+<div id="s11-strg"><div class="sm-packet pkt bad-pk" id="s11-st" style="left:452px;top:200px"></div><div class="sm-packet pkt bad-pk amb" id="s11-stA" style="left:452px;top:200px"></div></div>
+<div class="chip bad" id="s11-c1" style="left:0;top:450px">Door open to the world</div>
+<div class="chip warn" id="s11-c2" style="left:0;top:520px">0.005 USD per public IPv4 per hour</div>
+<div class="chip warn" id="s11-c3" style="left:0;top:590px">0.01 USD per GB each way</div>
+<div class="chip tag" id="s11-c4" style="left:590px;top:590px">Singapore</div>
+</div>
+<div id="s11-right">
+<div class="sm-group vp" id="s11-vC" style="left:1000px;top:83px;width:300px;height:340px">
+  <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>Mobile App</span></div>
+  <svg id="s11-vC-sg" class="sg" width="240" height="170" viewBox="0 0 240 170" style="left:30px;top:70px"><rect x="2" y="2" width="236" height="166" fill="none" stroke="#dd344c" stroke-width="3" stroke-dasharray="8 6"/></svg>
+  <img class="ec2" src="assets/aws-icons/res-ec2-instance.svg" alt="" style="left:102px;top:84px">
+  <div class="ipt mono" style="left:30px;top:186px;width:240px">10.0.0.4</div>
+</div>
+<div class="sm-group vp" id="s11-vD" style="left:1428px;top:83px;width:300px;height:340px">
+  <div class="sm-group-label"><img src="assets/aws-icons/group-vpc.svg" alt=""><span>Payments</span></div>
+  <svg id="s11-vD-sg" class="sg" width="240" height="170" viewBox="0 0 240 170" style="left:30px;top:70px"><rect x="2" y="2" width="236" height="166" fill="none" stroke="#dd344c" stroke-width="3" stroke-dasharray="8 6"/></svg>
+  <img class="ec2" src="assets/aws-icons/res-ec2-instance.svg" alt="" style="left:102px;top:84px">
+  <div class="ipt mono" style="left:30px;top:186px;width:240px">10.1.0.4</div>
+</div>
+<svg id="s11-pline" width="138" height="20" viewBox="0 0 138 20" style="position:absolute;left:1295px;top:208px"><path id="s11-pl" d="M5 10 H133" stroke="#fff" stroke-width="6" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none"/></svg>
+<div class="gw1" id="s11-pcx" style="left:1316px"><img src="assets/aws-icons/res-vpc-peering.svg" alt=""></div>
+<div id="s11-ppk"><div class="sm-packet pkt amb" id="s11-pkP" style="left:1183px;top:200px"></div><div class="sm-packet pkt amb" id="s11-pkQ" style="left:1183px;top:200px"></div></div>
+<div class="box good" id="s11-note">Private IPs, no gateway,<br>never on the internet</div>
+</div>
+</div>

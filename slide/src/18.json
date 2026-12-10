@@ -1,11 +1,11 @@
 {
   "label": "Console",
   "layout": "content",
-  "title": "Creating a peering takes three steps in the console: request, accept, route",
+  "title": "A peering takes three steps: request, accept, route",
   "background": {
     "css": "slate"
   },
-  "titleLines": 2,
-  "notes": "Optional console walkthrough on mock screens: create the request, accept it, add the route. Skip when short on time.",
+  "titleLines": 1,
+  "notes": "Optional console walkthrough on mock screens: Mobile App requests the peering to Payments, Payments accepts it, then the route is added. Skip when short on time.",
   "kicker": "VPC Peering"
 }

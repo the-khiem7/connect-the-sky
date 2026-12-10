@@ -10,6 +10,12 @@
 #s17 .badge.b-bad { border: 2px solid #ff5c5c; background: rgba(255,92,92,0.15); color: #ff5c5c; font-weight: 700; }
 #s17 .badge.b-ok { border: 2px solid #3ddc84; background: rgba(61,220,132,0.15); color: #3ddc84; font-weight: 700; }
 #s17 .eq { position: absolute; left: 814px; top: 80px; width: 100px; text-align: center; font-size: 88px; font-weight: 700; line-height: 1; color: #ff9900; opacity: 0; }
-#s17 .rule { position: absolute; left: 0; width: 1728px; top: 500px; text-align: center; opacity: 0; }
+#s17 .rule { position: absolute; left: 0; width: 1728px; top: 576px; text-align: center; opacity: 0; }
+#s17 .plan { position: absolute; left: 0; top: 440px; width: 1728px; height: 112px; display: flex; gap: 16px; opacity: 0; }
+#s17 .cell { flex: 1; box-sizing: border-box; border-radius: 16px; border: 2px solid #cbd5f5; background: rgba(255,255,255,0.07); text-align: center; padding: 10px 0; }
+#s17 .cell b { display: block; font-size: 40px; line-height: 44px; color: #fff; }
+#s17 .cell span { display: block; font-family: "Consolas", "Courier New", monospace; font-size: 40px; line-height: 48px; color: #ff9900; }
+#s17 #s17-lcell { border-color: #3ddc84; }
+#s17 #s17-ca-new { opacity: 0; }
 #s17 .rule b { display: block; font-size: 56px; line-height: 1.1; color: #fff; }
-#s17 .rule span { display: block; font-size: 40px; line-height: 1.2; color: #cbd5f5; margin-top: 8px; }
+#s17 .rule span { display: block; font-size: 40px; line-height: 1.2; color: #cbd5f5; margin-top: 4px; }

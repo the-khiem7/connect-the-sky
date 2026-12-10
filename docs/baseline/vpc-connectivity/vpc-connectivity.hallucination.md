@@ -228,7 +228,7 @@ code_ref: "45e02e6"
 
 ### VPC-D29: Lesson - security group references do work across a transit gateway
 
-- Decision: slides state that security group references work across a transit gateway for VPC attachments in the same Region when the option is on at the gateway and at the attachment, not across Transit Gateway peering and not through Network Firewall inspection. Recorded 2026-12-10 from AWS documentation.
+- Decision: slides state that, since 25 September 2024, inbound security group rules can reference a group across a transit gateway for VPC attachments in the same Region when the option is on at the gateway (off by default) and at the attachment, not across Transit Gateway peering and not through Network Firewall inspection. Recorded 2026-12-10 from AWS documentation.
 - Why: the feature exists in the current Transit Gateway guide, so the old wording is false [agent].
 - Believed: rounds 1 to 3 stated "Transit Gateway does not support security group cross-referencing" (facts list, slide 25 beat F3), taken from older comparisons of peering against Transit Gateway.
 - Disproven by: AWS Networking blog "Introducing security group referencing for AWS Transit Gateway" and the Transit Gateway VPC attachment guide, read through AWS Knowledge on 2026-12-10.

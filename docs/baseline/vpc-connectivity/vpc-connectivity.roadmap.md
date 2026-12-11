@@ -27,7 +27,7 @@ code_ref: "355db95"
 ## Next action
 
 - Outline round 5 after the senior banker review built 2026-12-11 (VPC-P10, VPC-D31 to VPC-D34): 39 slides. Open with the presenter: VPC-Q7 (loop packets, slides 6 and 7), VPC-Q9 (ten titles shortened to one line).
-- Now: the presenter clicks through the 39-slide deck (`npm run present`); after every slide edit from that feedback: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, and before the next review `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
+- Now: the presenter clicks through the 39-slide deck (`npm run present`); after every slide edit from that feedback: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, and before the next review `node scripts/click-walk.mjs` and with `--audience` (VPC-D20). Also open: VPC-Q10 (when to export the README slide images again).
 - Then apply the answer to VPC-Q9 to the slide titles and `content/outline.md`; the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` come after that feedback, on the measured holds; then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 

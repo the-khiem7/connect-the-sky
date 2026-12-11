@@ -3,7 +3,7 @@ baseline_schema: "3.1.0"
 pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
-updated: "2026-12-10"
+updated: "2026-12-11"
 code_ref: "45e02e6"
 ---
 
@@ -43,6 +43,7 @@ code_ref: "45e02e6"
 | VPC-D28 | A Q&A slide with visuals before the closing slide | decided | VPC-D24 |
 | VPC-D29 | Security group references across a transit gateway: round 1 claim disproven | decided | VPC-D3 |
 | VPC-Q7 | Delay the slide 4 and 5 loop packets past the timeline packet | open | VPC-D23 |
+| VPC-Q9 | Keep the ten slide titles shortened to one line, or restore the outline wording | open | VPC-D24, VPC-D26 |
 | VPC-D30 | AWS RAM share kept as one beat of the hub opener, no deep dive | decided | VPC-D27, VPC-Q8 |
 
 ## Closed decisions
@@ -247,3 +248,9 @@ code_ref: "45e02e6"
 
 - Question: on slides 4 and 5 (slides 6 and 7 in outline round 4) the loop packet becomes visible as soon as its path shows, so it can run along the same path as the timeline's own packet during that beat; not checked by eye. Delay the loop until that beat ends?
 - Recommendation [agent]: decide after the presenter views the slides; if the two packets read as clutter, add the delay in `04.gen.mjs` and `05.gen.mjs`.
+
+### VPC-Q9: Keep the ten slide titles shortened to one line, or restore the outline wording
+
+- Question: in the round 4 rebuild the workers shortened ten titles so each fits one line, because `scripts/layout-audit.mjs` passed only one-line titles of about 51 characters or fewer and flagged longer ones as "1 line" or "2 lines" depending on `titleLines`. Slide 5: "The slash number says how many addresses you get" (outline: "The number after the slash says ..."); slide 7: "VPCs in two accounts cannot talk by default" (outline: "Two team accounts, two VPCs: they cannot talk by default"); slide 11: "... but exposes Payments" (was "... but opens Payments to the world"); slide 13: "VPC networking runs on a Nitro card, not your CPU" ("dedicated" dropped); slide 16: "... the security group decides" ("who gets in" dropped); slide 18: "A peering takes three steps: request, accept, route"; slide 29: "One egress VPC gives every team a way out"; slide 31: "VPN is up in hours; Direct Connect is private"; slide 33: "One hub for every VPC and the way home"; slide 35: "Count your VPCs, check the traffic, then pick". `content/outline.md` still holds the longer wording.
+- Options: A, keep the short titles and copy them into the outline; B, restore chosen titles on two lines, which moves that slide body down, and for slide 13 also adds 50 px of top offset on slide 12 to keep the zoom handoff aligned.
+- Recommendation [agent]: A. Asked as AQ1 on 2026-12-10, not answered yet.

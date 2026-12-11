@@ -3,7 +3,7 @@ baseline_schema: "3.1.0"
 pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
-updated: "2026-12-10"
+updated: "2026-12-11"
 code_ref: "6320349"
 ---
 
@@ -25,9 +25,9 @@ code_ref: "6320349"
 
 ## Next action
 
-- Outline round 4 accepted 2026-12-10 (VPC-P9, VPC-D24, VPC-D30). Open with the presenter: VPC-Q7 (loop packets, now slides 6 and 7).
+- Outline round 4 accepted 2026-12-10 (VPC-P9, VPC-D24, VPC-D30). Open with the presenter: VPC-Q7 (loop packets, now slides 6 and 7), VPC-Q9 (ten titles shortened to one line).
 - Now: the presenter clicks through the rebuilt deck (`npm run present`); after every slide edit from that feedback: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, and before the next review `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
-- Then copy the shortened slide titles into `content/outline.md`; the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` come after that feedback, on the measured holds; then the live check (VPC-P5).
+- Then apply the answer to VPC-Q9 to the slide titles and `content/outline.md`; the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` come after that feedback, on the measured holds; then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
 ## VPC-P1: Phase 1 - Discover and pick the angle

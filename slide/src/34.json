@@ -1,11 +1,11 @@
 {
-  "label": "Cost",
+  "label": "Hub cost",
   "layout": "content",
-  "title": "Peering costs less in dollars; the hub pays back in effort as VPCs grow",
+  "title": "The hub costs one extra hop and a charge per hour and per gigabyte",
   "background": {
-    "css": "navy"
+    "css": "sweep"
   },
   "titleLines": 2,
-  "notes": "Same traffic, different cost shape. Peering: $10 at 3 or 10 VPCs, but 3 then 45 links to manage. Transit Gateway: $183 then $541, but 3 then 10 attachments. Close on: pay in dollars, or pay in effort.",
-  "kicker": "Choosing"
+  "notes": "The hub adds one hop and bills per attachment hour and per GB processed (Singapore). Inbound security group references work across the hub in the same Region, once the option is on at the gateway and at the attachment.",
+  "kicker": "Transit Gateway"
 }

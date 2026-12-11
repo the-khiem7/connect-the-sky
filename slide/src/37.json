@@ -1,10 +1,11 @@
 {
-  "label": "Closing",
-  "layout": "closing",
-  "title": "Start with a bridge, grow into a hub",
+  "label": "Decide",
+  "layout": "content",
+  "title": "Count your VPCs, check the traffic, then pick",
   "background": {
-    "file": "light-sweep.svg"
+    "css": "navy"
   },
-  "notes": "Thank the audience, repeat the takeaway, point to the QR codes for LinkedIn and GitHub.",
-  "freeLayout": true
+  "titleLines": 1,
+  "notes": "Walk the table: few VPCs and no transit means peering; many VPCs or pass-through traffic means Transit Gateway; dev and prod apart uses Transit Gateway route tables; a shared way out or your own data center means Transit Gateway too (centralized egress, VPN, Direct Connect).",
+  "kicker": "Choosing"
 }

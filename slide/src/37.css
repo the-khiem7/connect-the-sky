@@ -1,2 +1,14 @@
-#s37 #s37-take{margin:40px 0 0;font-size:64px;font-weight:700;line-height:1.15;color:#ff9900;max-width:1100px}
-#s37 .fcaj-qr{font-size:32px}
+#s37 .s37-line{position:absolute;left:0;width:1728px;height:150px;display:flex;align-items:center;box-sizing:border-box;padding:0 40px;border-radius:20px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18)}
+#s37 .s37-h{height:70px;background:none;border:none;border-bottom:3px solid #ff9900;border-radius:0;top:0;font-size:40px;color:#cbd5f5}
+#s37 #s37-r1{top:84px}
+#s37 #s37-r2{top:250px}
+#s37 #s37-r3{top:416px}
+#s37 #s37-r4{top:582px}
+#s37 .s37-q{flex:0 0 900px;padding-right:30px;box-sizing:border-box;font-size:44px;color:#fff;font-weight:700;line-height:1.15}
+#s37 .s37-h .s37-q{font-weight:400;color:#cbd5f5;font-size:40px}
+#s37 .s37-a{display:flex;align-items:center;gap:24px;font-size:44px;font-weight:700;line-height:1.15;color:#fff}
+#s37 .s37-h .s37-a{color:#cbd5f5;font-weight:400;font-size:40px}
+#s37 .s37-a img{width:96px;height:96px}
+#s37 .s37-bgicon{display:block;width:96px;height:96px;background:url("assets/aws-icons/service-transit-gateway.svg") center/contain no-repeat}
+#s37 .s37-a{position:relative}
+#s37 .s37-ping{position:absolute;left:0;top:50%;width:96px;height:96px;margin-top:-48px;box-sizing:border-box;border:5px solid #8c4fff;border-radius:50%;pointer-events:none}

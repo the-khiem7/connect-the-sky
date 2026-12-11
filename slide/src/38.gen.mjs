@@ -1,5 +1,5 @@
-// Generates 36.html (slide 36, Questions?: the talk's icons on two elliptical orbits). Run: node slide/src/36.gen.mjs.
-// Orbit data lives in the generator and is repeated in 36.live.js, which moves the icons along the same ellipses.
+// Generates 38.html (slide 36, Questions?: the talk's icons on two elliptical orbits). Run: node slide/src/38.gen.mjs.
+// Orbit data lives in the generator and is repeated in 38.live.js, which moves the icons along the same ellipses.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,19 +15,19 @@ const ORB = [
   { rx: 790, ry: 345, icons: [["service-transit-gateway", 0], ["res-nat-gateway", 90], ["service-site-to-site-vpn", 180], ["service-direct-connect", 270]] },
 ];
 let s = "";
-ORB.forEach((o, k) => { s += `<ellipse id="s36-ring${k}" pathLength="1" cx="${CX}" cy="${CY}" rx="${o.rx}" ry="${o.ry}" fill="none" stroke="#cbd5f5" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="1" stroke-dashoffset="0"/>`; });
+ORB.forEach((o, k) => { s += `<ellipse id="s38-ring${k}" pathLength="1" cx="${CX}" cy="${CY}" rx="${o.rx}" ry="${o.ry}" fill="none" stroke="#cbd5f5" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="1" stroke-dashoffset="0"/>`; });
 let n = 0;
 ORB.forEach((o) => o.icons.forEach(([ic, a]) => {
   const x = (CX + o.rx * Math.cos(a * R)).toFixed(1), y = (CY + o.ry * Math.sin(a * R)).toFixed(1);
   const body = ic === "nitro" ? nitro : ic === "shield" ? shield : IMG(ic);
-  s += `<g transform="translate(${x} ${y})"><g id="s36-ic${n}">${body}</g></g>`;
+  s += `<g transform="translate(${x} ${y})"><g id="s38-ic${n}">${body}</g></g>`;
   n++;
 }));
 // Question bubbles between the orbits, ambient only
 const bub = [[25, 0], [75, 1], [150, 2], [205, 3], [255, 4], [330, 5]];
 bub.forEach(([a, i]) => {
   const x = (CX + 675 * Math.cos(a * R)).toFixed(1), y = (CY + 290 * Math.sin(a * R)).toFixed(1);
-  s += `<g transform="translate(${x} ${y})" class="amb"><g id="s36-bb${i}" opacity="0"><rect x="-34" y="-34" width="68" height="60" rx="18" fill="rgba(255,255,255,0.16)" stroke="#cbd5f5" stroke-width="3"/><path d="M-14 26 L-22 44 L4 26 Z" fill="rgba(255,255,255,0.16)" stroke="#cbd5f5" stroke-width="3" stroke-linejoin="round"/><text x="0" y="14" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Arimo, Arial, sans-serif">?</text></g></g>`;
+  s += `<g transform="translate(${x} ${y})" class="amb"><g id="s38-bb${i}" opacity="0"><rect x="-34" y="-34" width="68" height="60" rx="18" fill="rgba(255,255,255,0.16)" stroke="#cbd5f5" stroke-width="3"/><path d="M-14 26 L-22 44 L4 26 Z" fill="rgba(255,255,255,0.16)" stroke="#cbd5f5" stroke-width="3" stroke-linejoin="round"/><text x="0" y="14" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Arimo, Arial, sans-serif">?</text></g></g>`;
 });
-fs.writeFileSync(path.join(dir, "36.html"), `<svg id="s36-svg" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;overflow:visible">${s}</svg>\n<p id="s36-q">Questions?</p>\n`);
-console.log("36.html written");
+fs.writeFileSync(path.join(dir, "38.html"), `<svg id="s38-svg" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;overflow:visible">${s}</svg>\n<p id="s38-q">Questions?</p>\n`);
+console.log("38.html written");

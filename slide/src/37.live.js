@@ -1,3 +1,2 @@
-// A decorative hub: two dotted orbits turn slowly in opposite directions. No text moves.
-gsap.to(S + "-orb1", { rotation: 360, svgOrigin: "220 220", duration: 36, ease: "none", repeat: forever });
-gsap.to(S + "-orb2", { rotation: -360, svgOrigin: "220 220", duration: 28, ease: "none", repeat: forever });
+// A slow ping ring on each pick's icon, the answer the row gives. Rows reveal first, so a ring never shows before its row.
+gsap.fromTo(S + " .s37-ping", { scale: 1, opacity: 0.8 }, { scale: 1.35, opacity: 0, duration: 2.4, ease: "power1.out", repeat: forever });

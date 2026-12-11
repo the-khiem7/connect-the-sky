@@ -1,11 +1,4 @@
-// The table arrives with its four situations; each beat then answers one row with its pick.
-tl.fromTo(S+" .s35-line:not(.s35-h)", {opacity:0,y:20}, {opacity:1,y:0,duration:0.4,stagger:0.08}, 0.4);
-tl.fromTo(S+" #s35-hdr", {opacity:0,y:20}, {opacity:1,y:0,duration:0.5}, 0.2);
-beat(2);
-tl.fromTo(S+" #s35-r1 > .s35-a", {opacity:0,x:-40}, {opacity:1,x:0,duration:0.6}, 3);
-beat(3);
-tl.fromTo(S+" #s35-r2 > .s35-a", {opacity:0,x:-40}, {opacity:1,x:0,duration:0.6}, 6);
-beat(4);
-tl.fromTo(S+" #s35-r3 > .s35-a", {opacity:0,x:-40}, {opacity:1,x:0,duration:0.6}, 9);
-beat(5);
-tl.fromTo(S+" #s35-r4 > .s35-a", {opacity:0,x:-40}, {opacity:1,x:0,duration:0.6}, 12);
+// Tiles pop in one by one, 0.12 s apart, at rest by the first fragment.
+for (let i = 1; i <= 3; i++) {
+  tl.fromTo(S + "-t" + i, { opacity: 0, scale: 0.92, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.4 + (i - 1) * 0.12);
+}

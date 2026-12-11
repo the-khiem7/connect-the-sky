@@ -1,16 +1,21 @@
-<div id="s34-wrap" style="position:absolute;inset:24px 0 0 0">
-  <div class="s34-col" id="s34-c3" style="left:0">
-    <p class="s34-head">3 VPCs</p>
-    <div class="s34-row"><span class="s34-lab">Peering</span><span class="s34-track"><span class="s34-bar s34-peer" style="width:8px"></span></span><span class="s34-val">$10</span></div>
-    <div class="s34-row"><span class="s34-lab">Hub</span><span class="s34-track"><span class="s34-bar s34-tgw" style="width:149px"></span><span class="amb s34-glint" data-run="109"></span></span><span class="s34-val">$183</span></div>
-    <div class="s34-conn"><span class="s34-chip s34-peer-c">3 peerings</span><span class="s34-chip s34-tgw-c">3 attachments</span></div>
-  </div>
-  <div class="s34-col" id="s34-c10" style="left:888px">
-    <p class="s34-head">10 VPCs</p>
-    <div class="s34-row"><span class="s34-lab">Peering</span><span class="s34-track"><span class="s34-bar s34-peer" style="width:8px"></span></span><span class="s34-val">$10</span></div>
-    <div class="s34-row"><span class="s34-lab">Hub</span><span class="s34-track"><span class="s34-bar s34-tgw" style="width:440px"></span><span class="amb s34-glint" data-run="400"></span></span><span class="s34-val">$541</span></div>
-    <div class="s34-conn"><span class="s34-chip s34-peer-c">45 peerings</span><span class="s34-chip s34-tgw-c">10 attachments</span></div>
-  </div>
-  <p id="s34-take">Pay in dollars, or pay in effort</p>
-  <p id="s34-cap">Assumes 730 h, 1,000 GB a month between VPCs, Singapore</p>
+<div id="s34-left" class="s34-panel" style="left:0;top:10px;width:840px;height:540px">
+<div class="sm-label s34-row" style="top:20px">Peering: direct</div>
+<div class="s34-node" style="left:80px;top:90px"><span class="ico" style="background-image:url('assets/aws-icons/res-vpc.svg');"></span><span>Mobile App</span></div>
+<div class="s34-node" style="left:668px;top:90px"><span class="ico" style="background-image:url('assets/aws-icons/res-vpc.svg');"></span><span>Payments</span></div>
+<svg viewBox="0 0 840 540" width="840" height="540" style="position:absolute;left:0;top:0" fill="none" stroke-linecap="round"><path id="s34-l1" pathLength="1" d="M176 138L668 138" stroke="#cbd5f5" stroke-width="8"/><path id="s34-l2a" pathLength="1" d="M176 408L350 408" stroke="#8c4fff" stroke-width="8"/><path id="s34-l2b" pathLength="1" d="M490 408L668 408" stroke="#8c4fff" stroke-width="8"/></svg>
+<div class="sm-label s34-row" style="top:290px">Hub: via Transit Gateway</div>
+<div class="s34-node" style="left:80px;top:360px"><span class="ico" style="background-image:url('assets/aws-icons/res-vpc.svg');"></span><span>Mobile App</span></div>
+<div class="s34-node" style="left:372px;top:360px"><span class="ico" style="background-image:url('assets/aws-icons/service-transit-gateway.svg');"></span><span>Hub</span></div>
+<div class="s34-node" style="left:668px;top:360px"><span class="ico" style="background-image:url('assets/aws-icons/res-vpc.svg');"></span><span>Payments</span></div>
+<div id="s34-hop" class="s34-badge">+1 hop</div>
+<div id="s34-pk1" class="sm-packet" style="left:0;top:0"></div>
+<div id="s34-pk2" class="sm-packet" style="left:0;top:0"></div>
+<div id="s34-ambp" class="sm-packet amb" style="left:0;top:0"></div>
+<div id="s34-amba" class="sm-packet amb" style="left:0;top:0"></div>
 </div>
+<div id="s34-card" class="s34-panel" style="left:900px;top:10px;width:828px;height:540px;border-color:#8c4fff">
+<div class="s34-cardhead"><span class="ico" style="background-image:url('assets/aws-icons/service-transit-gateway.svg');"></span>Singapore</div>
+<div class="s34-price"><span class="s34-big">0.07 USD</span><span class="s34-small">per attachment per hour</span></div>
+<div class="s34-price"><span class="s34-big">0.02 USD</span><span class="s34-small">per GB processed</span></div>
+</div>
+<div id="s34-note" class="sm-label"><span class="s34-no">OK</span>Inbound security group references work, same Region</div>

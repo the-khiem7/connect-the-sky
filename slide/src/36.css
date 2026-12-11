@@ -1,1 +1,17 @@
-#s36 #s36-q { position: absolute; left: 0; width: 1920px; top: 415px; margin: 0; text-align: center; font-size: 150px; line-height: 170px; font-weight: 700; color: #fff; }
+#s36 .s36-col{position:absolute;top:0;width:840px;height:440px;border:2px solid rgba(255,255,255,.18);border-radius:24px;background:rgba(255,255,255,.06);box-sizing:border-box;padding:24px 32px}
+#s36 .s36-head{margin:0 0 16px;font-size:52px;font-weight:700;color:#fff}
+#s36 .s36-row{display:flex;align-items:center;height:96px}
+#s36 .s36-lab{width:190px;font-size:40px;color:#cbd5f5}
+#s36 .s36-track{width:440px;height:44px;display:block}
+#s36 .s36-bar{display:block;height:44px;border-radius:6px;transform-origin:0 50%}
+#s36 .s36-peer{background:#7aa116}
+#s36 .s36-tgw{background:#8c4fff}
+#s36 .s36-val{margin-left:16px;font-size:44px;font-weight:700;color:#fff}
+#s36 .s36-conn{margin-top:36px;display:flex;gap:20px}
+#s36 .s36-chip{font-size:40px;font-weight:700;color:#fff;padding:10px 22px;border-radius:14px;border:3px solid}
+#s36 .s36-peer-c{border-color:#7aa116}
+#s36 .s36-tgw-c{border-color:#8c4fff}
+#s36 #s36-take{position:absolute;left:0;right:0;top:492px;margin:0;font-size:56px;font-weight:700;color:#ff9900;text-align:center}
+#s36 #s36-cap{position:absolute;left:0;right:0;top:590px;margin:0;font-size:32px;color:#cbd5f5;text-align:center}
+#s36 .s36-track{position:relative}
+#s36 .s36-glint{position:absolute;left:0;top:0;width:40px;height:44px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none}

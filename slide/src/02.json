@@ -6,6 +6,6 @@
   "background": {
     "css": "bloom"
   },
-  "notes": "In your labs one AWS account holds one VPC, and the app and its database sit side by side in it. That is normal while learning; next, how a company does it.",
+  "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: Let us start from your labs. You open one AWS account, you create one VPC, and everything goes inside it.\nClick 1: Your app and your database sit side by side in the same VPC, so they reach each other with no extra work. One network, nothing to connect.\nClick 2: And that is completely normal while you are learning. But it is not how a company runs. Let me show you a bank.",
   "freeLayout": true
 }

@@ -7,6 +7,6 @@
     "overlay": "cubes.svg"
   },
   "titleLines": 1,
-  "notes": "Four steps: the server, its parts, the zoom into the Nitro Card for VPC (the VPC data plane runs on the card, not on the host CPU), then ENA as the interface the instance sees.",
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: This is the server, lid open. AWS builds its servers on the Nitro System.\nClick 1: Three kinds of parts matter. The host CPU and memory: that is what you rent, your instance. The Nitro cards. And the Nitro security chip. A thin Nitro hypervisor sits on top.\nClick 2: Zoom into this one: the Nitro Card for VPC. The VPC data plane - the part that actually moves the packets - runs here, on the card, not on your CPU. So routing, security groups and peering do not steal cycles from your app.\nClick 3: What your instance sees is a network interface called ENA, the Elastic Network Adapter. Behind it, this card does the work.",
   "kicker": "Under the hood"
 }

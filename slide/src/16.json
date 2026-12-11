@@ -7,5 +7,5 @@
   "background": {
     "css": "slate"
   },
-  "notes": "A security group is stateful, holds allow rules only and lets nothing in by default. Payments allows 443 from the app's security group; the account number comes first because the app lives in another account (same Region only). The API call passes; the reporting job on 5432 is refused even though peering and routes are in place."
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Is that enough? Not yet. Around the Payments API and its database there is a security group, the red dashed box. Think of it as the door guard of each instance.\nClick 1: A security group is stateful, it holds allow rules only, and by default it lets nothing in. Payments writes one rule: allow port 443 from the app's security group. Because the app lives in another account, the account number comes first, then the group ID. This works across a peering in the same Region.\nClick 2: The API call on 443 passes.\nClick 3: But a reporting job from the same VPC tries port 5432, the database. Refused. The peering is there, the routes are there, and still the door guard says no. Route opens the road; the security group decides who gets in."
 }

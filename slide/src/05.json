@@ -7,5 +7,5 @@
   "background": {
     "css": "slate"
   },
-  "notes": "An IPv4 address is 32 bits. The number after the slash is how many leading bits are locked: /16 locks 16 and leaves 16 free, so 65,536 addresses; /24 leaves 256. A VPC is between /16 and /28, and AWS keeps 5 addresses of every subnet."
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: An IPv4 address is four numbers, called octets: 10, 0, 0, 0.\nClick 1: Each octet is 8 bits, so the address is 32 bits. The number after the slash says how many leading bits are locked. Slash 16 locks the first 16 bits, and leaves 16 bits free. Two to the power of 16 is 65,536 addresses.\nClick 2: The more bits you lock, the fewer addresses you get: slash 20 gives 4,096, slash 24 gives 256, slash 28 only 16. A VPC can be anything between slash 16 and slash 28.\nClick 3: One detail people forget: AWS keeps 5 addresses in every subnet for itself. A slash 24 subnet gives you 251 usable addresses, not 256. Keep this in mind, because address ranges come back later and they will bite us."
 }

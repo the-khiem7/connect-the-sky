@@ -6,6 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "notes": "Everything you deploy already sits inside a VPC: a private network with its own address range, split into subnets across Availability Zones. Zoom into the label itself: 10.0.0.0/16 is the VPC's address range, and the next slide explains the number after the slash.",
+  "notes": "About 1.5 minutes. Five steps: on entry, then 4 clicks.\nOn entry: First, a quick refresher on the pieces you already use. Here is the AWS Cloud, and inside it one Region, Singapore for this talk.\nClick 1: Inside the Region, a VPC: a Virtual Private Cloud. It is your private network, and it has an address range, here 10.0.0.0/16. We call that range a CIDR block.\nClick 2: The VPC is split into subnets, and each subnet lives in one Availability Zone - one data center group. Two zones here, one subnet in each.\nClick 3: And your app, an EC2 instance or a container, sits inside one of those subnets. Every time you deployed something, it landed in a VPC like this, even if someone else built it.\nClick 4: Let us zoom into that label, 10.0.0.0/16. What does the slash 16 actually mean?",
   "kicker": "Basics"
 }

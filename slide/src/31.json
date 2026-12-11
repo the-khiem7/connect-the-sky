@@ -7,5 +7,5 @@
   "background": {
     "css": "sweep"
   },
-  "notes": "Site-to-Site VPN: encrypted over the internet, set up in hours, 1.25 Gbps per standard tunnel. Direct Connect: a dedicated 1, 10 or 100 Gbps port through a colocation, steady latency, weeks to deliver. Together: Direct Connect first, VPN as backup. That is a hybrid cloud."
+  "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: Two ways to build that link. First, a Site-to-Site VPN: an encrypted tunnel over the internet. You can set it up in hours, up to 1.25 gigabits per second per tunnel.\nClick 1: Second, Direct Connect: a private line from your data center into AWS, through a colocation site. 1, 10 or 100 gigabits, steady latency, but it takes weeks to deliver.\nClick 2: Banks usually run both: Direct Connect as the main line, VPN as the backup. Together, that is a hybrid cloud."
 }

@@ -6,6 +6,6 @@
     "css": "slate"
   },
   "titleLines": 1,
-  "notes": "The Mobile App account requests the peering, the Payments account accepts it, then each side adds a route to the other range. Show the packet failing until the second route exists. The security group at Payments is next.",
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Back to the bridge. Building it is not enough: here the packet is still stuck.\nClick 1: First, the Mobile App account requests the peering, and the Payments account accepts it. Two accounts, so both must agree. The line turns solid.\nClick 2: Then Mobile App adds a route: 10.1.0.0/16 goes to the peering, pcx-1a2b. The packet crosses, but the answer cannot come back.\nClick 3: Payments adds the route back: 10.0.0.0/16 to the same peering. Now the round trip works. Routes on both sides, every time.",
   "kicker": "VPC Peering"
 }

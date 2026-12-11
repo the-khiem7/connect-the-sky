@@ -6,6 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "notes": "Mobile App is peered with Payments, but a peering carries traffic only between the two VPCs. The app packet is stopped at the NAT gateway, the internet gateway and the VPN to core banking: no edge-to-edge routing.",
+  "notes": "About 1 minute. Four steps: on entry, then 3 clicks.\nOn entry: Second limit. Payments has a NAT gateway, an internet gateway, and a VPN link to core banking in the bank's own data center. Mobile App is peered with Payments.\nClick 1: The app tries to go out to the internet through Payments' NAT gateway. Stopped.\nClick 2: It tries to reach core banking through Payments' VPN. Stopped too.\nClick 3: The rule is called no edge-to-edge routing: a peer cannot borrow your way out - no NAT, no internet gateway, no VPN, no Direct Connect. Each VPC needs its own.",
   "kicker": "Limits"
 }

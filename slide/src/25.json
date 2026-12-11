@@ -5,7 +5,7 @@
   "background": {
     "css": "bloom"
   },
-  "notes": "The Network team owns the Transit Gateway. It shares the hub with the SkyBank organization through AWS RAM. Each team then creates a Transit Gateway attachment for its VPC in its own workload account, and the Network team accepts each attachment and puts it in a hub route table: only the hub owner can associate route tables and create routes.",
+  "notes": "About 1 minute. Four steps: on entry, then 3 clicks.\nOn entry: Part four. SkyBank creates one more team: the Network team, with its own Network account. In it they build one hub: an AWS Transit Gateway.\nClick 1: They share the hub with the whole SkyBank organization through AWS Resource Access Manager, RAM. Every team account can now see it.\nClick 2: Each team creates a Transit Gateway attachment for its VPC, in its own account - this icon on each line. An attachment is simply a VPC's connection to the hub.\nClick 3: And the Network team accepts each attachment and puts it in a hub route table. Only the owner of the hub decides the routing. Teams plug in; the Network team controls the traffic.",
   "kicker": "Transit Gateway",
   "freeLayout": true
 }

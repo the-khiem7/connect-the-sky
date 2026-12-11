@@ -7,5 +7,5 @@
   "background": {
     "file": "aurora-teal.svg"
   },
-  "notes": "Recap: one hub with one attachment per VPC; transitive routing, kept apart by route tables; one shared way out and one line to the data center."
+  "notes": "About 30 seconds. One step.\nOn entry: Part four in three tiles. One hub, one attachment per VPC. Transitive routing, kept apart by route tables. And one shared way out, plus one line home to the data center. So which one do you pick?"
 }

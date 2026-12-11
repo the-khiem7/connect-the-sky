@@ -7,5 +7,5 @@
   "background": {
     "css": "slate"
   },
-  "notes": "Every way into or out of the bank lives in its own account, so each has its own permissions, its own logs and a small blast radius. The AWS Security Reference Architecture puts ingress, egress and inspection VPCs in one Network account to separate network duties from workloads; banks often go one step further and split each edge into its own account. Each account attaches its VPC to the shared Transit Gateway."
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Let us zoom out to how a real bank builds this. Here is the hub in the Network account, with the team accounts attached, as before.\nClick 1: A bank goes further: every way in or out of the bank gets its own account. Internet inbound - customers coming in. Third-party - partners and vendors. Data center. Office network. Each attaches to the hub.\nClick 2: And one more: the Security account, with the inspection VPC. Every flow passes through here.\nClick 3: Why separate accounts? Own permissions, own logs, small blast radius. AWS's Security Reference Architecture puts these VPCs in one Network account; banks often split each edge into its own. A senior banker who reviewed this talk confirmed this shape."
 }

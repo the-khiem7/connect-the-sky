@@ -6,6 +6,6 @@
     "css": "sweep"
   },
   "titleLines": 2,
-  "notes": "The hub adds one hop and bills per attachment hour and per GB processed (Singapore). Inbound security group references work across the hub in the same Region, once the option is on at the gateway and at the attachment.",
+  "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: Nothing is free. Peering goes straight from the app to Payments; the hub adds one hop in the middle, a little extra latency.\nClick 1: And it costs money: in Singapore, 0.07 dollars per attachment per hour, plus 0.02 dollars per gigabyte sent into the hub. Peering is free to create, and free for data in the same Availability Zone.\nClick 2: One good news item: since 2024, inbound security group rules can reference a group across the hub, in the same Region, once the option is on at the gateway and at the attachment.",
   "kicker": "Transit Gateway"
 }

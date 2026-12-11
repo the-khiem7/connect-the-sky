@@ -5,7 +5,7 @@
   "background": {
     "css": "bloom"
   },
-  "notes": "Opening frame for part 2: a SkyBank customer presses Transfer, so the Mobile App account must call the Payments API in another account. Two ways exist: out over the internet, or a straight, private path, which is the peering.",
+  "notes": "About 30 seconds. Three steps: on entry, then 2 clicks.\nOn entry: Part two. A SkyBank customer opens the app and presses Transfer.\nClick 1: That press means the Mobile App account must call the Payments API in another account. How does the call get there?\nClick 2: Two ways. Out over the public internet, or a straight, private path between the two VPCs. Let us look at the private one first.",
   "kicker": "VPC Peering",
   "freeLayout": true
 }

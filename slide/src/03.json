@@ -5,7 +5,7 @@
   "background": {
     "css": "bloom"
   },
-  "notes": "SkyBank is a fictional bank. Each team owns a part of the business, its own AWS account and its own pipeline: the account is the isolation, access and billing boundary and limits the blast radius. One shared account breeds conflicts. Today: how their networks talk.",
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Meet SkyBank, a fictional bank we follow for the whole talk. Its engineers are split into teams: Mobile App, Payments, Fraud, Lending, Data. Each team owns one part of the business, and each team owns its own AWS account - its own space on AWS, with its own bill and its own permissions.\nClick 1: Each team also has its own pipeline, and each pipeline ships on its own schedule. An account is the boundary for isolation, for access and for billing. If something breaks in Fraud, the damage stays in Fraud: a small blast radius.\nClick 2: Compare that with one shared account: two teams deploy at the same time, change the same resources, and step on each other. Conflicts, and nobody knows who owns what.\nClick 3: So every team gets its own account and its own VPC. But the teams still need to call each other. Today's question: how do their networks talk?",
   "kicker": "Opening",
   "freeLayout": true
 }

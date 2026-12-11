@@ -7,5 +7,5 @@
   "background": {
     "file": "aurora-teal.svg"
   },
-  "notes": "Three things to keep: a VPC is your private network with an address range, the route table is the signpost, and isolation is the default."
+  "notes": "About 30 seconds. One step.\nOn entry: Three things to keep from the basics. A VPC is your private network with an address range. The route table is the signpost. And isolation is the default: two VPCs do not talk until you connect them."
 }

@@ -6,6 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "notes": "A peering connection joins two VPCs over private IPs, in one or two accounts and Regions, and the traffic stays on the AWS backbone. Build the bridge, send packets across, then zoom to it.",
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Here are the two VPCs again, each app with its private IP address.\nClick 1: A VPC peering connection is a private bridge between two VPCs. Once it is built, the two VPCs talk as if they were one network, using private IP addresses.\nClick 2: Packets now cross both ways. Four properties to remember: it uses private IPs; it works within one account or across two accounts; within one Region or across Regions; and the traffic stays on the AWS backbone, it never goes out to the public internet.",
   "kicker": "VPC Peering"
 }

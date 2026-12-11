@@ -7,5 +7,5 @@
   "background": {
     "css": "slate"
   },
-  "notes": "Core banking stays in the bank's data center. With peering every team VPC would need its own link home; with the hub one VPN or Direct Connect attachment reaches every attached VPC. The Open Banking reference architecture shows this shape: core banking on premises, a Transit Gateway hub shared by workloads in different accounts."
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Now the bank's own data center. Core banking - accounts, balances - still runs on premises, on 172.16.0.0/16.\nClick 1: With peering, there is no edge-to-edge routing, so every team VPC would need its own link home. Five teams, five links. Crossed out.\nClick 2: With the hub, the data center connects once, with one attachment.\nClick 3: Payments' packet goes into the hub and reaches core banking. The hub route table has one row: 172.16.0.0/16 goes to the VPN. One link, every team. AWS's Open Banking reference architecture shows exactly this shape."
 }

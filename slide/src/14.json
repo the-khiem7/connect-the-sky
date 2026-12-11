@@ -6,6 +6,6 @@
     "css": "violet"
   },
   "titleLines": 2,
-  "notes": "AES-256-GCM in transit applies within the same VPC and between peered VPCs on supported instance types. Traffic that passes through a transit gateway (or a load balancer) is not encrypted by the card.",
+  "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: The card does one more thing. On supported instance types, traffic between two instances in the same VPC is encrypted automatically, with AES-256-GCM, and with no performance cost.\nClick 1: The same is true between peered VPCs: the card encrypts across the bridge.\nClick 2: But if traffic passes through a transit gateway, or a load balancer, the card does not encrypt it. Remember this one: it is a small point in favour of peering when we compare later.",
   "kicker": "Under the hood"
 }

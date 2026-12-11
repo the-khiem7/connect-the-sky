@@ -6,6 +6,6 @@
     "css": "navy"
   },
   "titleLines": 2,
-  "notes": "Same traffic, different cost shape. Peering: $10 at 3 or 10 VPCs, but 3 then 45 links to manage. Transit Gateway: $183 then $541, but 3 then 10 attachments. Close on: pay in dollars, or pay in effort.",
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Same traffic, Singapore prices, two shapes of cost. Three VPCs: peering costs about 10 dollars a month; the hub about 183. Three peerings against three attachments to manage.\nClick 1: Ten VPCs: peering still about 10 dollars, the hub about 541. But now forty-five peerings to manage, against ten attachments.\nClick 2: So peering is cheaper on the bill, always. The hub pays back in effort, as the VPCs grow. Pay in dollars, or pay in effort.",
   "kicker": "Choosing"
 }

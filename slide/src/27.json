@@ -5,7 +5,7 @@
   "background": {
     "css": "slate"
   },
-  "notes": "Mobile App, Payments and Fraud each attach to the hub. A packet from the app goes into the hub and out to Fraud: transitive routing, with all routes held in the hub route table.",
+  "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: Our quiz again: Mobile App, Payments and Fraud, each attached to the hub.\nClick 1: The app sends to Fraud. The packet goes into the hub, and out to Fraud. That is transitive routing - exactly what peering could not do.\nClick 2: And all the routes live in one place: the hub route table. Change it once, not in every VPC.",
   "kicker": "Transit Gateway",
   "titleLines": 1
 }

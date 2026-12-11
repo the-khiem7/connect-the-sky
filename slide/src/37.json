@@ -6,6 +6,6 @@
     "css": "navy"
   },
   "titleLines": 1,
-  "notes": "Walk the table: few VPCs and no transit means peering; many VPCs or pass-through traffic means Transit Gateway; dev and prod apart uses Transit Gateway route tables; a shared way out or your own data center means Transit Gateway too (centralized egress, VPN, Direct Connect); a bank or any regulated workload that must inspect every flow starts on Transit Gateway from day one, because peering traffic bypasses the central inspection VPC.",
+  "notes": "About 1.5 minutes. Six steps: on entry, then 5 clicks.\nOn entry: Here is the whole talk as one table. Look at your diagram and walk down the rows.\nClick 1: Two or three VPCs, and no traffic passing through: peering. Cheap, fast, simple.\nClick 2: Many VPCs, or traffic that must pass through: Transit Gateway.\nClick 3: Dev and prod must stay apart: Transit Gateway route tables.\nClick 4: A shared way out, or your own data center: Transit Gateway, with centralized egress, VPN or Direct Connect.\nClick 5: And a bank, or any regulated workload where every flow must be inspected: Transit Gateway first, from day one, because peering traffic goes around the inspection VPC.",
   "kicker": "Choosing"
 }

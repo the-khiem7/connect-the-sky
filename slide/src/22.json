@@ -5,7 +5,7 @@
   "background": {
     "css": "sweep"
   },
-  "notes": "SkyBank grows: with Mobile App, Payments, Fraud and Data there are 4 VPCs and 6 peerings; 10 VPCs need 45, 20 need 190. The count grows as n(n-1)/2, and every route table is edited by hand.",
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Third limit, and the biggest. SkyBank grows. With four team VPCs, for everyone to reach everyone, you need six peerings.\nClick 1: Ten VPCs: forty-five peerings.\nClick 2: Twenty VPCs: one hundred ninety. The formula is n times n minus one, over two. And every one of these lines needs routes added by hand, on both sides. This is called a full mesh, and nobody wants to run it.",
   "kicker": "Limits",
   "titleLines": 1
 }

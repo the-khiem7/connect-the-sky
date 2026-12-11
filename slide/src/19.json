@@ -7,5 +7,5 @@
   "background": {
     "file": "aurora-green.svg"
   },
-  "notes": "Four things to keep from part 2: the peering is a private bridge with no internet, it runs on the Nitro card, routes on both sides and the security group at the door make it work, and ranges must not overlap."
+  "notes": "About 30 seconds. One step.\nOn entry: Four things to keep from part two. Peering is a private bridge, no internet. It runs on the Nitro card. It needs routes on both sides and the security group at the door. And the ranges must not overlap. So far, peering looks perfect. Let us see where it stops."
 }

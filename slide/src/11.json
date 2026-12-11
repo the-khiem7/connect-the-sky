@@ -7,5 +7,5 @@
   "background": {
     "css": "sweep"
   },
-  "notes": "The call could go over the internet: each VPC then needs an internet gateway, a public IPv4 address and a security group open to the world, and Singapore bills 0.005 USD per public IPv4 per hour and 0.01 USD per GB each way. Peering keeps private addresses and never touches the internet."
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: But why not just use the internet? It does work. Each VPC needs an internet gateway, the Payments API needs a public IP address, and its security group must be open to the internet.\nClick 1: And that is the problem. Payments now has a public address and an open door. Anyone on the internet can knock, not just our app. It also costs money: in Singapore, 0.005 dollars per public IPv4 address per hour, and 0.01 dollars per gigabyte in each direction.\nClick 2: With peering, the call keeps private addresses, needs no gateway and never touches the internet. Private, and simpler. But what is this bridge, physically?"
 }

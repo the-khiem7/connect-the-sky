@@ -5,6 +5,6 @@
   "background": {
     "file": "arc-glow.svg"
   },
-  "notes": "Cover: title, presenter and event.",
+  "notes": "About 30 seconds. One step.\nOn entry: Hello everyone, I am Khiem. In the next forty minutes we connect the sky: how separate networks on AWS talk to each other privately, with VPC Peering and with Transit Gateway. By the end you will look at a diagram of many VPCs, pick one of the two, and explain why.",
   "freeLayout": true
 }

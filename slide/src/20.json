@@ -6,6 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "notes": "Can the app reach Fraud? Mobile App is peered with Payments and Payments with Fraud, but the app packet stops at Payments: peering is not transitive. App to Fraud needs its own peering.",
+  "notes": "About 1.5 minutes. Five steps: on entry, then 4 clicks.\nOn entry: A quiz. Mobile App is peered with Payments. Payments is peered with Fraud. Can the app reach Fraud? Think for a second. Hands up if you say yes.\nClick 1: The app reaches Payments, fine. Payments reaches Fraud, fine.\nClick 2: Now the app sends to Fraud through Payments, and the packet stops at Payments.\nClick 3: Look closely: this is where it stopped. A peering carries traffic only between its own two VPCs. It is not transitive: passing through one network to reach another is not allowed.\nClick 4: If the app needs Fraud, it needs its own peering, this dashed line. Keep that in mind; it adds up fast.",
   "kicker": "Limits"
 }

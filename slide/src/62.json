@@ -1,0 +1,11 @@
+{
+  "label": "Separation of duties",
+  "layout": "content",
+  "kicker": "Transit Gateway",
+  "title": "The network team routes; the security team decides what passes",
+  "titleLines": 2,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Two accounts, two teams. The Network account holds the Transit Gateway, its route tables and the attachments; the network team owns it. The Security account holds the inspection VPC, the firewall rules and the logs; the security team owns it.\nClick 1: Watch a change. A new route? That is a change in the Network account, made by the network team. A new firewall rule, say to let a partner reach Payments on port 443? That is a change in the Security account, made by the security team. Neither team can quietly do the other one's job. AWS's Security Reference Architecture already keeps the network apart from the workloads and from security, for separation of duties and least privilege. It keeps the inspection VPCs in the Network account; SkyBank chose to move them into a Security account of their own.\nClick 2: Why bother with separate accounts? Own permissions: an account is a permission boundary. Own logs: each account keeps its own record of who changed what. And a small blast radius: a mistake or a stolen key in one account stays in that account."
+}

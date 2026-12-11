@@ -1,0 +1,11 @@
+{
+  "label": "Gateway Load Balancer",
+  "layout": "content",
+  "kicker": "Inspection",
+  "title": "GWLB spreads the flows over the firewalls",
+  "titleLines": 1,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Inside the inspection VPC. Traffic comes from the hub through the attachment, then a Gateway Load Balancer endpoint, then the Gateway Load Balancer, GWLB for short, and behind it a group of firewall virtual machines from a third-party vendor. The route tables of the VPC make the endpoint the next hop, so traffic is steered here without anyone changing the firewalls.\nClick 1: What does the GWLB do? It is one entry and exit point for all traffic, and it spreads the flows over the firewalls. Each flow sticks to one firewall: by default it keys on five values - source and destination address, source and destination port, protocol. So the firewall that saw the start of a connection sees the rest of it.\nClick 2: How does it hand a packet to a firewall without changing it? It wraps it in GENEVE, on port 6081. The original packet travels inside, untouched, so the firewall still sees the real source and destination.\nClick 3: And when traffic grows, you add a firewall to the group. New flows start using it. No route changes anywhere. That is the job of the GWLB: deploy, scale and manage the firewalls, while the network around them stays the same."
+}

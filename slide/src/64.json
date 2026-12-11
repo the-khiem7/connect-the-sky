@@ -1,0 +1,11 @@
+{
+  "label": "Asymmetric flow",
+  "layout": "content",
+  "kicker": "Inspection",
+  "title": "Without appliance mode, the reply can hit a firewall that never saw the request",
+  "titleLines": 2,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: One more thing about these firewalls: they are stateful. A stateful firewall remembers each connection it let through, and lets the reply back in only because it remembers the request. For high availability the inspection VPC has a firewall in each Availability Zone: firewall A in AZ a, firewall B in AZ b. Payments runs in AZ a, the partner's server in AZ b.\nClick 1: Payments sends a request. Without appliance mode, the Transit Gateway tries to keep traffic in the Availability Zone where it started, so the request goes to firewall A. Firewall A writes it down: Payments to partner, allowed. The request reaches the partner.\nClick 2: The partner replies, and the reply starts in AZ b. The Transit Gateway keeps it in AZ b, so it goes to firewall B. Firewall B has never seen this connection: no match in its state table, so it drops the reply. The connection hangs, and nothing in the routes looks wrong. AWS shows exactly this failure in the Transit Gateway guide."
+}

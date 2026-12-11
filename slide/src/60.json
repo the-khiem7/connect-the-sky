@@ -1,0 +1,11 @@
+{
+  "label": "Association and propagation",
+  "layout": "content",
+  "kicker": "Transit Gateway",
+  "title": "Association picks the table; propagation fills it",
+  "titleLines": 1,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Let us open those two words. On the left, three VPC attachments: a dev VPC, a prod VPC and shared services, each with its own range. On the right, three empty Transit Gateway route tables: one for dev, one for prod, one for shared services.\nClick 1: Association. Each attachment is associated with exactly one route table, and that is the table the hub reads for every packet coming in from that attachment. One attachment, one table. Dev reads the dev table, prod reads the prod table, shared services reads its own.\nClick 2: Propagation. An attachment can write its range into one or more tables. Dev writes 10.10 into the dev table and the shared table. Prod writes 10.20 into the prod table and the shared table. Shared services writes 10.30 into the dev table and the prod table. Look at what is missing: no table that dev reads holds a route to prod, and no table that prod reads holds a route to dev. The shared table knows both, so shared services can answer everyone. Association: which table you read. Propagation: which tables learn your range."
+}

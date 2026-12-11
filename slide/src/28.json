@@ -5,7 +5,7 @@
   "background": {
     "css": "slate"
   },
-  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: \"But if everything connects to one hub, can dev reach prod?\" Good question. Here are dev VPCs, prod VPCs and a shared services VPC on the same hub.\nClick 1: The hub can hold several route tables. Two words: association says which table a VPC uses; propagation says which routes a table learns. The dev table learns dev and shared services.\nClick 2: The prod table learns prod and shared services.\nClick 3: So a dev packet to prod is blocked - there is no route - but both dev and prod reach shared services. One hub, separate worlds.",
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: \"But if everything connects to one hub, can dev reach prod?\" Good question. Here are dev VPCs, prod VPCs and a shared services VPC on the same hub.\nClick 1: The hub can hold several route tables. The dev table learns dev and shared services. Two words decide this, association and propagation, and the next slide opens them.\nClick 2: The prod table learns prod and shared services.\nClick 3: So a dev packet to prod is blocked - there is no route - but both dev and prod reach shared services. One hub, separate worlds.",
   "kicker": "Transit Gateway",
   "titleLines": 1
 }

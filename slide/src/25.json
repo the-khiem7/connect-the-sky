@@ -5,7 +5,7 @@
   "background": {
     "css": "bloom"
   },
-  "notes": "The Network team owns the Transit Gateway. It shares the hub with the SkyBank organization through AWS RAM, each team attaches its VPC with one line, and the Network team accepts each attachment.",
+  "notes": "The Network team owns the Transit Gateway. It shares the hub with the SkyBank organization through AWS RAM. Each team then creates a Transit Gateway attachment for its VPC in its own workload account, and the Network team accepts each attachment and puts it in a hub route table: only the hub owner can associate route tables and create routes.",
   "kicker": "Transit Gateway",
   "freeLayout": true
 }

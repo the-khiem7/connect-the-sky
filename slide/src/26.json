@@ -5,7 +5,7 @@
   "background": {
     "css": "slate"
   },
-  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Remember the mesh of ten VPCs? Forty-five peerings.\nClick 1: Put a Transit Gateway in the middle, and the forty-five lines collapse into ten spokes. One attachment per VPC. Add an eleventh team: one more attachment, not ten more peerings.\nClick 2: And it scales: up to five thousand attachments per Region.",
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Remember the mesh of ten VPCs? Forty-five peerings. Here is the thing in the middle.\nClick 1: Put a Transit Gateway in the middle, and the forty-five lines collapse into ten spokes. One attachment per VPC. Add an eleventh team: one more attachment, not ten more peerings.\nClick 2: And it scales: up to five thousand attachments per Region.",
   "kicker": "Transit Gateway",
   "titleLines": 1
 }

@@ -6,6 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: Now two SkyBank teams: Mobile App with 10.0.0.0/16 on the left, Payments with 10.1.0.0/16 on the right. Two accounts, two VPCs.\nClick 1: The app sends a packet to Payments. It stops at the border. Out of the box, a VPC is an island.\nClick 2: Look at both route tables: each one knows only its own range, local. There is no route to the other side. Something must connect them.",
+  "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: So we just try. Here are those two teams: Mobile App with 10.0.0.0/16 on the left, Payments with 10.1.0.0/16 on the right. Two accounts, two VPCs.\nClick 1: The app sends a packet to Payments. It stops at the border. Out of the box, a VPC is an island.\nClick 2: Look at both route tables: each one knows only its own range, local. There is no route to the other side. Something must connect them, privately.",
   "kicker": "Basics"
 }

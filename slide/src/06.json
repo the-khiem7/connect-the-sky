@@ -6,6 +6,6 @@
   "background": {
     "css": "slate"
   },
-  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Back to our VPC. Who decides where a packet goes next?\nClick 1: The route table. Think of it as the signpost of the subnet. The first row says 10.0.0.0/16 goes to local: anything inside the VPC stays inside.\nClick 2: The second row is 0.0.0.0/0. Look at the bits: none of them is locked, so it matches every address. Anything not matched elsewhere goes to the internet gateway, and that is how your app reaches the internet.\nClick 3: When two rows match, the most specific one wins - the one with more locked bits. So traffic to 10.0.0.0/16 still stays local, even though 0.0.0.0/0 also matches it.",
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Back to our VPC. Who decides where a packet goes next?\nClick 1: The route table. Think of it as the signpost of the subnet. The first row says 10.0.0.0/16 goes to local: anything inside the VPC stays inside.\nClick 2: The second row is 0.0.0.0/0. Look at the bits: none of them is locked, so it matches every address. Anything not matched elsewhere goes to the internet gateway, and that is how your app reaches the internet.\nClick 3: When two rows match, the most specific one wins - the one with more locked bits. So traffic to 10.0.0.0/16 still stays local, even though 0.0.0.0/0 also matches it. That closes the basics; let us sum them up.",
   "kicker": "Basics"
 }

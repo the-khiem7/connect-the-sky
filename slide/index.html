@@ -517,14 +517,14 @@
         30.51,
         31.56
       ],
-      "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Back to our VPC. Who decides where a packet goes next?\nClick 1: The route table. Think of it as the signpost of the subnet. The first row says 10.0.0.0/16 goes to local: anything inside the VPC stays inside.\nClick 2: The second row is 0.0.0.0/0. Look at the bits: none of them is locked, so it matches every address. Anything not matched elsewhere goes to the internet gateway, and that is how your app reaches the internet.\nClick 3: When two rows match, the most specific one wins - the one with more locked bits. So traffic to 10.0.0.0/16 still stays local, even though 0.0.0.0/0 also matches it."
+      "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Back to our VPC. Who decides where a packet goes next?\nClick 1: The route table. Think of it as the signpost of the subnet. The first row says 10.0.0.0/16 goes to local: anything inside the VPC stays inside.\nClick 2: The second row is 0.0.0.0/0. Look at the bits: none of them is locked, so it matches every address. Anything not matched elsewhere goes to the internet gateway, and that is how your app reaches the internet.\nClick 3: When two rows match, the most specific one wins - the one with more locked bits. So traffic to 10.0.0.0/16 still stays local, even though 0.0.0.0/0 also matches it. That closes the basics; let us sum them up."
     },
     {
       "sceneId": "s08",
       "fragments": [
         33.29
       ],
-      "notes": "About 30 seconds. One step.\nOn entry: Three things to keep from the basics. A VPC is your private network with an address range. The route table is the signpost. And isolation is the default: two VPCs do not talk until you connect them."
+      "notes": "About 30 seconds. One step.\nOn entry: So, three things to keep from the basics. A VPC is your private network with an address range. The route table is the signpost. And isolation is the default: two VPCs do not talk until you connect them. Now let us see what that means for SkyBank."
     },
     {
       "sceneId": "s09",
@@ -541,7 +541,7 @@
         40.45,
         42.3
       ],
-      "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: Now two SkyBank teams: Mobile App with 10.0.0.0/16 on the left, Payments with 10.1.0.0/16 on the right. Two accounts, two VPCs.\nClick 1: The app sends a packet to Payments. It stops at the border. Out of the box, a VPC is an island.\nClick 2: Look at both route tables: each one knows only its own range, local. There is no route to the other side. Something must connect them."
+      "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: So we just try. Here are those two teams: Mobile App with 10.0.0.0/16 on the left, Payments with 10.1.0.0/16 on the right. Two accounts, two VPCs.\nClick 1: The app sends a packet to Payments. It stops at the border. Out of the box, a VPC is an island.\nClick 2: Look at both route tables: each one knows only its own range, local. There is no route to the other side. Something must connect them, privately."
     },
     {
       "sceneId": "s10",
@@ -550,7 +550,7 @@
         45.95,
         47.75
       ],
-      "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Here are the two VPCs again, each app with its private IP address.\nClick 1: A VPC peering connection is a private bridge between two VPCs. Once it is built, the two VPCs talk as if they were one network, using private IP addresses.\nClick 2: Packets now cross both ways. Four properties to remember: it uses private IPs; it works within one account or across two accounts; within one Region or across Regions; and the traffic stays on the AWS backbone, it never goes out to the public internet."
+      "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Here is that something. The same two VPCs, each app with its private IP address.\nClick 1: A VPC peering connection is a private bridge between two VPCs. Once it is built, the two VPCs talk as if they were one network, using private IP addresses.\nClick 2: Packets now cross both ways. Four properties to remember: it uses private IPs; it works within one account or across two accounts; within one Region or across Regions; and the traffic stays on the AWS backbone, it never goes out to the public internet."
     },
     {
       "sceneId": "s11",
@@ -677,7 +677,7 @@
       "fragments": [
         117.625
       ],
-      "notes": "About 30 seconds. One step.\nOn entry: The limits of peering in three tiles. Not transitive: the app cannot reach Fraud through Payments. No shared way out: no borrowing NAT, VPN or Direct Connect. And a mesh grows as n times n minus one over two. We need something in the middle."
+      "notes": "About 30 seconds. One step.\nOn entry: The limits of peering in three tiles. Not transitive: the app cannot reach Fraud through Payments. No shared way out: no borrowing NAT, VPN or Direct Connect. And a mesh grows as n times n minus one over two. We need something in the middle. Part four."
     },
     {
       "sceneId": "s26",
@@ -686,7 +686,7 @@
         121.623,
         122.273
       ],
-      "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Remember the mesh of ten VPCs? Forty-five peerings.\nClick 1: Put a Transit Gateway in the middle, and the forty-five lines collapse into ten spokes. One attachment per VPC. Add an eleventh team: one more attachment, not ten more peerings.\nClick 2: And it scales: up to five thousand attachments per Region."
+      "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Remember the mesh of ten VPCs? Forty-five peerings. Here is the thing in the middle.\nClick 1: Put a Transit Gateway in the middle, and the forty-five lines collapse into ten spokes. One attachment per VPC. Add an eleventh team: one more attachment, not ten more peerings.\nClick 2: And it scales: up to five thousand attachments per Region."
     },
     {
       "sceneId": "s27",
@@ -695,7 +695,7 @@
         126.59,
         127.94
       ],
-      "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: Our quiz again: Mobile App, Payments and Fraud, each attached to the hub.\nClick 1: The app sends to Fraud. The packet goes into the hub, and out to Fraud. That is transitive routing - exactly what peering could not do.\nClick 2: And all the routes live in one place: the hub route table. Change it once, not in every VPC."
+      "notes": "About 1 minute. Three steps: on entry, then 2 clicks.\nOn entry: Our quiz again: Mobile App, Payments and Fraud, each attached to the hub.\nClick 1: The app sends to Fraud. The packet goes into the hub, and out to Fraud. That is transitive routing - exactly what peering could not do.\nClick 2: And all the routes live in one place: the hub route table. Change it once, not in every VPC. But whose hub is it, and who changes that table?"
     },
     {
       "sceneId": "s25",
@@ -705,7 +705,7 @@
         132.225,
         133.075
       ],
-      "notes": "About 1 minute. Four steps: on entry, then 3 clicks.\nOn entry: Part four. SkyBank creates one more team: the Network team, with its own Network account. In it they build one hub: an AWS Transit Gateway.\nClick 1: They share the hub with the whole SkyBank organization through AWS Resource Access Manager, RAM. Every team account can now see it.\nClick 2: Each team creates a Transit Gateway attachment for its VPC, in its own account - this icon on each line. An attachment is simply a VPC's connection to the hub.\nClick 3: And the Network team accepts each attachment and puts it in a hub route table. Only the owner of the hub decides the routing. Teams plug in; the Network team controls the traffic."
+      "notes": "About 1 minute. Four steps: on entry, then 3 clicks.\nOn entry: At SkyBank the answer is one more team: the Network team, with its own Network account. In it they build the hub we just saw: one AWS Transit Gateway.\nClick 1: They share the hub with the whole SkyBank organization through AWS Resource Access Manager, RAM. Every team account can now see it.\nClick 2: Each team creates a Transit Gateway attachment for its VPC, in its own account - this icon on each line. An attachment is simply a VPC's connection to the hub.\nClick 3: And the Network team accepts each attachment and puts it in a hub route table. Only the owner of the hub decides the routing. Teams plug in; the Network team controls the traffic."
     },
     {
       "sceneId": "s28",
@@ -715,7 +715,7 @@
         137.42,
         139.37
       ],
-      "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: \"But if everything connects to one hub, can dev reach prod?\" Good question. Here are dev VPCs, prod VPCs and a shared services VPC on the same hub.\nClick 1: The hub can hold several route tables. Two words: association says which table a VPC uses; propagation says which routes a table learns. The dev table learns dev and shared services.\nClick 2: The prod table learns prod and shared services.\nClick 3: So a dev packet to prod is blocked - there is no route - but both dev and prod reach shared services. One hub, separate worlds."
+      "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: The Network team controls the routing, so a fair question comes up: \"But if everything connects to one hub, can dev reach prod?\" Good question. Here are dev VPCs, prod VPCs and a shared services VPC on the same hub.\nClick 1: The hub can hold several route tables. Two words: association says which table a VPC uses; propagation says which routes a table learns. The dev table learns dev and shared services.\nClick 2: The prod table learns prod and shared services.\nClick 3: So a dev packet to prod is blocked - there is no route - but both dev and prod reach shared services. One hub, separate worlds."
     },
     {
       "sceneId": "s29",

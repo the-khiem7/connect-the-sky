@@ -7,5 +7,5 @@
   "background": {
     "css": "slate"
   },
-  "notes": "About 30 seconds. One step.\nOn entry: The limits of peering in three tiles. Not transitive: the app cannot reach Fraud through Payments. No shared way out: no borrowing NAT, VPN or Direct Connect. And a mesh grows as n times n minus one over two. We need something in the middle."
+  "notes": "About 30 seconds. One step.\nOn entry: The limits of peering in three tiles. Not transitive: the app cannot reach Fraud through Payments. No shared way out: no borrowing NAT, VPN or Direct Connect. And a mesh grows as n times n minus one over two. We need something in the middle. Part four."
 }

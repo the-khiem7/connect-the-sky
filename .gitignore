@@ -3,7 +3,7 @@ snapshots/
 .playwright-mcp/
 .claude/
 .agents/
-speaker/
+/speaker/
 skills-lock.json
 slide/.hyperframes/
 slide/.work/

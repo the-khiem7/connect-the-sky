@@ -101,7 +101,7 @@ Chosen 2026-12-09, merged from the three proposed angles; story changed in round
 | Promise | Look at a diagram of N VPCs, pick VPC Peering or Transit Gateway, and explain why |
 | Arc | Your lab in one account, a bank in many; basics; VPC Peering and what runs underneath; the limits of peering; Transit Gateway, shared egress and the link home; how to choose |
 | Opening hook | In your labs everything lives in one account; at a bank every team owns its own, and their networks must still talk |
-| Closing takeaway | Start with a bridge, grow into a hub |
+| Closing takeaway | A thank-you line, "Thank you for staying connected through every hop"; the slogan "Start with a bridge, grow into a hub" was dropped in round 5 (VPC-D34) |
 | Visual register | Story frames drawn as AWS account boxes with team labels in the opening and the part openers; AWS architecture diagrams with the official icons for the technical parts, drawn and then zoomed into; an isometric zoom from a data center to the Nitro card; a recap slide of rounded tiles after each part |
 | Leaves out | AWS Cloud WAN, AWS PrivateLink, inter-Region Transit Gateway peering, BGP |
 | Fit | Starts from what a student who deploys onto AWS already knows (VPC, subnet, route table) and moves one step at a time |
@@ -592,7 +592,7 @@ Open time. One step.
 
 About 30 seconds. One step.
 
-- **On entry:** Thank you for staying connected through every hop of this talk. If you want the slides or want to keep talking, the QR codes take you to my LinkedIn and GitHub. Start with a bridge, grow into a hub. Thank you.
+- **On entry:** Thank you for staying connected through every hop of this talk. If you want the slides or want to keep talking, the QR codes take you to my LinkedIn and GitHub. Thank you.
 
 ## Verified figures
 

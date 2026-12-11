@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-12"
-code_ref: "4565120"
+code_ref: "67c01ac"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -52,7 +52,8 @@ code_ref: "4565120"
 | VPC-D34 | Closing slide carries a thank-you line instead of the takeaway slogan | decided | VPC-D31 |
 | VPC-D36 | Two presenters split the talk at the Transit Gateway part | decided | VPC-D11, VPC-D37 |
 | VPC-D37 | The Vietnamese speaker script is spoken style with everyday examples | decided | VPC-D7, VPC-D11, VPC-D36 |
-| VPC-D38 | Both speaker scripts live in `content/speaker/` | decided | VPC-D6, VPC-D11, VPC-D37 |
+| VPC-D38 | Both speaker scripts live in `content/speaker/` | decided; git tracking of the Vietnamese one reversed by VPC-D39 | VPC-D6, VPC-D11, VPC-D37, VPC-D39 |
+| VPC-D39 | The Vietnamese speaker script is git-ignored and never committed without its own approval | decided | VPC-D11, VPC-D38 |
 | VPC-D35 | The ten slide titles keep their one-line wording, copied into the outline | decided | VPC-Q9, VPC-D24, VPC-D26 |
 
 ## Closed decisions
@@ -301,6 +302,12 @@ code_ref: "4565120"
 - Decision: the Vietnamese script is `content/speaker/script.vi.md`, beside the English `content/speaker/script.en.md`; the folder is not in `.gitignore`, so both are tracked. Reverses the location of VPC-D11. Decided by the presenter, 2026-12-12.
 - Why: the presenter asked that the speaker script be placed in `content/speaker` [user]; the Vietnamese script had been left in the ignored `speaker/` after the English one moved [agent].
 - What breaks if ignored: the presenter looks for the script in `content/speaker/` and finds only the English one.
+
+### VPC-D39: The Vietnamese speaker script is git-ignored and never committed without its own approval
+
+- Decision: `content/speaker/script.vi.md` stays in place and is ignored by git through its own line in `.gitignore`; no agent adds it to a commit unless the presenter approves that commit specifically, and an automatic commit run commits everything else and leaves it out. Decided by the presenter, 2026-12-12.
+- Why: the presenter asked to revert the tracking and ignore the speaker script, and to ask for approval specially before it enters git [user].
+- What breaks if ignored: the spoken script, written for the presenters, reaches git history and any remote without the presenter choosing it.
 
 ## Open questions
 

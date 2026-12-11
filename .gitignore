@@ -4,6 +4,7 @@ snapshots/
 .claude/
 .agents/
 /speaker/
+/content/speaker/script.vi.md
 skills-lock.json
 slide/.hyperframes/
 slide/.work/

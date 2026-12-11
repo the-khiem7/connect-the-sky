@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-12"
-code_ref: "4565120"
+code_ref: "67c01ac"
 ---
 
 # vpc-connectivity - Roadmap

@@ -9,7 +9,7 @@
 | Slide count | 39 in round 5 |
 | Theme | FCAJ |
 | Accepted outline round | 6 |
-| Speaker script | English in `content/speaker/script.en.md`, copied into the presenter notes; Vietnamese in `content/speaker/script.vi.md` |
+| Speaker script | English in `content/speaker/script.en.md`, copied into the presenter notes; Vietnamese in `content/speaker/script.vi.md`, outside git |
 
 ## Discovery
 

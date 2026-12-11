@@ -1,0 +1,11 @@
+{
+  "label": "Reachability Analyzer",
+  "layout": "content",
+  "title": "When the call still fails, Reachability Analyzer names the blocking hop",
+  "background": {
+    "css": "slate"
+  },
+  "titleLines": 2,
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Routes, security groups, DNS - and one more door we have not met: the network ACL, which allows or denies traffic for a whole subnet and, unlike the security group, does not remember a connection, so the reply needs its own rule. When a peered call fails, it died at one of these four.\nClick 1: Instead of guessing, run Reachability Analyzer from the app instance to the Payments instance. It builds a model of the network configuration and checks the path - it does not send a single packet. Here it stops at the network ACL of the Payments subnet and names it as the blocking component.\nClick 2: Add the missing rule, run the analysis again, and the path is green end to end. Each analysis costs 0.10 US dollars - cheaper than an afternoon of guessing.",
+  "kicker": "VPC Peering"
+}

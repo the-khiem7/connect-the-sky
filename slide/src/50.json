@@ -1,0 +1,11 @@
+{
+  "label": "DNS across peering",
+  "layout": "content",
+  "title": "Through a peering, the Payments hostname still points at the internet",
+  "background": {
+    "css": "slate"
+  },
+  "titleLines": 2,
+  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: The route is in both tables and the security group of Payments allows the app. So the app calls Payments the way developers do: by its hostname, not by an IP address.\nClick 1: Here is the surprise. With the default peering options, the public DNS hostname of a Payments instance resolves to its public IP address. So the call leaves the bridge and goes out over the internet - and the security group rule we wrote for the app never matches.\nClick 2: The fix is one setting on the peering connection: DNS resolution. Turn it on, and the same hostname resolves to the private address, 10.1.12.34, and the call stays on the peering. One condition: both VPCs must have DNS hostnames and DNS resolution turned on.",
+  "kicker": "VPC Peering"
+}

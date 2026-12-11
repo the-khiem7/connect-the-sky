@@ -11,5 +11,5 @@ slide/.work/
 _site/
 .vercel/
 
-# Audience quiz with its answers, kept off the remote so players cannot read the key
-content/**/*.quiz.*
+# Audience quiz folder with its answers and Kahoot spreadsheet, kept off the remote so players cannot read the key
+content/**/quiz/

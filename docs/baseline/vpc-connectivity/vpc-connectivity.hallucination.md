@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
-updated: "2026-12-11"
-code_ref: "bd5582b"
+updated: "2026-12-12"
+code_ref: "4565120"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -18,12 +18,12 @@ code_ref: "bd5582b"
 | VPC-D3 | Prices on the slides quote Asia Pacific (Singapore) | decided | VPC-Q2 |
 | VPC-D4 | Every file in the repository is written in English | decided | VPC-D1, VPC-Q3 |
 | VPC-D5 | Talk order: basics, then VPC Peering, then Transit Gateway | decided | - |
-| VPC-D6 | English script in its own file under `content/speaker/`, speaker script kept out of git | decided; changed in place 2026-12-11 | VPC-D1, VPC-D4, VPC-Q3, VPC-D11 |
+| VPC-D6 | English script in its own file under `content/speaker/`, beside the Vietnamese one | decided; changed in place 2026-12-11 | VPC-D1, VPC-D4, VPC-Q3, VPC-D11 |
 | VPC-D7 | Visual direction: everyday examples to open, AWS architecture diagrams for the technical parts | decided; diagram style changed by VPC-D15; everyday openers reversed by VPC-D24 | VPC-D5, VPC-D15 |
 | VPC-D8 | A small part on the Nitro card | decided; placement changed by VPC-D25 | VPC-D7, VPC-D25 |
 | VPC-D9 | Part recap slides of rounded tiles, Apple keynote style | decided; three-tile form reversed by VPC-D16 | VPC-D7, VPC-D16 |
 | VPC-D10 | Official HyperFrames skills installed project-scoped, `.claude/` ignored by git | decided | - |
-| VPC-D11 | Speaker script in Vietnamese at `speaker/script.vi.md`, ignored by git | decided | VPC-D6, VPC-Q4 |
+| VPC-D11 | Speaker script in Vietnamese at `speaker/script.vi.md`, ignored by git | decided; location reversed by VPC-D38 | VPC-D6, VPC-Q4, VPC-D38 |
 | VPC-D12 | Section title and merged story angle | decided; opening hook and arc changed by VPC-D24 | VPC-D5, VPC-D7, VPC-D24 |
 | VPC-D13 | Commit continuously as checkpoints | decided | - |
 | VPC-D14 | Build the deck with an orchestrator and Sonnet subagents | decided | VPC-D13, VPC-Q1 |
@@ -52,6 +52,7 @@ code_ref: "bd5582b"
 | VPC-D34 | Closing slide carries a thank-you line instead of the takeaway slogan | decided | VPC-D31 |
 | VPC-D36 | Two presenters split the talk at the Transit Gateway part | decided | VPC-D11, VPC-D37 |
 | VPC-D37 | The Vietnamese speaker script is spoken style with everyday examples | decided | VPC-D7, VPC-D11, VPC-D36 |
+| VPC-D38 | Both speaker scripts live in `content/speaker/` | decided | VPC-D6, VPC-D11, VPC-D37 |
 | VPC-D35 | The ten slide titles keep their one-line wording, copied into the outline | decided | VPC-Q9, VPC-D24, VPC-D26 |
 
 ## Closed decisions
@@ -87,12 +88,12 @@ code_ref: "bd5582b"
 - Why: jumping straight to Transit Gateway would lose an audience that knows VPCs only from a developer's side [user].
 - What breaks if ignored: the hub is shown before the audience has felt the limits of peering, so it answers a question nobody asked.
 
-### VPC-D6: English script in its own file under `content/speaker/`, speaker script kept out of git
+### VPC-D6: English script in its own file under `content/speaker/`, beside the Vietnamese one
 
-- Decision: the English script lives in `content/speaker/script.en.md`, one section per slide, and is copied into the deck's speaker notes; the presenter also gets a separate speaker script that git ignores (VPC-D11). Closes VPC-Q3. Decided by the presenter, 2026-12-09; file location changed by the presenter, 2026-12-11 (AW1, AW2).
+- Decision: the English script lives in `content/speaker/script.en.md`, one section per slide, and is copied into the deck's speaker notes; the Vietnamese speaker script sits beside it (VPC-D38). Closes VPC-Q3. Decided by the presenter, 2026-12-09; file location changed by the presenter, 2026-12-11 (AW1, AW2).
 - Why: the repository stays in one language (VPC-D4) while the presenter keeps a script to speak from [user]; the script belongs in a separate file, not in the outline that holds the agenda [user].
 - Rejected: the script as section "Script" of `content/outline.md` - the presenter wants it apart from the outline and agenda [user]; `content/script.md` and `speaker/script.en.md` - the presenter chose `content/speaker/` [user].
-- Rejected: the content-file script in Vietnamese as the one exception to VPC-D4 - the presenter chose English plus an ignored speaker script [user].
+- Rejected: the content-file script in Vietnamese as the one exception to VPC-D4 - the presenter chose English plus a separate Vietnamese speaker script [user].
 
 ### VPC-D7: Visual direction - everyday examples to open, AWS architecture diagrams for the technical parts
 
@@ -292,8 +293,14 @@ code_ref: "bd5582b"
 
 ### VPC-D37: The Vietnamese speaker script is spoken style with everyday examples
 
-- Decision: `speaker/script.vi.md` is written as spoken Vietnamese with a short everyday example on most slides (apartment block for a VPC, phone prefix for the prefix length, shipper for the most specific route, Zalo friends for non-transitive peering, a transit airport for the hub, airport security for the inspection VPC); the slides keep the AWS diagrams of VPC-D7. Decided by the presenter, 2026-12-12.
+- Decision: `content/speaker/script.vi.md` is written as spoken Vietnamese with a short everyday example on most slides (apartment block for a VPC, phone prefix for the prefix length, shipper for the most specific route, Zalo friends for non-transitive peering, a transit airport for the hub, airport security for the inspection VPC); the slides keep the AWS diagrams of VPC-D7. Decided by the presenter, 2026-12-12.
 - Why: the presenter asked for spoken style and real everyday examples [user]; the examples stay spoken so the slides keep the technical diagrams VPC-D7 chose [agent].
+
+### VPC-D38: Both speaker scripts live in `content/speaker/`
+
+- Decision: the Vietnamese script is `content/speaker/script.vi.md`, beside the English `content/speaker/script.en.md`; the folder is not in `.gitignore`, so both are tracked. Reverses the location of VPC-D11. Decided by the presenter, 2026-12-12.
+- Why: the presenter asked that the speaker script be placed in `content/speaker` [user]; the Vietnamese script had been left in the ignored `speaker/` after the English one moved [agent].
+- What breaks if ignored: the presenter looks for the script in `content/speaker/` and finds only the English one.
 
 ## Open questions
 

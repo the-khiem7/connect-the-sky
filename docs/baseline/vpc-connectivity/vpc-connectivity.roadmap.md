@@ -3,8 +3,8 @@ baseline_schema: "3.1.0"
 pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
-updated: "2026-12-11"
-code_ref: "bd5582b"
+updated: "2026-12-12"
+code_ref: "4565120"
 ---
 
 # vpc-connectivity - Roadmap
@@ -28,7 +28,7 @@ code_ref: "bd5582b"
 
 ## Next action
 
-- The presenter approved the 39-slide deck on 2026-12-11 (VPC-P10); the speaker scripts are written (VPC-P11), and the Vietnamese one is split for two presenters, Luc slides 1 to 24 and Khiem 25 to 39 (VPC-P12, VPC-D36). Now: Luc and Khiem rehearse with `speaker/script.vi.md` against a timer, the handover at slide 24 included, and in presenter mode (`npm run present`, press P) and reports slides that run long or read badly; after any slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, `node scripts/click-walk.mjs --budget 5` and with `--audience` (VPC-D20).
+- The presenter approved the 39-slide deck on 2026-12-11 (VPC-P10); the speaker scripts are written (VPC-P11), and the Vietnamese one is split for two presenters, Luc slides 1 to 24 and Khiem 25 to 39 (VPC-P12, VPC-D36). Now: Luc and Khiem rehearse with `content/speaker/script.vi.md` against a timer, the handover at slide 24 included, and in presenter mode (`npm run present`, press P) and reports slides that run long or read badly; after any slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, `node scripts/click-walk.mjs --budget 5` and with `--audience` (VPC-D20).
 - Open with the presenter: VPC-Q11 (second presenter on the cover and closing slide), VPC-Q10 (export the README slide images now that the deck is approved), VPC-Q7 (loop packets, slides 4 and 5).
 - Then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
@@ -85,7 +85,7 @@ code_ref: "bd5582b"
 
 ## VPC-P12: Phase 12 - Two-presenter Vietnamese script
 
-- Deliver: `speaker/script.vi.md` rewritten in spoken Vietnamese with everyday examples (VPC-D37), a speaker on every slide, Luc for slides 1 to 24 and Khiem for 25 to 39, a handover line at the end of slide 24 and a bridge from the peering mesh to the hub at the start of slide 25 (VPC-D36); the previous single-presenter text kept beside it as `speaker/script.vi.2026-12-11.md`, also outside git; the Presenters rows of `content/outline.md`.
+- Deliver: `content/speaker/script.vi.md` rewritten in spoken Vietnamese with everyday examples (VPC-D37), a speaker on every slide, Luc for slides 1 to 24 and Khiem for 25 to 39, a handover line at the end of slide 24 and a bridge from the peering mesh to the hub at the start of slide 25 (VPC-D36); the previous single-presenter text kept as `speaker/script.vi.2026-12-11.md`, outside git; the Presenters rows of `content/outline.md`.
 - Input: the presenter's request of 2026-12-12 (`request.md` in the skill repository).
 - Status: complete 2026-12-12.
 - Evidence, 2026-12-12: 39 sections, the step count of each equal to its slide's hold count; about 3,700 words for Luc and 2,400 for Khiem.

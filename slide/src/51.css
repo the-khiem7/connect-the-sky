@@ -1,0 +1,12 @@
+#s51 .sm-group { background: rgba(122,161,22,0.08); }
+#s51 .sm-group > .sm-group-label { font-size: 40px; }
+#s51 .az { position: absolute; top: 72px; width: 360px; height: 296px; box-sizing: border-box; border: 2px dashed #cbd5f5; border-radius: 12px; text-align: center; }
+#s51 .azn { font-size: 40px; line-height: 56px; white-space: nowrap; color: #fff; }
+#s51 .azid { font-size: 40px; line-height: 48px; color: #ff9900; font-weight: 700; opacity: 0; }
+#s51 .itile { position: absolute; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 20px; z-index: 3; }
+#s51 .tag { position: absolute; box-sizing: border-box; height: 64px; font-size: 40px; line-height: 60px; padding: 0 28px; border-radius: 12px; white-space: nowrap; font-weight: 700; opacity: 0; }
+#s51 .t-ok { left: 0; top: 436px; width: 440px; text-align: center; border: 2px solid #3ddc84; background: rgba(61,220,132,0.15); color: #3ddc84; }
+#s51 .t-cost { left: 472px; top: 436px; width: 1256px; text-align: center; border: 2px solid #ff9900; background: rgba(255,153,0,0.15); color: #ff9900; }
+#s51 .sub { position: absolute; left: 472px; top: 512px; width: 1256px; text-align: center; font-size: 40px; line-height: 48px; color: #cbd5f5; opacity: 0; }
+#s51 .rule { position: absolute; left: 0; width: 1728px; top: 592px; text-align: center; opacity: 0; }
+#s51 .rule b { display: block; font-size: 56px; line-height: 1.1; color: #fff; }

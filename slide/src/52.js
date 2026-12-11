@@ -1,0 +1,11 @@
+tl.fromTo(S + "-r1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.4);
+tl.fromTo(S + "-r2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.6);
+tl.fromTo(S + "-arc", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 1.0);
+tl.fromTo(S + "-peer", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, 1.3);
+tl.fromTo(S + "-tbl .th", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "none" }, 1.5);
+beat(2);
+tl.fromTo(S + "-row1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.6);
+beat(3);
+tl.fromTo(S + "-row2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.6);
+beat(4);
+tl.fromTo(S + "-row3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 4.6);

@@ -1,0 +1,11 @@
+{
+  "label": "Inter-Region peering",
+  "layout": "content",
+  "title": "Peering to the Payments standby Region works, with fewer features",
+  "background": {
+    "css": "slate"
+  },
+  "titleLines": 2,
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Payments keeps a standby copy of its VPC in a second Region, in case Singapore has a bad day. Peering across Regions is allowed, so the app can reach it the same way. But three things change.\nClick 1: In the same Region, the Payments security group could name the app's security group as its source. Across Regions you cannot reference the peer's security group, so you allow the app's address range, its CIDR block, instead.\nClick 2: The largest packet also shrinks. In the same Region a peering carries jumbo frames of 9001 bytes; across Regions the limit is 8500 bytes.\nClick 3: And the data is no longer billed by Availability Zone: traffic to the other Region is charged at the inter-Region data transfer rate, listed on the Amazon EC2 pricing page.",
+  "kicker": "VPC Peering"
+}

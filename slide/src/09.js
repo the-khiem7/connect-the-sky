@@ -11,10 +11,3 @@ tl.fromTo([S + "-tap", S + "-callg"], { opacity: 0 }, { opacity: 1, duration: 0.
 tl.fromTo(S + "-tap", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 2.0);
 tl.fromTo(S + "-call", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 2.3);
 tl.fromTo(S + "-q", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 2.9);
-beat(3); // the two candidate paths: over the internet, or straight and private
-tl.fromTo(S + "-net", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.7);
-tl.fromTo(S + "-netL", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.in" }, 3.8);
-tl.fromTo(S + "-cloud", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 4.2);
-tl.fromTo(S + "-netR", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.out" }, 4.5);
-tl.fromTo(S + "-priv", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 4.6);
-tl.fromTo(S + "-privlbl", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 5.0);

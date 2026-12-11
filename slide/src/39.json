@@ -1,10 +1,10 @@
 {
   "label": "Closing",
   "layout": "closing",
-  "title": "Start with a bridge, grow into a hub",
+  "title": "Thank you for staying connected through every hop",
   "background": {
     "file": "light-sweep.svg"
   },
-  "notes": "Thank the audience, repeat the takeaway, point to the QR codes for LinkedIn and GitHub.",
+  "notes": "Thank the audience for staying connected through every hop of the talk, point to the QR codes for LinkedIn and GitHub, then take the last questions.",
   "freeLayout": true
 }

@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-12"
-code_ref: "67c01ac"
+code_ref: "b587d4a"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -53,7 +53,8 @@ code_ref: "67c01ac"
 | VPC-D36 | Two presenters split the talk at the Transit Gateway part | decided | VPC-D11, VPC-D37 |
 | VPC-D37 | The Vietnamese speaker script is spoken style with everyday examples | decided | VPC-D7, VPC-D11, VPC-D36 |
 | VPC-D38 | Both speaker scripts live in `content/speaker/` | decided; git tracking of the Vietnamese one reversed by VPC-D39 | VPC-D6, VPC-D11, VPC-D37, VPC-D39 |
-| VPC-D39 | The Vietnamese speaker script is git-ignored and never committed without its own approval | decided | VPC-D11, VPC-D38 |
+| VPC-D39 | The Vietnamese speaker script is git-ignored and never committed without its own approval | decided; extended to the English script by VPC-D40 | VPC-D11, VPC-D38, VPC-D40 |
+| VPC-D40 | The English speaker script is git-ignored too | decided | VPC-D6, VPC-D39 |
 | VPC-D35 | The ten slide titles keep their one-line wording, copied into the outline | decided | VPC-Q9, VPC-D24, VPC-D26 |
 
 ## Closed decisions
@@ -308,6 +309,12 @@ code_ref: "67c01ac"
 - Decision: `content/speaker/script.vi.md` stays in place and is ignored by git through its own line in `.gitignore`; no agent adds it to a commit unless the presenter approves that commit specifically, and an automatic commit run commits everything else and leaves it out. Decided by the presenter, 2026-12-12.
 - Why: the presenter asked to revert the tracking and ignore the speaker script, and to ask for approval specially before it enters git [user].
 - What breaks if ignored: the spoken script, written for the presenters, reaches git history and any remote without the presenter choosing it.
+
+### VPC-D40: The English speaker script is git-ignored too
+
+- Decision: `content/speaker/script.en.md` is ignored by git through its own line in `.gitignore`, like the Vietnamese script (VPC-D39), and the same approval rule applies to it. The script text stays in the presenter notes of `slide/src/NN.json`, which git tracks. Decided by the presenter, 2026-12-12.
+- Why: the presenter chose to ignore the English version as well [user]; I had recommended keeping it tracked because its text is already in the notes [agent].
+- What breaks if ignored: the English script reaches git history through a path the presenter did not choose.
 
 ## Open questions
 

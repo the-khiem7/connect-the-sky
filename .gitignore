@@ -5,6 +5,7 @@ snapshots/
 .agents/
 /speaker/
 /content/speaker/script.vi.md
+/content/speaker/script.en.md
 skills-lock.json
 slide/.hyperframes/
 slide/.work/

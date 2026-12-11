@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-11"
-code_ref: "6320349"
+code_ref: "355db95"
 ---
 
 # vpc-connectivity - Roadmap
@@ -20,13 +20,14 @@ code_ref: "6320349"
 | VPC-P6 | Presenter feedback round 2 | VPC-P4 | in progress |
 | VPC-P7 | Click timing rework | VPC-P6 | complete |
 | VPC-P8 | Ambient loops on every slide | VPC-P7 | complete |
-| VPC-P9 | Storyline round 4: SkyBank team accounts | VPC-P8 | built; waiting for the presenter review |
-| VPC-P5 | Live check | VPC-P9 | planned |
+| VPC-P9 | Storyline round 4: SkyBank team accounts | VPC-P8 | built; extended by VPC-P10 |
+| VPC-P10 | Senior banker review round | VPC-P9 | built; waiting for the presenter review |
+| VPC-P5 | Live check | VPC-P10 | planned |
 
 ## Next action
 
-- Outline round 4 accepted 2026-12-10 (VPC-P9, VPC-D24, VPC-D30). Open with the presenter: VPC-Q7 (loop packets, now slides 6 and 7), VPC-Q9 (ten titles shortened to one line).
-- Now: the presenter clicks through the rebuilt deck (`npm run present`); after every slide edit from that feedback: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, and before the next review `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
+- Outline round 5 after the senior banker review built 2026-12-11 (VPC-P10, VPC-D31 to VPC-D34): 39 slides. Open with the presenter: VPC-Q7 (loop packets, slides 6 and 7), VPC-Q9 (ten titles shortened to one line).
+- Now: the presenter clicks through the 39-slide deck (`npm run present`); after every slide edit from that feedback: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, and before the next review `node scripts/click-walk.mjs` and with `--audience` (VPC-D20).
 - Then apply the answer to VPC-Q9 to the slide titles and `content/outline.md`; the English script in `content/outline.md` and the Vietnamese speaker script `speaker/script.vi.md` come after that feedback, on the measured holds; then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
@@ -79,6 +80,15 @@ code_ref: "6320349"
 - Evidence, full deck 2026-12-10: `derive-holds.mjs` 0 holds changed (29 slides, 132.75 s, 84 holds); `timing-audit.mjs` no finding; `check --json` ok with the deck-exempt warnings only; `click-walk.mjs` 85 next and 29 prev presses resting, 0 failures, slowest 2.28 s, the same with `--audience`; `live-probe.mjs` saw every loop target change value; the ten generators with the new kit wrote byte-identical scenes; screenshots of the presented slides 1, 5, 11, 24 and 29 viewed by the orchestrator.
 - Not verified: the loops of the other slides by eye, notably whether the slide 4 and 5 loop packets crowd the timeline packet during its beat; a phone; the network off.
 - Acceptance: the presenter reviews the loops in the presented deck.
+
+## VPC-P10: Phase 10 - Senior banker review round
+
+- Deliver: the review of a senior banker (`.requirement/6.senior-banking-feedback.md` in the skill repository) checked against AWS documentation and applied: slide 25 attachment icons (VPC-D33); new slides 32 and 33 on one account per edge and one inspection VPC (VPC-D32); the bank reason to skip peering on slides 23 and 37 (VPC-D31); the thank-you closing line (VPC-D34); slides 32 to 37 renumbered 34 to 39; outline round 5 in `content/outline.md`.
+- Input: the presenter's answers AS1 to AS6 of 2026-12-11.
+- Status: built 2026-12-11, waiting for the presenter to click through.
+- Evidence, full deck 2026-12-11: 39 slides, 187.875 s; every generator of the new and renamed slides reproduces its output; `derive-holds.mjs` 0 changed; `timing-audit.mjs` no finding; `layout-audit.mjs --deck slide` only the known head-gap on slide 12; `check --json` ok with the deck-exempt warnings only; `click-walk.mjs --budget 5` 125 next and 39 prev presses rested, 0 failures, slowest 2.32 s (slide 22 hold 1), the same with `--audience`; `live-probe.mjs` shows live motion; every hold of slides 25, 32, 33, 37 and 39 screenshotted and looked at.
+- Not verified: the README slide images, which still show the 37-slide deck; the speaker scripts; a phone; the network off; the per-edge account split beyond one banker's account of it.
+- Acceptance: the presenter clicks through slides 25, 32, 33, 37 and 39 and accepts them.
 
 ## VPC-P9: Phase 9 - Storyline round 4: SkyBank team accounts
 

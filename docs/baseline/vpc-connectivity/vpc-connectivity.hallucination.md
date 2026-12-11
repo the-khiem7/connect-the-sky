@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-11"
-code_ref: "45e02e6"
+code_ref: "355db95"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -38,13 +38,17 @@ code_ref: "45e02e6"
 | VPC-D23 | Ambient loop on every slide that has something to move | decided | VPC-D18, VPC-D20 |
 | VPC-D24 | Storyline round 4: a bank whose teams each own an AWS account | decided | VPC-D7, VPC-D12, VPC-Q6 |
 | VPC-D25 | Nitro part moved into VPC Peering, opened by a zoom from the data center | decided | VPC-D8, VPC-D24 |
-| VPC-D26 | Talk raised to about 40 minutes, no slide cut | decided | VPC-D2, VPC-D24 |
+| VPC-D26 | Talk raised to about 40 minutes, no slide cut | decided; length and slide count changed by VPC-D32 | VPC-D2, VPC-D24 |
 | VPC-D27 | Transit Gateway part adds centralized egress and the hybrid link | decided | VPC-D24, VPC-D30 |
 | VPC-D28 | A Q&A slide with visuals before the closing slide | decided | VPC-D24 |
 | VPC-D29 | Security group references across a transit gateway: round 1 claim disproven | decided | VPC-D3 |
 | VPC-Q7 | Delay the slide 4 and 5 loop packets past the timeline packet | open | VPC-D23 |
 | VPC-Q9 | Keep the ten slide titles shortened to one line, or restore the outline wording | open | VPC-D24, VPC-D26 |
-| VPC-D30 | AWS RAM share kept as one beat of the hub opener, no deep dive | decided | VPC-D27, VPC-Q8 |
+| VPC-D30 | AWS RAM share kept as one beat of the hub opener, no deep dive | decided; the no-account-setup part reversed by VPC-D32 | VPC-D27, VPC-Q8 |
+| VPC-D31 | Peering stays the teaching base; the bank reason to skip it is given on slides 23 and 37 | decided | VPC-D24, VPC-D32 |
+| VPC-D32 | Bank network part: one account per edge and one inspection VPC, firewalls named generically | decided | VPC-D26, VPC-D27, VPC-D30, VPC-D31 |
+| VPC-D33 | Hub opener shows a Transit Gateway attachment in each team account | decided | VPC-D30 |
+| VPC-D34 | Closing slide carries a thank-you line instead of the takeaway slogan | decided | VPC-D31 |
 
 ## Closed decisions
 
@@ -242,6 +246,33 @@ code_ref: "45e02e6"
 - Rejected: show only the hub and the attachments - the presenter chose to keep the beat [user].
 - Closes VPC-Q8.
 
+### VPC-D31: Peering stays the teaching base; the bank reason to skip it is given where peering is judged and where the choice is made
+
+- Decision: the peering part stays as built; slide 23 notes add the AWS Security Reference Architecture rule (peering MAY be used for fewer than 10 controlled and secured VPCs, otherwise organizations SHOULD use Transit Gateway) and that banks avoid peering because its traffic never passes the central firewall; slide 37 gets a fifth row "A bank: every flow must be inspected" -> "Transit Gateway first". Decided by the presenter, 2026-12-11 (AS1: A).
+- Why: a senior banker reviewing the deck said banks use Transit Gateway and he has not seen peering used [user]; bootcamp students still need peering to understand what the hub replaces [agent].
+- Rejected: rewrite the story so SkyBank never peers and peering is only a counter-example - the user chose A [user]; keep the deck unchanged - the user chose A [user].
+- What breaks if ignored: the deck tells students a bank grows from peering into a hub, which a banker in the room would contradict.
+
+### VPC-D32: Bank network part - one account per edge and one inspection VPC for every flow, firewalls named generically
+
+- Decision: new slide 32 "A bank gives every way in and out its own account" (Internet inbound, Third-party, Data center, Office network, a Security account with the inspection VPC, all attached to the shared hub) and new slide 33 "Every way in or out crosses one inspection VPC" (GWLB endpoint, Gateway Load Balancer, third-party firewall VMs, GENEVE, appliance mode), after slide 31; the firewalls are "third-party firewall VMs behind GWLB", AWS Network Firewall named in the notes as the AWS-native option; slides 32 to 37 move to 34 to 39; 39 slides, about 43 minutes. Decided by the presenter, 2026-12-11 (AS2: A, AS3: B, AS4: A).
+- Why: the senior banker reported that banks split Internet inbound, Third-party, DC and Office network into separate accounts and run nearly every flow through a GWLB with third-party firewall VMs [user]; the presenter does not hold the no-landing-zone line strictly - account structure stays when it is meaningful and may grow [user]; AWS SRA requires all inter-VPC traffic to traverse the inspection VPC and keeps ingress, egress and inspection in one Network account, so the per-edge split is stated as bank practice, not as the AWS rule [agent].
+- Rejected: inspection folded into slide 29 or told only in the notes - the user chose a new slide [user]; the account split as labels only on the inspection slide, or left out - the user chose its own slide [user]; vendor names (Palo Alto, Fortinet) on the slide - the user chose the generic name [user].
+- What breaks if ignored: the Transit Gateway part shows a hub with one egress firewall, which a bank reviewer reads as incomplete; stating the per-edge split as an AWS rule is false.
+- Sources: AWS SRA Network account (https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/network.html#:~:text=all%20inter%2DVPC%20traffic%20MUST%20traverse%20the%20inspection%20VPC); GWLB Centralized Egress Inspection (https://docs.aws.amazon.com/reference-architecture-diagrams/latest/gwlb-centralized-egress-inspection/gwlb-centralized-egress-inspection.html#:~:text=Gateway%20Load%20Balancer%20encapsulates%20the%20traffic%20in%20Generic%20Network%20Virtualization%20Encapsulation); appliance mode (https://repost.aws/knowledge-center/transit-gateway-asymmetric-route-fix#:~:text=When%20you%20turn%20on%20appliance%20mode%2C%20traffic%20routes%20through%20the%20same%20firewall%20endpoint%20in%20both%20directions).
+
+### VPC-D33: The hub opener shows a Transit Gateway attachment in each team account
+
+- Decision: slide 25 keeps two beats after the hub - the AWS RAM share, then each team attaches - and the attach beat puts a Transit Gateway attachment icon on every team's line with the label "TGW attachment"; the notes say the attachment is created in the workload account and the Network team accepts it into a hub route table. Decided by the presenter, 2026-12-11 (AS6: A).
+- Why: the senior banker noted that in a bank each workload account has its own TGW attachment [user]; only the transit gateway owner can associate route tables and create routes, so the attachment is the team's and the routing the Network team's [agent].
+- Rejected: share and attach in one beat - the user chose two [user].
+
+### VPC-D34: The closing slide carries a thank-you line instead of the takeaway slogan
+
+- Decision: slide 39 reads "Thank you" then "for staying connected through every hop"; the slogan "Start with a bridge, grow into a hub" is dropped. Decided by the presenter, 2026-12-11 (AS5).
+- Why: the presenter asked for a thank-you quote instead of a slogan [user]; the slogan implied a bank grows from peering into a hub, against VPC-D31 [agent].
+- Rejected: the agent's slogan "Learn the bridge, run the bank on a hub" and keeping the old slogan - the user chose a thank-you line [user].
+
 ## Open questions
 
 ### VPC-Q7: Start the slide 4 and 5 loop packets only after the timeline packet's beat
@@ -251,6 +282,6 @@ code_ref: "45e02e6"
 
 ### VPC-Q9: Keep the ten slide titles shortened to one line, or restore the outline wording
 
-- Question: in the round 4 rebuild the workers shortened ten titles so each fits one line, because `scripts/layout-audit.mjs` passed only one-line titles of about 51 characters or fewer and flagged longer ones as "1 line" or "2 lines" depending on `titleLines`. Slide 5: "The slash number says how many addresses you get" (outline: "The number after the slash says ..."); slide 7: "VPCs in two accounts cannot talk by default" (outline: "Two team accounts, two VPCs: they cannot talk by default"); slide 11: "... but exposes Payments" (was "... but opens Payments to the world"); slide 13: "VPC networking runs on a Nitro card, not your CPU" ("dedicated" dropped); slide 16: "... the security group decides" ("who gets in" dropped); slide 18: "A peering takes three steps: request, accept, route"; slide 29: "One egress VPC gives every team a way out"; slide 31: "VPN is up in hours; Direct Connect is private"; slide 33: "One hub for every VPC and the way home"; slide 35: "Count your VPCs, check the traffic, then pick". `content/outline.md` still holds the longer wording.
+- Question: in the round 4 rebuild the workers shortened ten titles so each fits one line, because `scripts/layout-audit.mjs` passed only one-line titles of about 51 characters or fewer and flagged longer ones as "1 line" or "2 lines" depending on `titleLines`. Slide 5: "The slash number says how many addresses you get" (outline: "The number after the slash says ..."); slide 7: "VPCs in two accounts cannot talk by default" (outline: "Two team accounts, two VPCs: they cannot talk by default"); slide 11: "... but exposes Payments" (was "... but opens Payments to the world"); slide 13: "VPC networking runs on a Nitro card, not your CPU" ("dedicated" dropped); slide 16: "... the security group decides" ("who gets in" dropped); slide 18: "A peering takes three steps: request, accept, route"; slide 29: "One egress VPC gives every team a way out"; slide 31: "VPN is up in hours; Direct Connect is private"; slide 35 (slide 33 before the renumbering of 2026-12-11): "One hub for every VPC and the way home"; slide 37 (was 35): "Count your VPCs, check the traffic, then pick". `content/outline.md` still holds the longer wording.
 - Options: A, keep the short titles and copy them into the outline; B, restore chosen titles on two lines, which moves that slide body down, and for slide 13 also adds 50 px of top offset on slide 12 to keep the zoom handoff aligned.
 - Recommendation [agent]: A. Asked as AQ1 on 2026-12-10, not answered yet.

@@ -5,7 +5,7 @@
 | Event | FCAJ x FPT University Cloud Mastery, event day "CloudOps - Enterprise In Action" |
 | Audience | Bootcamp students learning AWS |
 | Duration | About 43 minutes, then questions |
-| Presenters | 1 (the author) |
+| Presenters | 2: Luc speaks slides 1 to 24 (opening, VPC basics, VPC Peering and its limits), Khiem slides 25 to 39 (Transit Gateway onward) |
 | Slide count | 39 in round 5 |
 | Theme | FCAJ |
 | Accepted outline round | 6 |
@@ -19,7 +19,7 @@
 |---|---|
 | Slide and script language | Slides in English, keeping the AWS terms as the console names them; the script in this file is English; a separate speaker script stays out of git |
 | Duration | About 40 minutes (raised from 30 in round 4, so no slide is cut) |
-| Presenters | 1, the author presents and speaks alone |
+| Presenters | 2 since 2026-12-12: Luc presents VPC basics and VPC Peering, Khiem from Transit Gateway on; the handover is spoken at the end of slide 24 |
 | Audience level | Knows VPC, subnet and route table from a developer's side - deploying an app onto AWS infrastructure someone else built - not from building the infrastructure as DevOps |
 | What they have done | Created a VPC, usually one VPC in one account for a lab; never created a VPC peering connection or a Transit Gateway |
 | Event and other sessions | No agenda; focus on this section only |

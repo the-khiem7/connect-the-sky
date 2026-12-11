@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-11"
-code_ref: "ec3734f"
+code_ref: "bd5582b"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -44,11 +44,14 @@ code_ref: "ec3734f"
 | VPC-D29 | Security group references across a transit gateway: round 1 claim disproven | decided | VPC-D3 |
 | VPC-Q7 | Delay the slide 4 and 5 loop packets past the timeline packet | open | VPC-D23 |
 | VPC-Q10 | When to export the README slide images again for the 39-slide deck | open | VPC-D32 |
+| VPC-Q11 | Name the second presenter on the cover and the closing slide | open | VPC-D36 |
 | VPC-D30 | AWS RAM share kept as one beat of the hub opener, no deep dive | decided; the no-account-setup part reversed by VPC-D32 | VPC-D27, VPC-Q8 |
 | VPC-D31 | Peering stays the teaching base; the bank reason to skip it is given on slides 23 and 37 | decided | VPC-D24, VPC-D32 |
 | VPC-D32 | Bank network part: one account per edge and one inspection VPC, firewalls named generically | decided | VPC-D26, VPC-D27, VPC-D30, VPC-D31 |
 | VPC-D33 | Hub opener shows a Transit Gateway attachment in each team account | decided | VPC-D30 |
 | VPC-D34 | Closing slide carries a thank-you line instead of the takeaway slogan | decided | VPC-D31 |
+| VPC-D36 | Two presenters split the talk at the Transit Gateway part | decided | VPC-D11, VPC-D37 |
+| VPC-D37 | The Vietnamese speaker script is spoken style with everyday examples | decided | VPC-D7, VPC-D11, VPC-D36 |
 | VPC-D35 | The ten slide titles keep their one-line wording, copied into the outline | decided | VPC-Q9, VPC-D24, VPC-D26 |
 
 ## Closed decisions
@@ -281,12 +284,29 @@ code_ref: "ec3734f"
 - Why: the presenter approved the deck with these titles on screen [user]. In the round 4 rebuild the workers shortened ten titles so each fits one line, because `scripts/layout-audit.mjs` passed only one-line titles of about 51 characters or fewer and flagged longer ones as "1 line" or "2 lines" depending on `titleLines`. Slide 5: "The slash number says how many addresses you get" (outline: "The number after the slash says ..."); slide 7: "VPCs in two accounts cannot talk by default" (outline: "Two team accounts, two VPCs: they cannot talk by default"); slide 11: "... but exposes Payments" (was "... but opens Payments to the world"); slide 13: "VPC networking runs on a Nitro card, not your CPU" ("dedicated" dropped); slide 16: "... the security group decides" ("who gets in" dropped); slide 18: "A peering takes three steps: request, accept, route"; slide 29: "One egress VPC gives every team a way out"; slide 31: "VPN is up in hours; Direct Connect is private"; slide 35 (slide 33 before the renumbering of 2026-12-11): "One hub for every VPC and the way home"; slide 37 (was 35): "Count your VPCs, check the traffic, then pick". [agent]
 - Rejected: restoring the longer outline titles on two lines - it moves each slide body down and on slide 13 needs 50 px more top offset on slide 12 to keep the zoom handoff aligned; the presenter approved the one-line titles [user].
 
+### VPC-D36: Two presenters split the talk at the Transit Gateway part
+
+- Decision: Luc presents the opening, VPC basics, VPC Peering and its limits (slides 1 to 24); Khiem presents from Transit Gateway on (slides 25 to 39); Luc hands over at the end of slide 24 and Khiem opens slide 25 with a bridge from the peering mesh to the hub. Decided by the presenter, 2026-12-12 (`request.md` in the skill repository).
+- Why: the presenter assigned the parts [user]; slides 20 to 24 (the limits of peering) go to Luc because Khiem starts at Transit Gateway [agent].
+- What breaks if ignored: a script that treats the talk as one voice has no handover, so the change of speaker lands in the middle of a part.
+
+### VPC-D37: The Vietnamese speaker script is spoken style with everyday examples
+
+- Decision: `speaker/script.vi.md` is written as spoken Vietnamese with a short everyday example on most slides (apartment block for a VPC, phone prefix for the prefix length, shipper for the most specific route, Zalo friends for non-transitive peering, a transit airport for the hub, airport security for the inspection VPC); the slides keep the AWS diagrams of VPC-D7. Decided by the presenter, 2026-12-12.
+- Why: the presenter asked for spoken style and real everyday examples [user]; the examples stay spoken so the slides keep the technical diagrams VPC-D7 chose [agent].
+
 ## Open questions
 
 ### VPC-Q7: Start the slide 4 and 5 loop packets only after the timeline packet's beat
 
 - Question: on slides 4 and 5 (slides 6 and 7 in outline round 4) the loop packet becomes visible as soon as its path shows, so it can run along the same path as the timeline's own packet during that beat; not checked by eye. Delay the loop until that beat ends?
 - Recommendation [agent]: decide after the presenter views the slides; if the two packets read as clutter, add the delay in `04.gen.mjs` and `05.gen.mjs`.
+
+### VPC-Q11: Name the second presenter on the cover and the closing slide
+
+- Question: since VPC-D36 two people present, but slide 1 shows only Khiem's name and role and slide 39 only Khiem's LinkedIn and GitHub QR codes.
+- Options: A, add Luc's name and role on slide 1 and keep the QR codes as they are; B, A plus Luc's QR codes on slide 39; C, leave both slides as they are and introduce Luc only in speech.
+- Recommendation [agent]: A, or B when Luc gives the profile URLs. Asked as AX1 on 2026-12-12.
 
 ### VPC-Q10: Export the README slide images again now, or after the presenter's click-through
 

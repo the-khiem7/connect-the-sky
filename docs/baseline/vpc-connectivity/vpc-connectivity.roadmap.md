@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-11"
-code_ref: "ec3734f"
+code_ref: "bd5582b"
 ---
 
 # vpc-connectivity - Roadmap
@@ -23,12 +23,13 @@ code_ref: "ec3734f"
 | VPC-P9 | Storyline round 4: SkyBank team accounts | VPC-P8 | built; extended by VPC-P10 |
 | VPC-P10 | Senior banker review round | VPC-P9 | complete |
 | VPC-P11 | Speaker scripts | VPC-P10 | complete |
-| VPC-P5 | Live check | VPC-P11 | planned |
+| VPC-P12 | Two-presenter Vietnamese script | VPC-P11 | complete |
+| VPC-P5 | Live check | VPC-P12 | planned |
 
 ## Next action
 
-- The presenter approved the 39-slide deck on 2026-12-11 (VPC-P10) and the speaker scripts are written (VPC-P11). Now: the presenter rehearses with `speaker/script.vi.md` against a timer and in presenter mode (`npm run present`, press P) and reports slides that run long or read badly; after any slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, `node scripts/click-walk.mjs --budget 5` and with `--audience` (VPC-D20).
-- Open with the presenter: VPC-Q10 (export the README slide images now that the deck is approved), VPC-Q7 (loop packets, slides 4 and 5).
+- The presenter approved the 39-slide deck on 2026-12-11 (VPC-P10); the speaker scripts are written (VPC-P11), and the Vietnamese one is split for two presenters, Luc slides 1 to 24 and Khiem 25 to 39 (VPC-P12, VPC-D36). Now: Luc and Khiem rehearse with `speaker/script.vi.md` against a timer, the handover at slide 24 included, and in presenter mode (`npm run present`, press P) and reports slides that run long or read badly; after any slide edit: `node scripts/derive-holds.mjs`, `node scripts/timing-audit.mjs`, `node scripts/layout-audit.mjs --deck slide`, `node scripts/click-walk.mjs --budget 5` and with `--audience` (VPC-D20).
+- Open with the presenter: VPC-Q11 (second presenter on the cover and closing slide), VPC-Q10 (export the README slide images now that the deck is approved), VPC-Q7 (loop packets, slides 4 and 5).
 - Then the live check (VPC-P5).
 - Commit continuously as checkpoints (VPC-D13); only the orchestrator commits.
 
@@ -81,6 +82,15 @@ code_ref: "ec3734f"
 - Evidence, full deck 2026-12-10: `derive-holds.mjs` 0 holds changed (29 slides, 132.75 s, 84 holds); `timing-audit.mjs` no finding; `check --json` ok with the deck-exempt warnings only; `click-walk.mjs` 85 next and 29 prev presses resting, 0 failures, slowest 2.28 s, the same with `--audience`; `live-probe.mjs` saw every loop target change value; the ten generators with the new kit wrote byte-identical scenes; screenshots of the presented slides 1, 5, 11, 24 and 29 viewed by the orchestrator.
 - Not verified: the loops of the other slides by eye, notably whether the slide 4 and 5 loop packets crowd the timeline packet during its beat; a phone; the network off.
 - Acceptance: the presenter reviews the loops in the presented deck.
+
+## VPC-P12: Phase 12 - Two-presenter Vietnamese script
+
+- Deliver: `speaker/script.vi.md` rewritten in spoken Vietnamese with everyday examples (VPC-D37), a speaker on every slide, Luc for slides 1 to 24 and Khiem for 25 to 39, a handover line at the end of slide 24 and a bridge from the peering mesh to the hub at the start of slide 25 (VPC-D36); the previous single-presenter text kept beside it as `speaker/script.vi.2026-12-11.md`, also outside git; the Presenters rows of `content/outline.md`.
+- Input: the presenter's request of 2026-12-12 (`request.md` in the skill repository).
+- Status: complete 2026-12-12.
+- Evidence, 2026-12-12: 39 sections, the step count of each equal to its slide's hold count; about 3,700 words for Luc and 2,400 for Khiem.
+- Not verified: the spoken length against a timer (the plan says about 28 and 18 minutes); the English script and the presenter notes keep one voice and no everyday examples.
+- Acceptance: Luc and Khiem rehearse with the script and accept it.
 
 ## VPC-P11: Phase 11 - Speaker scripts
 

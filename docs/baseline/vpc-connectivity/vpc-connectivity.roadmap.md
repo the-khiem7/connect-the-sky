@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "roadmap"
 status: "active"
 updated: "2026-12-11"
-code_ref: "e1a4ae2"
+code_ref: "ec3734f"
 ---
 
 # vpc-connectivity - Roadmap
@@ -84,7 +84,7 @@ code_ref: "e1a4ae2"
 
 ## VPC-P11: Phase 11 - Speaker scripts
 
-- Deliver: the English script in `content/outline.md`, section "Script", one section per slide with one line for the entry state and one per click, matched to `slide/src/NN.holds.json`; the same text in each slide's presenter notes (`slide/src/NN.json` `notes`, VPC-D6); the Vietnamese speaker script `speaker/script.vi.md`, ignored by git, slide by slide from the English one (VPC-D11); the ten one-line titles copied into the outline (VPC-D35).
+- Deliver: the English script in `content/speaker/script.en.md` (moved out of `content/outline.md` the same day, VPC-D6), one section per slide with one line for the entry state and one per click, matched to `slide/src/NN.holds.json`; the same text in each slide's presenter notes (`slide/src/NN.json` `notes`, VPC-D6); the Vietnamese speaker script `speaker/script.vi.md`, ignored by git, slide by slide from the English one (VPC-D11); the ten one-line titles copied into the outline (VPC-D35).
 - Input: the presenter's approval of the deck and request for the speaker script, 2026-12-11.
 - Status: complete 2026-12-11.
 - Evidence, 2026-12-11: 39 script sections, each step count equal to the slide's hold count; `assemble.mjs` 39 slides, 187.875 s; `timing-audit.mjs` no finding; `check --json` ok with the deck-exempt warnings only; the new notes found in the island of `slide/index.html`; `git check-ignore` confirms `speaker/script.vi.md` is ignored. The closing line keeps no slogan (VPC-D34).

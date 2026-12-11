@@ -4,7 +4,7 @@ pack: "vpc-connectivity"
 document: "hallucination"
 status: "active"
 updated: "2026-12-11"
-code_ref: "e1a4ae2"
+code_ref: "ec3734f"
 ---
 
 # vpc-connectivity - Decisions and Open Questions
@@ -18,7 +18,7 @@ code_ref: "e1a4ae2"
 | VPC-D3 | Prices on the slides quote Asia Pacific (Singapore) | decided | VPC-Q2 |
 | VPC-D4 | Every file in the repository is written in English | decided | VPC-D1, VPC-Q3 |
 | VPC-D5 | Talk order: basics, then VPC Peering, then Transit Gateway | decided | - |
-| VPC-D6 | Script in English in the content file, speaker script kept out of git | decided | VPC-D1, VPC-D4, VPC-Q3 |
+| VPC-D6 | English script in its own file under `content/speaker/`, speaker script kept out of git | decided; changed in place 2026-12-11 | VPC-D1, VPC-D4, VPC-Q3, VPC-D11 |
 | VPC-D7 | Visual direction: everyday examples to open, AWS architecture diagrams for the technical parts | decided; diagram style changed by VPC-D15; everyday openers reversed by VPC-D24 | VPC-D5, VPC-D15 |
 | VPC-D8 | A small part on the Nitro card | decided; placement changed by VPC-D25 | VPC-D7, VPC-D25 |
 | VPC-D9 | Part recap slides of rounded tiles, Apple keynote style | decided; three-tile form reversed by VPC-D16 | VPC-D7, VPC-D16 |
@@ -84,10 +84,11 @@ code_ref: "e1a4ae2"
 - Why: jumping straight to Transit Gateway would lose an audience that knows VPCs only from a developer's side [user].
 - What breaks if ignored: the hub is shown before the audience has felt the limits of peering, so it answers a question nobody asked.
 
-### VPC-D6: Script in English in the content file, speaker script kept out of git
+### VPC-D6: English script in its own file under `content/speaker/`, speaker script kept out of git
 
-- Decision: the script section of `content/outline.md`, read into the deck's speaker notes, is English; the presenter also gets a separate speaker script that git ignores. Closes VPC-Q3. Decided by the presenter, 2026-12-09.
-- Why: the repository stays in one language (VPC-D4) while the presenter keeps a script to speak from [user].
+- Decision: the English script lives in `content/speaker/script.en.md`, one section per slide, and is copied into the deck's speaker notes; the presenter also gets a separate speaker script that git ignores (VPC-D11). Closes VPC-Q3. Decided by the presenter, 2026-12-09; file location changed by the presenter, 2026-12-11 (AW1, AW2).
+- Why: the repository stays in one language (VPC-D4) while the presenter keeps a script to speak from [user]; the script belongs in a separate file, not in the outline that holds the agenda [user].
+- Rejected: the script as section "Script" of `content/outline.md` - the presenter wants it apart from the outline and agenda [user]; `content/script.md` and `speaker/script.en.md` - the presenter chose `content/speaker/` [user].
 - Rejected: the content-file script in Vietnamese as the one exception to VPC-D4 - the presenter chose English plus an ignored speaker script [user].
 
 ### VPC-D7: Visual direction - everyday examples to open, AWS architecture diagrams for the technical parts

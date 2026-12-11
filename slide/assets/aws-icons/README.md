@@ -70,8 +70,10 @@ Size follows the package convention: group icons 32px (viewBox 40), service icon
 | res-internet.svg | Internet (General, light) | resource (general) |
 | res-mobile-client.svg | Mobile client (General, light) | resource (general) |
 | res-office-building.svg | Office building (General, light) | resource (general) |
+| res-gateway-load-balancer.svg | Elastic Load Balancing Gateway Load Balancer | resource |
+| res-firewall.svg | Firewall (General, light) | resource (general) |
 
-The rows from group-account.svg down were added 2026-12-10 from the same 07312026 package (re-downloaded; `res-client.svg` compared byte-identical to the package file, confirming the same release).
+The rows from group-account.svg down were added 2026-12-10 from the same 07312026 package (re-downloaded; `res-client.svg` compared byte-identical to the package file, confirming the same release). `res-gateway-load-balancer.svg` and `res-firewall.svg` were added 2026-12-11 from the same 07312026 package (`res-account.svg` compared identical to the package file apart from line endings).
 
 Not in the package: an Availability Zone group icon (draw the AZ box with a dashed border and a text label), a route table resource icon (the package has only the VPC Router icon), a "shared services" icon (use the VPC group plus a label), and a Nitro system icon other than AWS Nitro Enclaves (which is the Nitro Enclaves service, not the Nitro hypervisor in general).
 

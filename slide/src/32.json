@@ -1,0 +1,11 @@
+{
+  "label": "Accounts",
+  "layout": "content",
+  "kicker": "Transit Gateway",
+  "title": "A bank gives every way in and out its own account",
+  "titleLines": 1,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "Every way into or out of the bank lives in its own account, so each has its own permissions, its own logs and a small blast radius. The AWS Security Reference Architecture puts ingress, egress and inspection VPCs in one Network account to separate network duties from workloads; banks often go one step further and split each edge into its own account. Each account attaches its VPC to the shared Transit Gateway."
+}

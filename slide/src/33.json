@@ -1,0 +1,11 @@
+{
+  "label": "Inspection",
+  "layout": "content",
+  "kicker": "Transit Gateway",
+  "title": "Every way in or out crosses one inspection VPC",
+  "titleLines": 1,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "The hub's route tables send every flow from an edge or a team into the inspection VPC first. The Gateway Load Balancer spreads flows over the firewall VMs and wraps each packet in GENEVE so the firewall sees the original source and destination. Turn on appliance mode on the inspection VPC attachment so both directions of a flow reach the same firewall; without it the return traffic can hit another firewall and be dropped. AWS Network Firewall is the AWS-native option for the same spot. Sources: AWS Security Reference Architecture, Network account (all inter-VPC traffic must traverse the inspection VPC); AWS reference architecture Gateway Load Balancer Centralized Egress Inspection."
+}

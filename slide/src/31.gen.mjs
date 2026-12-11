@@ -13,9 +13,9 @@ const path_ = (id, d, col, w, extra = "") => `<path id="s31-${id}" pathLength="1
 let s = `<defs><radialGradient id="s31-sphere" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff2cc"/><stop offset="0.35" stop-color="#ffb43a"/><stop offset="1" stop-color="#e07800"/></radialGradient><radialGradient id="s31-glow"><stop offset="0" stop-color="#ff9900" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9900" stop-opacity="0"/></radialGradient></defs>`;
 s += `<g id="s31-dc"><rect x="2" y="40" width="296" height="610" rx="4" fill="rgba(203,213,245,0.06)" stroke="${ICE}" stroke-width="3"/>${IC("group-corporate-data-center", 10, 46, 48)}${T(70, 82, "Data center")}<rect x="92" y="250" width="116" height="116" rx="20" fill="#dfe6f5"/>${IC("res-server", 102, 260, 96)}${T(150, 410, "Core banking", { a: "middle" })}</g>`;
 s += `<g id="s31-hub">${IC("service-transit-gateway", HX - 56, HY - 56, 112)}</g><g id="s31-hublbl">${T(HX, HY + 110, "Transit", { a: "middle" })}${T(HX, HY + 156, "Gateway", { a: "middle" })}</g>`;
-// Lane A: VPN over the internet
+// Lane A: Site-to-Site VPN over the internet
 const A1 = `M300 ${AY} H700`, A2 = `M1050 ${AY} H1400 L1527 ${HY - 15}`;
-s += `<g id="s31-la">` + T(340, 66, "VPN over the internet") +
+s += `<g id="s31-la">` + T(340, 66, "Site-to-Site VPN") +
   path_("la1", A1, ICE, 6) + path_("la2", A2, ICE, 6) +
   path_("la1d", A1, ICE, 6, ' stroke-dasharray="0.03 0.025" opacity="0"') + path_("la2d", A2, ICE, 6, ' stroke-dasharray="0.03 0.025" opacity="0"') +
   `<g id="s31-laico">${IC("service-site-to-site-vpn", 330, AY - 40, 80)}<rect x="738" y="${AY - 56}" width="112" height="112" rx="20" fill="#dfe6f5"/>${IC("res-internet", 746, AY - 48, 96)}${T(870, AY + 14, "Internet", { fill: ICE })}</g>` +

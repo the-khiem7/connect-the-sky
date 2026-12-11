@@ -19,7 +19,6 @@ const HX = 864, HY = 440;
 const acct = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(14,19,60,0.92)" stroke="${PINK}" stroke-width="4"/>${IC("group-account", x - 2, y - 2, 56)}`;
 const ln = (id, d) => `<path id="s32-${id}" pathLength="1" d="${d}" fill="none" stroke="${PURPLE}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
 const att = (id, x, y) => `<g id="s32-${id}">${IC("res-transit-gateway-attachment", x, y, 48)}</g>`;
-const chip = (id, x, w, text, col) => `<g id="s32-${id}"><rect x="${x}" y="652" width="${w}" height="64" rx="16" fill="rgba(255,255,255,0.07)" stroke="${col}" stroke-width="3"/>${T(x + w / 2, 697, text, { a: "middle" })}</g>`;
 let s = `<defs><radialGradient id="s32-sphere" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff2cc"/><stop offset="0.35" stop-color="#ffb43a"/><stop offset="1" stop-color="#e07800"/></radialGradient><radialGradient id="s32-glow"><stop offset="0" stop-color="#ff9900" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9900" stop-opacity="0"/></radialGradient></defs>`;
 // Network account with the hub
 s += `<g id="s32-net">${acct(664, 300, 400, 320)}${T(732, 342, "Network")}</g>`;
@@ -43,8 +42,6 @@ s += ln("sl", `M912 240 V${HY - 56}`);
 s += `<g id="s32-sec">${acct(604, 0, 520, 240)}${T(672, 42, "Security")}<rect x="628" y="62" width="472" height="110" fill="rgba(122,161,22,0.08)" stroke="${GREEN}" stroke-width="3"/>${IC("group-vpc", 630, 64, 48)}${TILE("res-firewall", 692, 98, 64)}${T(776, 148, "Inspection VPC")}</g>`;
 s += att("sa", 888, 246);
 s += `<g id="s32-flow">${T(864, 218, "every flow passes here", { a: "middle", fill: ORANGE })}</g>`;
-// Why one account each
-s += chip("c0", 284, 392, "own permissions", OK) + chip("c1", 706, 252, "own logs", ICE) + chip("c2", 988, 456, "small blast radius", ORANGE);
 const pk = (id) => `<g id="s32-${id}" opacity="0"><circle r="30" fill="url(#s32-glow)"/><circle r="13" fill="url(#s32-sphere)"/></g>`;
 s += `<g id="s32-ambg" class="amb">${pk("amb")}</g>`;
 fs.writeFileSync(path.join(dir, "32.html"), `<svg id="s32-svg" xmlns="http://www.w3.org/2000/svg" width="1728" height="720" viewBox="0 0 1728 720" style="position:absolute;left:0;top:0;overflow:visible">${s}</svg>\n`);

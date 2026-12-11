@@ -1,0 +1,11 @@
+{
+  "label": "Route lookup",
+  "layout": "content",
+  "kicker": "Transit Gateway",
+  "title": "A packet reads only its entry attachment's table",
+  "titleLines": 1,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: Same three attachments, same associations, same tables. Now let us send packets and watch which table the hub reads.\nClick 1: Dev sends to 10.20.0.5, a server in prod. The packet comes in through the dev attachment, so the hub reads the dev table, and only the dev table. It holds 10.10 and 10.30, nothing for 10.20. No route: the packet is dropped. That is how dev and prod stay apart on one hub.\nClick 2: Dev sends to 10.30.0.5, shared services. Same dev table, and this time 10.30 is there, pointing at the shared attachment. Delivered.\nClick 3: Shared services replies to 10.10.0.5. The reply comes in through the shared attachment, so the hub reads the shared table, which knows dev. Delivered. So the rule is simple: the table is chosen by where the packet comes in, and the route by where it is going."
+}

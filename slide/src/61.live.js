@@ -1,0 +1,2 @@
+// The round trip dev -> shared services -> dev keeps running.
+gsap.fromTo(S + "-amb", { x: 300, y: 100, opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.15, ease: "none" }, { x: 1090, y: 100, duration: 0.9, ease: "none" }, { x: 300, y: 610, duration: 1.0, ease: "none" }, { x: 1090, y: 610, duration: 0.9, ease: "none" }, { x: 300, y: 100, duration: 1.0, ease: "none" }, { opacity: 0, duration: 0.15, ease: "none" }], repeat: forever, repeatDelay: 0.8 });

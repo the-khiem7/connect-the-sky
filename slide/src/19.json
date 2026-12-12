@@ -7,5 +7,5 @@
   "background": {
     "file": "aurora-green.svg"
   },
-  "notes": "About 30 seconds. One step.\nOn entry: Four things to keep from part two. Peering is a private bridge, no internet. It runs on the Nitro card. It needs routes on both sides and the security group at the door. And the ranges must not overlap. So far, peering looks perfect. Let us see where it stops."
+  "notes": "About 45 seconds. One step.\nOn entry: Five things to keep from part two. Peering is a private bridge, no internet. It runs on the Nitro card. It needs routes on both sides and the security group at the door. The ranges must not overlap. And the details that bite: turn on DNS resolution on the peering so a hostname resolves to the private address, same-AZ data is free while cross-AZ costs money, and match zones by AZ ID, not by name. So far, peering looks perfect. Let us see where it stops."
 }

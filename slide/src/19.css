@@ -1,9 +1,10 @@
-/* Recap tiles: four rounded tiles in a 2 x 2 grid filling the body */
-#s19 .sm-tiles { inset: 0; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 20px; }
-#s19 .sm-tile { flex-direction: row; align-items: center; justify-content: flex-start; gap: 24px; padding: 20px 36px 20px 28px; border-radius: 28px; min-height: 0; background: linear-gradient(160deg, rgba(14,19,40,0.82), rgba(14,19,40,0.66)); }
-#s19 .sm-tile-art { position: relative; flex: none; width: 280px; height: 250px; }
+/* Recap tiles: five rounded tiles in a 2 x 3 grid filling the body, the fifth spanning both columns */
+#s19 .sm-tiles { inset: 0; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); gap: 20px; }
+#s19 .sm-tile.wide { grid-column: 1 / -1; }
+#s19 .sm-tile { flex-direction: row; align-items: center; justify-content: flex-start; gap: 24px; padding: 14px 36px 14px 28px; border-radius: 28px; min-height: 0; background: linear-gradient(160deg, rgba(14,19,40,0.82), rgba(14,19,40,0.66)); }
+#s19 .sm-tile-art { position: relative; flex: none; width: 280px; height: 250px; zoom: 0.8; }
 #s19 .sm-tile-art svg { position: absolute; left: 0; top: 0; }
 #s19 .txt { min-width: 0; }
-#s19 .sm-tile .sm-tile-head { font-size: 52px; line-height: 1.1; }
+#s19 .sm-tile .sm-tile-head { font-size: 48px; line-height: 1.1; }
 #s19 .sm-tile .sm-tile-sub { font-size: 40px; line-height: 1.2; margin-top: 10px; }
 #s19 .ico { display: block; flex: none; background-size: contain; background-repeat: no-repeat; background-position: center; }

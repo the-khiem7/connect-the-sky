@@ -5,7 +5,7 @@
   "background": {
     "css": "sweep"
   },
-  "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Third limit, and the biggest. SkyBank grows. With four team VPCs, for everyone to reach everyone, you need six peerings.\nClick 1: Ten VPCs: forty-five peerings.\nClick 2: Twenty VPCs: one hundred ninety. The formula is n times n minus one, over two. And every one of these lines needs routes added by hand, on both sides. This is called a full mesh, and nobody wants to run it.",
+  "notes": "About 2 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Third limit, and the biggest. SkyBank grows, and every new team wants to reach every other team. With four team VPCs, for everyone to reach everyone, you need six peerings: each VPC has three neighbours, four times three is twelve, and every line is counted twice, so six.\nClick 1: Ten VPCs: each one has nine neighbours, ten times nine is ninety, counted twice, forty-five peerings. Watch the lines fill in: the picture is already a tangle.\nClick 2: Twenty VPCs: one hundred ninety. The formula is n times n minus one, over two. Each new VPC adds a peering to every VPC that is already there, so the count does not grow in a line, it grows faster and faster. And every one of these lines needs a request, an accept and routes added by hand, on both sides. This is called a full mesh, and nobody wants to run it.",
   "kicker": "Limits",
   "titleLines": 1
 }

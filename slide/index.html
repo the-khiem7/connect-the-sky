@@ -717,7 +717,7 @@
         93.975,
         95.125
       ],
-      "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks. Skip the detail when short on time.\nOn entry: Here is what it looks like in the console. In the Mobile App account: VPC, Peering connections, Create. You choose your VPC, the other account's ID, the other VPC, and you click Create.\nClick 1: In the Payments account, the request shows up as pending. Someone in Payments clicks Accept. Without this, nothing happens.\nClick 2: Last, the routes, on both sides, as we just saw. Request, accept, route. Three steps."
+      "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Here is what it looks like in the console. In the Mobile App account: VPC, Peering connections, Create. You choose your VPC, the other account's ID, the other VPC, and you click Create.\nClick 1: In the Payments account, the request shows up as pending. Someone in Payments clicks Accept. Without this, nothing happens.\nClick 2: Last, the routes, on both sides, as we just saw. Request, accept, route. Three steps."
     },
     {
       "sceneId": "s51",
@@ -783,7 +783,7 @@
         131.027,
         132.928
       ],
-      "notes": "About 1.5 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Third limit, and the biggest. SkyBank grows. With four team VPCs, for everyone to reach everyone, you need six peerings.\nClick 1: Ten VPCs: forty-five peerings.\nClick 2: Twenty VPCs: one hundred ninety. The formula is n times n minus one, over two. And every one of these lines needs routes added by hand, on both sides. This is called a full mesh, and nobody wants to run it."
+      "notes": "About 2 minutes. Three steps: on entry, then 2 clicks.\nOn entry: Third limit, and the biggest. SkyBank grows, and every new team wants to reach every other team. With four team VPCs, for everyone to reach everyone, you need six peerings: each VPC has three neighbours, four times three is twelve, and every line is counted twice, so six.\nClick 1: Ten VPCs: each one has nine neighbours, ten times nine is ninety, counted twice, forty-five peerings. Watch the lines fill in: the picture is already a tangle.\nClick 2: Twenty VPCs: one hundred ninety. The formula is n times n minus one, over two. Each new VPC adds a peering to every VPC that is already there, so the count does not grow in a line, it grows faster and faster. And every one of these lines needs a request, an accept and routes added by hand, on both sides. This is called a full mesh, and nobody wants to run it."
     },
     {
       "sceneId": "s23",

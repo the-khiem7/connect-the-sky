@@ -5,7 +5,7 @@ const slide = (id, at, dx, dur = 0.4) => tl.fromTo(q(id), { opacity: 0, x: dx },
 const fade = (id, at, dur = 0.35) => tl.fromTo(q(id), { opacity: 0 }, { opacity: 1, duration: dur, ease: "power1.out" }, o + at);
 const draw = (id, at, dur = 0.4) => tl.fromTo(q(id), { opacity: 1, strokeDasharray: 1, strokeDashoffset: 1 }, { opacity: 1, strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, o + at);
 const T5 = [0, 1, 2, 3, 4], E4 = [0, 1, 2, 3];
-tl.set([q("sec"), q("sl"), q("sa"), q("flow"), q("c0"), q("c1"), q("c2"), q("ambg")].concat(E4.flatMap((i) => [q("e" + i), q("el" + i), q("ea" + i)])), { opacity: 0 }, 0);
+tl.set([q("sec"), q("sl"), q("sa"), q("flow"), q("ambg")].concat(E4.flatMap((i) => [q("e" + i), q("el" + i), q("ea" + i)])), { opacity: 0 }, 0);
 // Beat 1: the Network account with the hub, and the team accounts attached to it
 rise("net", 0.2, 40, 0.5);
 tl.fromTo(q("hub"), { opacity: 0, scale: 0.5, svgOrigin: "864 440" }, { opacity: 1, scale: 1, svgOrigin: "864 440", duration: 0.4, ease: "back.out(1.6)" }, 0.5);
@@ -19,5 +19,3 @@ draw("sl", 0.45, 0.35);
 fade("sa", 0.65, 0.25);
 fade("flow", 0.8, 0.35);
 fade("ambg", 1.1, 0.15);
-beat(4); o = 9; // why one account each
-["c0", "c1", "c2"].forEach((k, i) => rise(k, 0.1 + i * 0.15, 20, 0.35));

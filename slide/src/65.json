@@ -1,0 +1,11 @@
+{
+  "label": "Appliance mode",
+  "layout": "content",
+  "kicker": "Inspection",
+  "title": "Appliance mode keeps both directions on one firewall",
+  "titleLines": 1,
+  "background": {
+    "css": "slate"
+  },
+  "notes": "About 1 minute. Four steps: on entry, then 3 clicks.\nOn entry: Same picture. Firewall A remembers the request from Payments. The switch on top is appliance mode, and it is off.\nClick 1: Turn appliance mode on. The Transit Gateway now picks one Availability Zone of the inspection VPC for a flow, and keeps the whole flow there, in both directions, for as long as it lives.\nClick 2: The partner replies from AZ b again. This time the hub sends the reply to firewall A, the one that saw the request. Match, allowed, and the reply reaches Payments.\nClick 3: Where do you set it? On the Transit Gateway attachment of the inspection VPC, the VPC that holds the firewalls - not on the team VPCs. And if you prefer an AWS-native firewall, AWS Network Firewall fits in the same spot, with the same need for appliance mode."
+}

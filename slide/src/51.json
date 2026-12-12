@@ -1,0 +1,11 @@
+{
+  "label": "Peering data cost",
+  "layout": "content",
+  "title": "Same-AZ peering data is free; cross-AZ is not",
+  "background": {
+    "css": "slate"
+  },
+  "titleLines": 1,
+  "notes": "About 1.5 minutes. Four steps: on entry, then 3 clicks.\nOn entry: The peering works. Now the bill. Each VPC spreads its instances over Availability Zones; here the app and Payments each run in two of them.\nClick 1: When the app talks to a Payments instance in the same Availability Zone, all data over the peering is free - even between two different accounts.\nClick 2: When the call crosses to another Availability Zone, it costs 0.01 US dollars per gigabyte, charged in both directions: out of one side and into the other. 10,000 gigabytes a month across zones is 200 dollars.\nClick 3: A trap across accounts: in Singapore, the zone name ap-southeast-1a can point to a different physical zone in each account. To keep chatty services together, match them by AZ ID, which is the same in every account.",
+  "kicker": "VPC Peering"
+}

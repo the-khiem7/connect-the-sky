@@ -1,0 +1,19 @@
+<div id="s53-fig" style="position:absolute;left:0;top:0;width:1728px;height:700px">
+  <div class="chips" id="s53-chips">
+    <div class="chip">Route table</div><div class="chip">Security group</div><div class="chip">DNS resolution</div><div class="chip ch-acl" id="s53-cacl">Network ACL</div>
+  </div>
+  <div class="acl-note" id="s53-anote">Network ACL: allows or denies traffic for a subnet; stateless</div>
+  <svg width="1728" height="200" viewBox="0 0 1728 200" style="position:absolute;left:0;top:200px">
+    <line x1="96" y1="80" x2="1632" y2="80" stroke="#5a6178" stroke-width="6"/>
+    <line id="s53-red" x1="96" y1="80" x2="1248" y2="80" pathLength="1" stroke="#ff5c5c" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <line id="s53-green" x1="96" y1="80" x2="1632" y2="80" pathLength="1" stroke="#3ddc84" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1"/>
+  </svg>
+  <div class="hop" style="left:16px"><div class="dot"></div><span>App</span></div>
+  <div class="hop" style="left:400px"><div class="dot"></div><span>Route table</span></div>
+  <div class="hop" style="left:784px"><div class="dot"></div><span>Peering</span></div>
+  <div class="hop" id="s53-hacl" style="left:1168px"><div class="dot" id="s53-dacl"></div><span>Payments ACL</span></div>
+  <div class="hop" style="left:1552px"><div class="dot"></div><span>Payments</span></div>
+  <div class="res r-bad" id="s53-bad">Not reachable - blocking component: network ACL of the Payments subnet</div>
+  <div class="res r-ok" id="s53-ok">Reachable - rule added, path clear end to end</div>
+  <div class="foot" id="s53-foot">Checks the configuration, sends no packet - 0.10 USD per analysis</div>
+</div>

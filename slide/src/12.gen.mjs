@@ -209,9 +209,9 @@ const fit = (pts, max = 1) => {
   return { x: r1(BC[0] - sc * (x0 + x1) / 2), y: r1(BC[1] - sc * (y0 + y1) / 2), scale: Math.round(sc * 1e4) / 1e4 };
 };
 const box3 = (x0, x1, y0, y1, z0, z1) => [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
-const C1 = fit(box3(GROUND.x0, GROUND.x1, GROUND.y0, GROUND.y1, -380, 560));
+// The campus camera frames the building with a narrow band of ground around it, so the data center fills its frame.
+const C1 = fit(box3(HALL.x0 - 150, HALL.x1 + 150, HALL.y0 - 150, HALL.y1 + 150, -380, WALL_TOP + 140));
 const C2 = fit(box3(HALL.x0, HALL.x1, HALL.y0, HALL.y1, Z0, WALL_TOP));
-const C3 = K.camTo([-160, rackY0(NR - 1) + RW / 2 - 200, -10], [BC[0] - 40, BC[1]], 0.4);
 const C4 = fit(box3(-480, 160, rackY0(HERO_J), rackY0(HERO_J) + RW, Z0, RACK_TOP + 10), 0.6);
 const C5 = { x: 0, y: 0, scale: 1 };
 
@@ -246,20 +246,14 @@ ${cam(C1, C2, 1.1, 2.1)}
 ${chip(1, 2.4)}
 ${hi(0, 1, 2.4)}
 beat(3);
-// Beat 3 (F3): the camera drops to the end of one row
-${cam(C2, C3, 1.1, 4.0)}
-tl.fromTo(q("rowzone"), { opacity: 0 }, { opacity: 1, duration: 0.5, ${o} }, 4.5);
-${chip(2, 4.4)}
-${hi(1, 2, 4.4)}
+// Beat 3 (F3): one camera move from the hall into the row, straight to the spotlit rack
+${cam(C2, C4, 1.3, 4.0)}
+tl.fromTo(q("rackzone"), { opacity: 0 }, { opacity: 1, duration: 0.5, ${o} }, 4.7);
+${chip(2, 4.3)}
+${chip(3, 4.6)}
+${hi(1, 3, 4.6)}
 beat(4);
-// Beat 4 (F4): it flies down the row and stops at one rack
-${cam(C3, C4, 1.2, 6.0)}
-tl.fromTo(q("rowzone"), { opacity: 1 }, { opacity: 0, duration: 0.4, ${o} }, 6.0);
-tl.fromTo(q("rackzone"), { opacity: 0 }, { opacity: 1, duration: 0.5, ${o} }, 6.7);
-${chip(3, 6.5)}
-${hi(2, 3, 6.5)}
-beat(5);
-// Beat 5 (F5): one server slides out; the lid lifts and the frame equals slide 13
+// Beat 4 (F4): one server slides out; the lid lifts and the frame equals slide 13
 ${cam(C4, C5, 1.3, 8.0)}
 tl.fromTo(q("heroin"), { x: ${SEAT.x}, y: ${SEAT.y} }, { x: 0, y: 0, duration: 1.0, ease: "power2.inOut", ${o} }, 8.2);
 tl.fromTo(q("cover"), { y: 0, opacity: 1 }, { y: -120, opacity: 0, duration: 0.5, ease: "power2.in", ${o} }, 9.2);
@@ -278,4 +272,4 @@ air.forEach((a, i) => {
   liveLines.push(`gsap.fromTo(S + "-${a.id.slice(4)}", { x: 0, y: 0, opacity: 0 }, { keyframes: [{ opacity: 0.85, duration: 0.5, ease: "none" }, { x: ${sx}, y: ${sy}, duration: 2.6, ease: "none" }, { opacity: 0, duration: 0.5, ease: "none" }], repeat: forever, repeatDelay: 0.2, delay: ${(i % 4) * 0.6} });`);
 });
 fs.writeFileSync(path.join(dir, "12.live.js"), liveLines.join("\n") + "\n");
-console.log("12 written", { C1, C2, C3, C4, SEAT, bytes: fs.statSync(path.join(dir, "12.html")).size });
+console.log("12 written", { C1, C2, C4, SEAT, bytes: fs.statSync(path.join(dir, "12.html")).size });

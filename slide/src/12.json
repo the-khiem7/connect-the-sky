@@ -8,5 +8,5 @@
     "css": "violet",
     "overlay": "cubes.svg"
   },
-  "notes": "About 1 minute. Five steps: on entry, then 4 clicks.\nOn entry: There is no cable between your two VPCs. Let us go and look. This is an AWS data center on its campus.\nClick 1: Lift the roof: a hall full of rows of racks.\nClick 2: We drop down to the end of one row.\nClick 3: We fly down the row and stop at one rack.\nClick 4: And one server slides out. Your peering is software running on servers like this one. Let us open it."
+  "notes": "About 1 minute. Four steps: on entry, then 3 clicks.\nOn entry: There is no cable between your two VPCs. Let us go and look. This is an AWS data center.\nClick 1: Lift the roof: a hall full of rows of racks.\nClick 2: We fly into one row and stop at one rack.\nClick 3: And one server slides out. Your peering is software running on servers like this one. Let us open it."
 }

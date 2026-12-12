@@ -42,15 +42,6 @@
   background: rgba(13, 19, 48, 0.95);
   opacity: 0;
 }
-#s14 #s14-caption {
-  position: absolute;
-  left: 290px;
-  top: 622px;
-  font-size: 44px;
-  font-weight: 700;
-  color: #ff9900;
-  opacity: 0;
-}
 #s14 #s14-svg text {
   font-family: "Arimo", Arial, sans-serif;
 }

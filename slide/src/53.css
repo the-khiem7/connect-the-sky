@@ -1,0 +1,11 @@
+#s53 .chips { position: absolute; left: 0; top: 16px; width: 1728px; display: flex; gap: 24px; justify-content: center; }
+#s53 .chip { font-size: 40px; line-height: 1; padding: 14px 32px; border-radius: 999px; border: 2px solid #cbd5f5; background: rgba(255,255,255,0.08); color: #fff; white-space: nowrap; }
+#s53 .ch-acl { border-color: #ff9900; color: #ff9900; font-weight: 700; }
+#s53 .acl-note { position: absolute; left: 0; top: 112px; width: 1728px; text-align: center; font-size: 40px; line-height: 48px; color: #cbd5f5; }
+#s53 .hop { position: absolute; top: 248px; width: 160px; text-align: center; }
+#s53 .hop .dot { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; background: #2a3150; border: 6px solid #cbd5f5; box-sizing: border-box; }
+#s53 .hop span { display: block; margin-top: 16px; margin-left: -80px; width: 320px; font-size: 40px; line-height: 48px; color: #fff; white-space: nowrap; }
+#s53 .res { position: absolute; left: 0; top: 448px; width: 1728px; box-sizing: border-box; height: 80px; line-height: 76px; text-align: center; font-size: 40px; font-weight: 700; border-radius: 16px; opacity: 0; }
+#s53 .r-bad { border: 2px solid #ff5c5c; background: rgba(255,92,92,0.15); color: #ff5c5c; }
+#s53 .r-ok { border: 2px solid #3ddc84; background: rgba(61,220,132,0.15); color: #3ddc84; }
+#s53 .foot { position: absolute; left: 0; top: 576px; width: 1728px; text-align: center; font-size: 40px; line-height: 48px; color: #fff; opacity: 0; }

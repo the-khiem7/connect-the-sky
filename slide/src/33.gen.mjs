@@ -1,4 +1,4 @@
-// Generates 33.html (slide 33, every way in or out crosses one inspection VPC behind the hub: GWLB and third-party firewall VMs).
+// Generates 33.html (slide 33, every way in or out crosses one inspection VPC: the hub route tables send each flow there first).
 // Run: node slide/src/33.gen.mjs. Timeline and loop are written by hand in 33.js and 33.live.js.
 import fs from "node:fs";
 import path from "node:path";
@@ -33,20 +33,16 @@ teams.forEach((t, i) => {
 });
 // Hub
 s += `<g id="s33-hub">${IC("service-transit-gateway", HX - 56, HY - 56, 112)}</g><g id="s33-hublbl">${T(HX, 596, "Transit", { a: "middle" })}${T(HX, 642, "Gateway", { a: "middle" })}</g>`;
-// Inspection VPC
-const IY = 114, C = [740, 975, 1240];
+// Inspection VPC, shown whole: what is inside it is the next slide
+const IY = 98;
 s += path_("vl", `M${HX} ${HY - 56} V264`, PURPLE, 8);
 s += `<g id="s33-vpc"><rect x="522" y="2" width="1204" height="260" fill="rgba(122,161,22,0.06)" stroke="${GREEN}" stroke-width="3"/>${IC("group-vpc", 526, 6, 48)}${T(586, 44, "Inspection VPC")}`;
-s += `<path d="M${C[0] + 44} ${IY} H${C[1] - 44} M${C[1] + 44} ${IY} H${C[2] - 44} M${C[2] + 44} ${IY} H1466" fill="none" stroke="${ICE}" stroke-width="4" stroke-linecap="round"/>`;
-s += IC("res-transit-gateway-attachment", C[0] - 36, IY - 36, 72) + T(C[0], 196, "Attachment", { a: "middle" }) + T(C[0], 240, "subnet", { a: "middle" });
-s += IC("res-eni", C[1] - 36, IY - 36, 72) + T(C[1], 196, "GWLB", { a: "middle" }) + T(C[1], 240, "endpoint", { a: "middle" });
-s += IC("res-gateway-load-balancer", C[2] - 36, IY - 36, 72) + T(C[2], 196, "Gateway", { a: "middle" }) + T(C[2], 240, "Load Balancer", { a: "middle" });
-s += `<rect x="1462" y="70" width="258" height="182" rx="6" fill="none" stroke="${ICE}" stroke-width="3" stroke-dasharray="10 8"/>`;
-[1517, 1593, 1669].forEach((cx) => { s += TILE("res-firewall", cx - 32, IY - 32, 64); });
-s += T(1593, 196, "third-party", { a: "middle" }) + T(1593, 240, "firewall VMs", { a: "middle" });
-s += `</g><g id="s33-gen">${T(1368, 100, "GENEVE", { a: "middle", fill: ORANGE })}</g>`;
-// Appliance mode chip (F4)
-s += `<g id="s33-chip"><rect x="880" y="606" width="840" height="108" rx="24" fill="rgba(255,153,0,0.12)" stroke="${ORANGE}" stroke-width="3"/>${T(910, 656, "Appliance mode:", { fill: ORANGE })}${T(910, 698, "both directions through the same firewall", { w: 400 })}</g>`;
+s += IC("res-transit-gateway-attachment", HX - 36, IY - 36, 72);
+[1000, 1124, 1248].forEach((cx) => { s += TILE("res-firewall", cx - 32, IY - 32, 64); });
+s += `<path d="M${HX + 40} ${IY} H${1000 - 40}" fill="none" stroke="${ICE}" stroke-width="4" stroke-linecap="round"/>`;
+s += T(1124, 196, "firewalls check", { a: "middle" }) + T(1124, 240, "every flow", { a: "middle" }) + `</g>`;
+// The edge route table (F2): everything goes to the inspection VPC first
+s += `<g id="s33-rt"><rect x="900" y="600" width="826" height="116" rx="10" fill="rgba(14,19,60,0.95)" stroke="${ORANGE}" stroke-width="3"/>${T(924, 642, "edge route table", { fill: ORANGE })}${T(924, 700, "0.0.0.0/0 -&gt; inspection", { mono: true, w: 400 })}</g>`;
 const pk = (id) => `<g id="s33-${id}" opacity="0"><circle r="30" fill="url(#s33-glow)"/><circle r="13" fill="url(#s33-sphere)"/></g>`;
 s += pk("pk") + `<g id="s33-ambg" class="amb">${pk("amb")}</g>`;
 fs.writeFileSync(path.join(dir, "33.html"), `<svg id="s33-svg" xmlns="http://www.w3.org/2000/svg" width="1728" height="720" viewBox="0 0 1728 720" style="position:absolute;left:0;top:0;overflow:visible">${s}</svg>\n`);

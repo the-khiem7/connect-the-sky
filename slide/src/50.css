@@ -1,0 +1,16 @@
+#s50 .sm-group { background: rgba(122,161,22,0.08); }
+#s50 .sm-group > .sm-group-label { font-size: 40px; }
+#s50 .itile { position: absolute; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 24px; z-index: 3; }
+#s50 .itile img { display: block; }
+#s50 .card { position: absolute; left: 0; top: 448px; width: 1728px; box-sizing: border-box; padding: 16px 40px; border-radius: 16px; border: 2px solid #cbd5f5; background: rgba(255,255,255,0.07); }
+#s50 .row { position: relative; height: 64px; font-size: 40px; line-height: 64px; color: #fff; }
+#s50 .k { position: absolute; left: 0; color: #cbd5f5; }
+#s50 .ans { position: absolute; left: 720px; font-family: "Consolas", "Courier New", monospace; font-weight: 700; }
+#s50 .a-q { color: #cbd5f5; }
+#s50 .a-pub { color: #ff5c5c; opacity: 0; }
+#s50 .a-priv { color: #3ddc84; opacity: 0; }
+#s50 .tog { position: absolute; left: 720px; top: 10px; width: 96px; height: 44px; border-radius: 22px; background: #5a6178; }
+#s50 .knob { position: absolute; left: 4px; top: 4px; width: 36px; height: 36px; border-radius: 50%; background: #fff; }
+#s50 .st { position: absolute; left: 848px; color: #cbd5f5; }
+#s50 .st-on { color: #3ddc84; font-weight: 700; opacity: 0; }
+#s50 .rule { position: absolute; left: 0; width: 1728px; top: 632px; text-align: center; font-size: 40px; line-height: 1.2; color: #fff; opacity: 0; }

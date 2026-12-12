@@ -408,7 +408,6 @@
 #s27 .s27-cap { margin-top: 18px; font-size: 40px; line-height: 1.2; color: #cbd5f5; }
 
 /* slide 25 */
-#s25 #s25-claim { position:absolute; left:110px; top:112px; width:1700px; margin:0; font-size:64px; font-weight:700; line-height:1.15; text-wrap:balance; }
 #s25 .g25 { position:absolute; box-sizing:border-box; border:4px solid #e7157b; background:rgba(14,19,60,0.92); }
 #s25 .g25 .bd { position:absolute; left:-4px; top:-4px; width:56px; height:56px; }
 #s25 .g25 .nm { position:absolute; left:68px; top:2px; font-size:40px; font-weight:700; line-height:48px; color:#fff; white-space:nowrap; }
@@ -493,6 +492,7 @@
 /* slide 35 */
 #s35 .sm-tile-art svg { display: block; }
 #s35 .sm-tile-art { height: auto; flex: 1; }
+#s35 #s35-t3 .sm-tile-sub { color: #fff; }
 
 /* slide 36 */
 #s36 .s36-col{position:absolute;top:0;width:840px;height:440px;border:2px solid rgba(255,255,255,.18);border-radius:24px;background:rgba(255,255,255,.06);box-sizing:border-box;padding:24px 32px}
@@ -2117,11 +2117,10 @@
 </div>
   <footer class="fcaj-foot"><div class="fcaj-logo" role="img" aria-label="AWS First Cloud AI Journey"></div><p class="fcaj-copy">&copy; 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.</p><p class="fcaj-page">29</p></footer>
 </div>
-<div id="s25" class="fcaj sm-slide sm-opener" data-composition-id="s25" data-start="147.875" data-duration="5.125" data-label="Hub" data-width="1920" data-height="1080">
-  <div class="fcaj-bg fcaj-bg--bloom" id="s25-bg"></div>
-  
-  <div id="s25-wrap" style="position:absolute;inset:0">
-<p id="s25-claim" class="sm-label">The network team builds one hub and shares it with every team</p>
+<div id="s25" class="fcaj sm-slide sm-content fcaj--t1" style="--fcaj-body-top: 240px" data-composition-id="s25" data-start="147.875" data-duration="5.125" data-label="Hub" data-width="1920" data-height="1080">
+  <div class="fcaj-bg fcaj-bg--slate" id="s25-bg"></div><div class="fcaj-stripe"></div>
+  <header class="fcaj-head"><p class="fcaj-kicker" id="s25-kicker">Transit Gateway</p><h1 class="fcaj-title" id="s25-title">The network team builds one hub and shares it with every team</h1></header>
+  <div class="fcaj-body" id="s25-body"><div id="s25-wrap" style="position:absolute;left:-96px;top:-240px;width:1920px;height:1080px">
 <div id="s25-net" class="g25" style="left:480px;top:330px;width:760px;height:370px">
   <img class="bd" src="assets/aws-icons/group-account.svg?i=55" alt="">
   <span class="nm">Network</span>
@@ -2169,7 +2168,7 @@
 </g>
 </svg>
 </div>
-
+</div>
   <footer class="fcaj-foot"><div class="fcaj-logo" role="img" aria-label="AWS First Cloud AI Journey"></div><p class="fcaj-copy">&copy; 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.</p><p class="fcaj-page">30</p></footer>
 </div>
 <div id="s28" class="fcaj sm-slide sm-content fcaj--t1" data-composition-id="s28" data-start="153" data-duration="6.375" data-label="TGW route tables" data-width="1920" data-height="1080">
@@ -3737,11 +3736,11 @@ gsap.fromTo(S + "-ping", { attr: { rx: 134, ry: 78 }, opacity: 0.7 }, { attr: { 
   const tl = gsap.timeline({ paused: true });
   tl.fromTo(S + "-bg", { scale: 1.06, xPercent: 1.5 }, { scale: 1, xPercent: 0, duration: 5.125, ease: "sine.out" }, 0);
   const beat = beats("s25", tl);
-  
+  tl.fromTo(S + "-kicker", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15);
+  tl.fromTo(S + "-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.3);
   var q = function (id) { return S + "-" + id; };
 tl.set([q("ram"), q("share"), q("acc"), q("attach"), S + " .s25-tk", S + " .s25-ai", q("atl")], { opacity: 0 }, 0);
-// Beat 1: the claim, the Network account with its hub, and the four team accounts that will use it
-tl.fromTo(q("claim"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.2);
+// Beat 1: the Network account with its hub, and the four team accounts that will use it
 tl.fromTo(q("net"), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.4);
 tl.fromTo(q("tgw"), { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(1.6)" }, 0.8);
 tl.fromTo(q("tgwl"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.0);

@@ -1,7 +1,6 @@
 var q = function (id) { return S + "-" + id; };
 tl.set([q("ram"), q("share"), q("acc"), q("attach"), S + " .s25-tk", S + " .s25-ai", q("atl")], { opacity: 0 }, 0);
-// Beat 1: the claim, the Network account with its hub, and the four team accounts that will use it
-tl.fromTo(q("claim"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.2);
+// Beat 1: the Network account with its hub, and the four team accounts that will use it
 tl.fromTo(q("net"), { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.4);
 tl.fromTo(q("tgw"), { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(1.6)" }, 0.8);
 tl.fromTo(q("tgwl"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.0);
